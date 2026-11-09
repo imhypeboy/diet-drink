@@ -1,0 +1,51 @@
+# CLAUDE.md — 스윗스왑(SweetSwap) / diet-drink
+
+카페 음료의 **첨가당을 줄이는 주문 옵션**을 추천하고, 주문 앱에서 그대로 따라 누를 수 있게 정리해 주는 모바일 웹. 기획서·기능명세서는 `docs/PRD.md`(기준 문서)이며, 기능 ID(F-01~F-10)와 수용 기준을 따른다.
+
+## 대화·작업 규칙
+- 사용자와는 **한국어**로 대화한다. 코드 주석·커밋 메시지도 한국어.
+- 사용자는 프론트엔드(React/Next.js/TS) 배경. 백엔드는 Rust(Axum·SQLx)로 확장하는 것이 포트폴리오 목표.
+
+## 기획 원칙 (반드시 지킬 것)
+1. **확인되지 않은 수치를 쓰지 않는다.** 영양성분·가격·옵션은 브랜드 공식 자료에서 확인한 값만 넣고 `source_url`, `verified_at`을 함께 저장한다. 그럴듯한 값을 지어내지 말 것.
+2. **"액상과당" 대신 "첨가당"**이라는 용어를 쓴다. 영양성분표로 액상과당만 분리할 수 없다.
+3. **추정치는 범위로** 보여준다 (`약 n~m g`). 우유 용량이 비공개라 유당 추정에 ±20%를 둔다.
+4. **MVP 범위**: 브랜드 1곳, Plan A(옵션 변경) 추천, 시뮬레이터, 주문 치트시트. Plan B(다른 메뉴 조합으로 맛 재현), 맛 싱크로율(%), 자동 크롤링·OCR, WASM 엔진은 **넣지 않는다** (PRD 2.2 참조).
+5. 기술은 측정으로 근거를 댈 수 있을 때만 도입한다.
+6. 건강 관련 문구는 단정하지 않고, "의학적 조언이 아님" 고지를 유지한다. 대체당 포함 시 복통·설사 주의 문구 노출.
+
+## 현재 상태
+- `web/`: Next.js 15 + React 19 + TypeScript + Tailwind v4 + three.js(@react-three/fiber, drei) 프론트엔드 프로토타입.
+- **데이터는 전부 샘플**(`web/src/lib/sample-data.ts`, 가상의 "샘플카페"). 실제 값 아님. 다음 단계는 PRD 8장 1주차: 브랜드 확정(메가MGC커피/스타벅스 후보) 후 공식 데이터 수집·교체.
+- 백엔드(Rust Axum API, PostgreSQL)는 아직 없음. PRD 6~7장 스키마·API 설계를 따른다.
+
+## 폴더 구조
+```
+docs/PRD.md              기획서 & 기능명세서 (기준 문서)
+web/src/lib/             순수 함수: 당류 계산(sugar.ts), 추천, 초성 검색, 타입, 샘플 데이터
+web/src/three/           3D 씬: Cup(컵·음료·클리핑), SugarPile(각설탕 낙하/이탈), SugarScene(캔버스·조명), anim(이징)
+web/src/components/      화면 UI(SweetSwapApp), 훅(reduced motion, 숫자 트윈, WebGL 감지, Wake Lock)
+```
+
+## 명령 (web/ 에서)
+```bash
+npm install
+npm run dev            # http://localhost:3000
+npm test               # vitest: 신호등 경계값, 첨가당 추정, 추천 규칙, 초성 검색
+npx tsc --noEmit       # 타입 체크
+npm run build          # 정적 export → web/out
+PREVIEW=1 npm run build  # 상대 경로 export (미리보기 배포용)
+```
+
+## 3D·모션 구현 메모
+- 음료 높이는 컵 테이퍼 때문에 메시 스케일 대신 **월드 좌표 클리핑 평면**으로 자른다 (`gl.localClippingEnabled = true` 필요). 컵이 움직이면 평면 상수를 매 프레임 다시 계산.
+- 메뉴 전환: 비우기(0~42%) → 새 음료 색으로 교체 → 채우기, 컵 360° 회전 + 살짝 점프 (1.3초).
+- 각설탕: 당류 ÷ 3g, 최대 36개(`MAX_CUBES`, `lib/sugar.ts`). 줄어든 만큼 민트색으로 변하며 날아가고 설탕 결정 파티클을 흩뿌림. 메뉴 전환 시 전부 날린 뒤 새로 떨어뜨림.
+- `prefers-reduced-motion`이면 모든 모션 즉시 전환. WebGL 미지원이면 2D 각설탕 대체 화면.
+- 주소에 `?slowmo=8` 같은 값을 붙이면 모션을 느리게 재생 (점검용, `three/anim.ts`).
+- 3D 번들은 `next/dynamic`(ssr:false)으로 분리되어 있음. `three/` 밖에서 three 관련 모듈을 import해 메인 번들에 섞지 말 것 (상수는 `lib/`에 둔다).
+
+## 디자인 토큰 (web/src/app/globals.css)
+- 차가운 프로스트 톤 배경(`--ice`), 잉크 네이비 텍스트(`--ink`), 덜어낸 당 = 민트(`--mint`), 신호등 4단계(`--lv-*`).
+- 글꼴: 숫자 Bricolage Grotesque, 본문 IBM Plex Sans KR (Google Fonts).
+- 색만으로 상태를 전달하지 않는다(라벨 병기). 터치 영역 44px 이상.
