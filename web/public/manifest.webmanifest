@@ -1,10 +1,10 @@
 {
   "name": "스윗스왑",
   "short_name": "스윗스왑",
-  "description": "카페 음료의 첨가당을 줄이는 주문 옵션을 찾아드려요",
+  "description": "카페 음료 한 잔의 총당류를 각설탕 개수로 바로 확인해요",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#e6edf2",
-  "theme_color": "#e6edf2",
+  "background_color": "#f7f5f0",
+  "theme_color": "#f7f5f0",
   "lang": "ko"
 }

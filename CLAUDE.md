@@ -16,7 +16,10 @@
 
 ## 현재 상태
 - `web/`: Next.js 15 + React 19 + TypeScript + Tailwind v4 + three.js(@react-three/fiber, drei) 프론트엔드 프로토타입.
-- **데이터는 전부 샘플**(`web/src/lib/sample-data.ts`, 가상의 "샘플카페"). 실제 값 아님. 다음 단계는 PRD 8장 1주차: 브랜드 확정(메가MGC커피/스타벅스 후보) 후 공식 데이터 수집·교체.
+- **화면 데이터는 조사 보고서 v2**(`docs/research/cafe-sugar-report-v2.md`, 조사일 2026-11-09) 154개 메뉴. `web/src/lib/report-data.ts`가 표를 그대로 옮긴 값(자동 생성), `report-menus.ts`가 화면용으로 가공한다. 수치는 모두 **총당류**이고 **첨가당은 어느 출처에서도 분리 표시되지 않아 값이 없다** — 화면은 "공개 자료 없음"으로 보여준다. 출처 등급(공식/공공DB/제3자/2차)과 원문 링크를 행마다 보여준다. 2차 자료 행은 공식 확인 전 값이다.
+- 옵션 시뮬레이터·추천·주문 시트(Plan A)는 보고서에 시럽 펌프·우유량·가격이 없어 화면에서 빠져 있다. 로직과 샘플 데이터(`sugar.ts`, `sample-data.ts`)는 테스트용으로 남아 있다.
+- 배포: Vercel 프로젝트 `diet-drink`(Root Directory `web`), `main` 푸시 시 자동 배포. https://diet-drink.vercel.app
+- 디자인 시스템: `docs/DESIGN.md`.
 - 백엔드(Rust Axum API, PostgreSQL)는 아직 없음. PRD 6~7장 스키마·API 설계를 따른다.
 
 ## 폴더 구조

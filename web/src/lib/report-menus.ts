@@ -1,69 +1,86 @@
-import { REPORT_BRANDS } from "./report-data";
-import type { Category, DrinkLook, Menu } from "./types";
+import { REPORT_BRANDS, REPORT_ROWS, type SourceGrade } from "./report-data";
+import type { DrinkLook } from "./types";
 
 /**
- * 조사 보고서(docs/research/cafe-sugar-report.md) 수치를 그대로 옮긴 메뉴.
- * ⚠️ 브랜드 공식 자료로 확인하기 전 값이라 verified=false. 공식 값으로 교체 예정.
+ * 조사 보고서 v2(docs/research/cafe-sugar-report-v2.md, 조사일 2026-11-09)의 값.
+ * 모두 '총당류'이며 첨가당은 어떤 출처에서도 분리 표시되지 않아 값이 없습니다.
  */
+export const RESEARCH_DATE = "2026-11-09";
+
 export interface Brand {
   id: string;
   name: string;
-  volume: string;
+  count: number;
 }
 
-export const BRANDS: Brand[] = REPORT_BRANDS.map(({ id, name, volume }) => ({ id, name, volume }));
+export interface DrinkEntry {
+  id: string;
+  brandId: string;
+  brandName: string;
+  name: string;
+  /** 온도·크기 표기 (출처 그대로) */
+  spec: string;
+  totalG: number;
+  kcal?: number;
+  grade: SourceGrade;
+  sourceUrl?: string;
+  note?: string;
+  look: DrinkLook;
+}
 
-const CATEGORY: Record<string, Category> = {
-  에스프레소: "커피", 라떼: "커피", 커피: "커피", 더블샷: "커피", 시그니처: "커피",
-  논커피: "논커피", "음료/라떼": "논커피", "에이드/주스": "티·에이드", 음료: "티·에이드",
-  "에이드/티": "티·에이드", 에이드: "티·에이드", 티: "티·에이드", "티/에이드": "티·에이드",
-  티바나: "티·에이드", 피지오: "티·에이드", "스파클링/티": "티·에이드", 블렌딩티: "티·에이드", 주스: "티·에이드",
-  "저당/제로": "커피",
-  프라페: "블렌디드", "쉐이크/프라페": "블렌디드", 프라푸치노: "블렌디드", 블렌디드: "블렌디드",
-  할리치노: "블렌디드", 빽스치노: "블렌디드", 플랫치노: "블렌디드", "스무디/프라페": "블렌디드",
+export const GRADE_LABEL: Record<SourceGrade, string> = {
+  official: "공식",
+  publicdb: "공공DB",
+  thirdparty: "제3자",
+  secondary: "2차",
+};
+
+export const GRADE_DESC: Record<SourceGrade, string> = {
+  official: "브랜드 공식 페이지·공지에서 직접 확인한 표시값",
+  publicdb: "식약처 데이터라고 밝힌 제3자 사이트의 전재값",
+  thirdparty: "공식 출처를 밝힌 제3자 사이트의 전재값, 기준일 미확인",
+  secondary: "후기·집계 자료의 값, 공식 원문과 판매 여부 미확인",
 };
 
 /** 메뉴 이름에서 컵 색을 정한다 (위에 있는 규칙이 먼저). 3D 씬 표현용이라 수치와 무관. */
 const LOOKS: Array<[RegExp, DrinkLook]> = [
   [/블루|유니콘/, { liquid: "#5aa9e6", iced: true }],
   [/체리/, { liquid: "#c0394f", iced: true }],
-  [/딸기|스트로베리/, { liquid: "#ea7c93", top: "#fbe3e8", iced: true }],
+  [/딸기|스트로베리|아사이/, { liquid: "#ea7c93", top: "#fbe3e8", iced: true }],
   [/망고/, { liquid: "#f2b53a", iced: true }],
   [/청포도|샤인머스캣|라임/, { liquid: "#b6d86a", iced: true }],
-  [/자몽|오렌지/, { liquid: "#ee8a6b", iced: true }],
-  [/복숭아|피치|꿀복숭아/, { liquid: "#e8955a", iced: true }],
-  [/레몬|유자|아이스티/, { liquid: "#f1d65a", iced: true }],
+  [/자몽|오렌지|레모네이드|레몬|레모니/, { liquid: "#ee9a5b", iced: true }],
+  [/복숭아|피치|석류|히비스커스|블루베리/, { liquid: "#e8795a", iced: true }],
+  [/유자|아이스티|얼 ?그레이/, { liquid: "#d9a441", iced: true }],
   [/말차|녹차|그린티/, { liquid: "#8fae5e", top: "#e4efcf", iced: true }],
   [/민트/, { liquid: "#7fd1b8", top: "#e2f6ef", iced: true }],
-  [/초코|모카|자바칩|돼지바|토피넛/, { liquid: "#6e4430", top: "#c9a58a", iced: true }],
-  [/쿠키|퐁크러쉬|팝콘/, { liquid: "#b99a78", top: "#f1e6d6", iced: true }],
-  [/아메리카노|콜드브루|앗!메리카노/, { liquid: "#2f1d12", iced: true }],
-  [/연유|돌체|달고나|꿀|바닐라|카라멜|원조|빽스치노|스노/, { liquid: "#d8b98c", top: "#f3e6d0", iced: true }],
-  [/라떼/, { liquid: "#cfae82", top: "#f3e6d0", iced: true }],
+  [/초코|초콜릿|모카|자바|너티|흑당|브라운버터|까망|흑임자/, { liquid: "#6e4430", top: "#c9a58a", iced: true }],
+  [/쿠키|오레오|요거트|스무디|프라페|프라푸치노/, { liquid: "#cdb59a", top: "#f4ece0", iced: true }],
+  [/아메리카노|콜드 ?브루|에스프레소|오늘의 커피|헛개|아메리터|앗/, { liquid: "#2f1d12", iced: true }],
+  [/연유|돌체|달고나|꿀|바닐라|카라멜|마키아또|마끼아또|미숫가루/, { liquid: "#d8b98c", top: "#f3e6d0", iced: true }],
+  [/라떼|카푸치노|브레베/, { liquid: "#cfae82", top: "#f3e6d0", iced: true }],
 ];
 const DEFAULT_LOOK: DrinkLook = { liquid: "#cfae82", top: "#f3e6d0", iced: true };
+const lookFor = (name: string): DrinkLook => LOOKS.find(([re]) => re.test(name))?.[1] ?? DEFAULT_LOOK;
 
-function lookFor(name: string): DrinkLook {
-  return LOOKS.find(([re]) => re.test(name))?.[1] ?? DEFAULT_LOOK;
-}
+const brandName = new Map<string, string>(REPORT_BRANDS.map((b) => [b.id, b.name]));
 
-export const REPORT_MENUS: Menu[] = REPORT_BRANDS.flatMap((b) =>
-  b.rows.map((r, i): Menu => ({
-    id: `${b.id}-${i}`,
-    brandId: b.id,
-    name: r.name,
-    category: CATEGORY[r.category] ?? "커피",
-    type: "PREMIX",
-    priceWon: 0, // 보고서에 가격 없음
-    kcalBase: r.kcal,
-    fixedSugarG: r.totalG,
-    defaultPumps: 0,
-    milkMl: 0,
-    defaultMilk: "none",
-    addedG: r.addedG,
-    spec: r.spec,
-    ingredients: r.source,
-    verified: false,
-    look: lookFor(r.name),
-  })),
-);
+export const ENTRIES: DrinkEntry[] = REPORT_ROWS.map((r, i) => ({
+  id: `${r.brand}-${i}`,
+  brandId: r.brand,
+  brandName: brandName.get(r.brand) ?? r.brand,
+  name: r.name,
+  spec: r.spec,
+  totalG: r.totalG,
+  kcal: r.kcal,
+  grade: r.grade,
+  sourceUrl: r.sourceUrl,
+  note: r.note,
+  look: lookFor(r.name),
+}));
+
+export const BRANDS: Brand[] = REPORT_BRANDS.map((b) => ({
+  id: b.id,
+  name: b.name,
+  count: ENTRIES.filter((e) => e.brandId === b.id).length,
+}));
