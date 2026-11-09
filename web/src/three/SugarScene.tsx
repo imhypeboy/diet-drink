@@ -19,21 +19,30 @@ export interface SugarSceneProps {
 /** 화면 비율에 따라 컵·각설탕 배치를 바꿈 (세로 화면이면 좁게) */
 function Layout({ look, menuKey, cubes, pulseKey, reducedMotion }: SugarSceneProps) {
   const { size } = useThree();
-  const portrait = size.width / size.height < 1.1;
-  // 세로 화면: 왼쪽 위는 숫자 자리 → 컵은 오른쪽, 각설탕은 왼쪽 아래
-  const cupX = portrait ? 0.78 : 0.95;
-  const pileX = portrait ? -0.95 : -1.2;
+  const aspect = size.width / size.height;
+  const portrait = aspect < 1.1;
   const scale = portrait ? 0.86 : 1;
   const y = portrait ? -1.3 : -1.1;
-  // 컵과 각설탕 전체를 가운데에서 살짝 오른쪽으로: 왼쪽 글자와 겹치지 않고 컵이 시선의 중심에 놓인다
-  const shiftX = portrait ? 0.3 : 0.45;
+
+  // 화면 가로 폭(월드 좌표, 카메라 fov 34°·거리 7.2 기준)에 비례해 배치한다.
+  // 컵은 오른쪽(폭의 80% 지점), 각설탕은 그 왼쪽(44% 지점). 왼쪽 위의 글자와 겹치지 않는다.
+  const halfW = Math.tan((17 * Math.PI) / 180) * 7.2 * aspect;
+  const cupR = 0.75 * scale; // 컵 + 빨대의 반폭(월드)
+  const pileR = 0.5 * scale; // 각설탕 더미의 반폭(월드)
+  const margin = 0.12;
+  let cupW = Math.min(0.6 * halfW, halfW - cupR - margin);
+  let pileW = Math.max(-0.12 * halfW, -halfW + pileR + margin);
+  pileW = Math.min(pileW, cupW - cupR - pileR - margin); // 둘이 겹치지 않게
+  cupW = Math.max(cupW, pileW + pileR + cupR + margin);
+  const cupX = cupW / scale; // 그룹 안(local) 좌표로
+  const pileX = pileW / scale;
 
   return (
     <group scale={scale} position={[0, y, 0]}>
-      <group position={[cupX + shiftX, 0, 0]}>
+      <group position={[cupX, 0, 0]}>
         <Cup look={look} menuKey={menuKey} pulseKey={pulseKey} reducedMotion={reducedMotion} />
       </group>
-      <group position={[pileX + shiftX, 0, 0.25]}>
+      <group position={[pileX, 0, 0.25]}>
         <SugarPile count={cubes} resetKey={menuKey} reducedMotion={reducedMotion} />
       </group>
       <ContactShadows position={[0, 0.001, 0]} opacity={0.5} scale={9} blur={2.4} far={3} resolution={256} color="#2a2f3d" />
