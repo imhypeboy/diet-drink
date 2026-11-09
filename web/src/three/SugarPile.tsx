@@ -1,7 +1,7 @@
 "use client";
 
-import { useFrame } from "@react-three/fiber";
-import { RoundedBox } from "@react-three/drei";
+import { useFrame, useThree } from "@react-three/fiber";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { clamp01, easeInCubic, easeOutBounce, easeOutCubic, hash, now } from "./anim";
@@ -13,7 +13,42 @@ const GAP = 0.335;
 const ENTER_MS = 720;
 const LEAVE_MS = 900;
 const SAVED = new THREE.Color("#3fa796"); // 덜어낸 당은 민트로 바뀌며 날아감
-const SUGAR = new THREE.Color("#fffdf7");
+const SUGAR = new THREE.Color("#fff8ea");
+
+/** 각설탕 모양·결정 질감은 모든 조각이 함께 쓴다 (조각마다 만들면 모바일에서 느려진다) */
+let sharedGeo: THREE.BufferGeometry | null = null;
+let sharedGrain: THREE.CanvasTexture | null = null;
+let sharedCrystalGeo: THREE.BufferGeometry | null = null;
+let sharedCrystalMat: THREE.Material | null = null;
+
+function cubeGeometry() {
+  return (sharedGeo ??= new RoundedBoxGeometry(SIZE, SIZE, SIZE, 3, 0.035));
+}
+
+/** 설탕 알갱이처럼 보이는 잔 요철 (범프 맵) */
+function grainTexture() {
+  if (sharedGrain) return sharedGrain;
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d")!;
+  const img = g.createImageData(128, 128);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = 150 + Math.floor(Math.random() * 105);
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(2, 2);
+  return (sharedGrain = t);
+}
+
+function crystal() {
+  sharedCrystalGeo ??= new THREE.BoxGeometry(0.05, 0.05, 0.05);
+  sharedCrystalMat ??= new THREE.MeshStandardMaterial({ color: "#d9f2ec", emissive: "#3fa796", emissiveIntensity: 0.6 });
+  return { geo: sharedCrystalGeo, mat: sharedCrystalMat };
+}
 
 interface CubeData {
   id: number;
@@ -44,6 +79,10 @@ function Cube({ data, reducedMotion }: { data: CubeData; reducedMotion: boolean 
   const body = useRef<THREE.Group>(null);
   const mat = useRef<THREE.MeshStandardMaterial>(null);
   const crystals = useRef<THREE.Group>(null);
+  const invalidate = useThree((st) => st.invalidate);
+  const geo = useMemo(cubeGeometry, []);
+  const grain = useMemo(grainTexture, []);
+  const crys = useMemo(crystal, []);
   const { pos, rot } = useMemo(() => slot(data.index), [data.index]);
   const spinDir = hash(data.index, 4) > 0.5 ? 1 : -1;
 
@@ -70,6 +109,7 @@ function Cube({ data, reducedMotion }: { data: CubeData; reducedMotion: boolean 
           c.scale.setScalar(1 - p);
         });
       }
+      if (p < 1) invalidate();
       return;
     }
 
@@ -81,6 +121,7 @@ function Cube({ data, reducedMotion }: { data: CubeData; reducedMotion: boolean 
     const p = reducedMotion ? 1 : clamp01((t - data.bornAt) / ENTER_MS);
     if (t < data.bornAt && !reducedMotion) {
       g.visible = false;
+      invalidate(); // 아직 떨어질 차례를 기다리는 중
       return;
     }
     g.visible = true;
@@ -88,21 +129,19 @@ function Cube({ data, reducedMotion }: { data: CubeData; reducedMotion: boolean 
     g.position.set(pos.x, pos.y + drop, pos.z);
     const settle = 1 - easeOutCubic(p);
     b.rotation.set(rot.x + settle * 2.2 * spinDir, rot.y + settle * 3, rot.z + settle * 1.4);
+    if (p < 1) invalidate();
   });
 
   return (
     <group ref={ref} position={[pos.x, pos.y + 3.4, pos.z]} visible={false}>
       <group ref={body} rotation={rot}>
-        <RoundedBox args={[SIZE, SIZE, SIZE]} radius={0.035} smoothness={3}>
-          <meshStandardMaterial ref={mat} color="#fffdf7" roughness={0.62} />
-        </RoundedBox>
+        <mesh geometry={geo}>
+          <meshStandardMaterial ref={mat} color="#fff8ea" roughness={0.7} bumpMap={grain} bumpScale={0.9} />
+        </mesh>
       </group>
       <group ref={crystals} visible={false}>
         {Array.from({ length: 7 }, (_, i) => (
-          <mesh key={i}>
-            <boxGeometry args={[0.05, 0.05, 0.05]} />
-            <meshStandardMaterial color="#d9f2ec" emissive="#3fa796" emissiveIntensity={0.6} />
-          </mesh>
+          <mesh key={i} geometry={crys.geo} material={crys.mat} />
         ))}
       </group>
     </group>

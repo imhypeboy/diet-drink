@@ -1,8 +1,8 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
-import { useRef } from "react";
+import { Canvas, useThree } from "@react-three/fiber";
+import { ContactShadows, Environment, Lightformer, PerformanceMonitor } from "@react-three/drei";
+import { useState } from "react";
 import * as THREE from "three";
 import type { DrinkLook } from "@/lib/types";
 import { Cup } from "./Cup";
@@ -34,45 +34,43 @@ function Layout({ look, menuKey, cubes, pulseKey, reducedMotion }: SugarScenePro
       <group position={[pileX, 0, 0.25]}>
         <SugarPile count={cubes} resetKey={menuKey} reducedMotion={reducedMotion} />
       </group>
-      <ContactShadows position={[0, 0.001, 0]} opacity={0.32} scale={9} blur={2.6} far={3} resolution={512} color="#28405a" />
+      <ContactShadows position={[0, 0.001, 0]} opacity={0.5} scale={9} blur={2.4} far={3} resolution={256} color="#2a2f3d" />
     </group>
   );
 }
 
-/** 포인터를 따라 카메라가 살짝 움직임 */
-function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
-  const target = useRef(new THREE.Vector3(0, 0.15, 0));
-  useFrame(({ camera, pointer }, delta) => {
-    const px = reducedMotion ? 0 : pointer.x * 0.55;
-    const py = reducedMotion ? 0 : pointer.y * 0.25;
-    camera.position.x = THREE.MathUtils.damp(camera.position.x, px, 3, delta);
-    camera.position.y = THREE.MathUtils.damp(camera.position.y, 1.25 + py, 3, delta);
-    camera.lookAt(target.current);
-  });
-  return null;
-}
-
+/**
+ * 모바일 우선 설정
+ * - frameloop="demand": 움직임이 있을 때만 그린다. 가만히 있으면 GPU를 쓰지 않아 발열·배터리를 아낀다.
+ * - 프레임이 떨어지면 해상도(dpr)를 1로 내린다.
+ * - NeutralToneMapping: 색을 그대로 둔다(ACES는 음료 색을 탁하게 만들었다).
+ */
 export default function SugarScene(props: SugarSceneProps) {
+  const [dpr, setDpr] = useState(2);
+
   return (
     <Canvas
-      dpr={[1, 1.75]}
+      frameloop="demand"
+      dpr={Math.min(dpr, 2)}
       camera={{ position: [0, 1.25, 7.2], fov: 34 }}
-      gl={{ antialias: true, alpha: true, localClippingEnabled: true }}
-      onCreated={({ gl }) => {
+      gl={{ antialias: true, alpha: true, localClippingEnabled: true, powerPreference: "high-performance" }}
+      onCreated={({ gl, camera }) => {
         gl.localClippingEnabled = true;
-        gl.toneMapping = THREE.ACESFilmicToneMapping;
+        gl.toneMapping = THREE.NeutralToneMapping;
+        gl.toneMappingExposure = 1.05;
+        camera.lookAt(0, 0.15, 0);
       }}
     >
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[-3, 6, 4]} intensity={1.6} />
-      <directionalLight position={[4, 2, -3]} intensity={0.5} color="#bfe3ff" />
+      <PerformanceMonitor onDecline={() => setDpr(1)} />
+      <ambientLight intensity={0.6} />
+      <directionalLight position={[-3, 6, 4]} intensity={1.5} />
+      <directionalLight position={[4, 2, -3]} intensity={0.5} color="#cfe6ff" />
       {/* 외부 HDR 없이 조명판으로 반사 환경을 만듦 */}
       <Environment resolution={128} frames={1}>
         <Lightformer form="rect" intensity={3} position={[0, 4, 3]} scale={[8, 2, 1]} />
         <Lightformer form="rect" intensity={2} position={[-5, 1, 0]} rotation-y={Math.PI / 2} scale={[4, 6, 1]} />
         <Lightformer form="rect" intensity={1.2} color="#cfe8ff" position={[5, 1, -2]} rotation-y={-Math.PI / 2} scale={[4, 6, 1]} />
       </Environment>
-      <CameraRig reducedMotion={props.reducedMotion} />
       <Layout {...props} />
     </Canvas>
   );

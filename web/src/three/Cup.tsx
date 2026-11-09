@@ -1,6 +1,6 @@
 "use client";
 
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -26,6 +26,7 @@ interface Props {
 
 /** 메뉴 전환: 비우기 → 회전 → 새 음료 채우기 / 옵션 변경: 살짝 출렁 */
 export function Cup({ look, menuKey, pulseKey, reducedMotion }: Props) {
+  const invalidate = useThree((st) => st.invalidate);
   const group = useRef<THREE.Group>(null);
   const surface = useRef<THREE.Mesh>(null);
   const drizzle = useRef<THREE.Group>(null);
@@ -67,6 +68,7 @@ export function Cup({ look, menuKey, pulseKey, reducedMotion }: Props) {
       firstMenu.current = false;
       // 첫 화면: 빈 컵에서 채워지며 시작
       s.switchAt = reducedMotion ? -Infinity : now() - 546;
+      invalidate();
       return;
     }
     s.from = s.to;
@@ -76,17 +78,21 @@ export function Cup({ look, menuKey, pulseKey, reducedMotion }: Props) {
     s.fromTop.set(s.from.top ?? s.from.liquid);
     s.toTop.set(look.top ?? look.liquid);
     s.switchAt = reducedMotion ? -Infinity : now();
+    invalidate();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [menuKey]);
 
   useEffect(() => {
-    if (pulseKey > 0 && !reducedMotion) state.current.pulseAt = now();
-  }, [pulseKey, reducedMotion]);
+    if (pulseKey > 0 && !reducedMotion) {
+      state.current.pulseAt = now();
+      invalidate();
+    }
+  }, [pulseKey, reducedMotion, invalidate]);
 
   const tmpColor = useMemo(() => new THREE.Color(), []);
   const tmpVec = useMemo(() => new THREE.Vector3(), []);
 
-  useFrame(({ clock }) => {
+  useFrame(() => {
     const s = state.current;
     const g = group.current;
     if (!g) return;
@@ -109,8 +115,7 @@ export function Cup({ look, menuKey, pulseKey, reducedMotion }: Props) {
 
     // 회전 + 살짝 점프
     const spin = p < 1 ? easeInOutCubic(p) * Math.PI * 2 : 0;
-    const idle = reducedMotion ? 0 : Math.sin(clock.elapsedTime * 0.6) * 0.12;
-    g.rotation.y = spin + idle;
+    g.rotation.y = spin;
     const hop = p < 1 ? Math.sin(p * Math.PI) * 0.18 : 0;
 
     // 옵션 변경 시 출렁
@@ -156,11 +161,10 @@ export function Cup({ look, menuKey, pulseKey, reducedMotion }: Props) {
     if (ice.current) {
       ice.current.visible = s.iced && fill > 0.15;
       ice.current.position.y = levelY - 0.12;
-      ice.current.children.forEach((c, i) => {
-        c.position.y = reducedMotion ? 0 : Math.sin(clock.elapsedTime * 1.4 + i * 1.7) * 0.03;
-        c.rotation.y += reducedMotion ? 0 : 0.002 * (i % 2 ? 1 : -1);
-      });
     }
+
+    // 움직임이 남아 있을 때만 다음 프레임을 요청한다 (frameloop="demand")
+    if (p < 1 || q < 1) invalidate();
   });
 
   // 유리컵 단면(Lathe)
