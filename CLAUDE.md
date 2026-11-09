@@ -20,7 +20,7 @@
 - 옵션 시뮬레이터·추천·주문 시트(Plan A)는 보고서에 시럽 펌프·우유량·가격이 없어 화면에서 빠져 있다. 로직과 샘플 데이터(`sugar.ts`, `sample-data.ts`)는 테스트용으로 남아 있다.
 - 배포: Vercel 프로젝트 `diet-drink`(Root Directory `web`), `main` 푸시 시 자동 배포. https://diet-drink.vercel.app
 - 디자인 시스템: `docs/DESIGN.md`.
-- **모바일 웹 확인 기준은 iPhone 17 Pro 시리즈 화면**: 17 Pro **402×874**, 17 Pro Max **440×956** (보조로 갤럭시 360×740). 화면을 확인할 때 이 크기로 맞춘다.
+- **모바일 웹 확인 기준은 iPhone 18 Pro 시리즈 화면**: 18 Pro **402×874**(Apple 사양 2622×1206px÷3), 18 Pro Max **440×956**(공식 값 미확인, 17 Pro Max와 동일 가정). 보조로 SE 375×667, 갤럭시 360×780, 폴더블 344/700, 가로 874×402. 기기별 분기 대신 화면 폭에 따라 연속으로 조절되게 만든다(기준 글자 크기 `clamp(14.5px, 3.98vw, 17px)`).
 - 3D 휘핑크림·소스(`web/src/three/whip.ts`, `Cup.tsx`)는 메뉴 **이름 기준 연출**이다(출처에 토핑 정보 없음). 규칙은 `report-menus.ts`의 `WHIP_RE`/`CHOCO_RE`/`CARAMEL_RE`.
 - 백엔드(Rust Axum API, PostgreSQL)는 아직 없음. PRD 6~7장 스키마·API 설계를 따른다.
 
@@ -45,7 +45,7 @@ PREVIEW=1 npm run build  # 상대 경로 export (미리보기 배포용)
 ## 3D·모션 구현 메모
 - 음료 높이는 컵 테이퍼 때문에 메시 스케일 대신 **월드 좌표 클리핑 평면**으로 자른다 (`gl.localClippingEnabled = true` 필요). 컵이 움직이면 평면 상수를 매 프레임 다시 계산.
 - 메뉴 전환: 비우기(0~42%) → 새 음료 색으로 교체 → 채우기, 컵 360° 회전 + 살짝 점프 (1.3초).
-- 각설탕: 당류 ÷ 3g, 최대 36개(`MAX_CUBES`, `lib/sugar.ts`). 줄어든 만큼 민트색으로 변하며 날아가고 설탕 결정 파티클을 흩뿌림. 메뉴 전환 시 전부 날린 뒤 새로 떨어뜨림.
+- 각설탕: 당류 ÷ 3g, 최대 36개(`MAX_CUBES`, `lib/sugar.ts`). 빠질 때는 색 변화·날아가기 없이 제자리에서 살짝 가라앉으며 작아진다(0.26초). 메뉴 전환 시 전부 빠진 뒤 새로 떨어뜨림.
 - `prefers-reduced-motion`이면 모든 모션 즉시 전환. WebGL 미지원이면 2D 각설탕 대체 화면.
 - 주소에 `?slowmo=8` 같은 값을 붙이면 모션을 느리게 재생 (점검용, `three/anim.ts`).
 - 3D 번들은 `next/dynamic`(ssr:false)으로 분리되어 있음. `three/` 밖에서 three 관련 모듈을 import해 메인 번들에 섞지 말 것 (상수는 `lib/`에 둔다).

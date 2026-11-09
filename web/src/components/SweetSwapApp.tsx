@@ -131,6 +131,7 @@ export function SweetSwapApp() {
       <a className="skip" href="#menu-list">메뉴 목록으로 건너뛰기</a>
       <header className="topbar">
         <h1 className="wordmark">알고 마시자</h1>
+        <small className="byline">© 2026 강종호</small>
       </header>
 
       <main className="layout">
@@ -324,7 +325,7 @@ export function SweetSwapApp() {
 
           <footer className="disclaimer">
             <p>참고용 정보이며 의학적 조언이 아니에요. 대체당이 든 메뉴는 많이 마시면 배가 아프거나 설사를 할 수 있어요.</p>
-            <p className="copyright">© 2026 강종호. All rights reserved. 이 사이트의 디자인·코드·구성을 무단으로 복제·배포·도용하는 것을 금지합니다.</p>
+            <p className="copyright">이 사이트의 디자인·코드·구성을 무단으로 복제·배포·도용하는 것을 금지합니다.</p>
           </footer>
         </div>
       </main>

@@ -11,15 +11,12 @@ export { MAX_CUBES };
 const SIZE = 0.3;
 const GAP = 0.335;
 const ENTER_MS = 720;
-const LEAVE_MS = 900;
-const SAVED = new THREE.Color("#3fa796"); // 덜어낸 당은 민트로 바뀌며 날아감
+const LEAVE_MS = 260; // 사라질 때는 색도 안 바뀌고 날아가지도 않는다. 제자리에서 작아지며 조용히 빠진다
 const SUGAR = new THREE.Color("#fff8ea");
 
 /** 각설탕 모양·결정 질감은 모든 조각이 함께 쓴다 (조각마다 만들면 모바일에서 느려진다) */
 let sharedGeo: THREE.BufferGeometry | null = null;
 let sharedGrain: THREE.CanvasTexture | null = null;
-let sharedCrystalGeo: THREE.BufferGeometry | null = null;
-let sharedCrystalMat: THREE.Material | null = null;
 
 function cubeGeometry() {
   return (sharedGeo ??= new RoundedBoxGeometry(SIZE, SIZE, SIZE, 3, 0.035));
@@ -42,12 +39,6 @@ function grainTexture() {
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(2, 2);
   return (sharedGrain = t);
-}
-
-function crystal() {
-  sharedCrystalGeo ??= new THREE.BoxGeometry(0.05, 0.05, 0.05);
-  sharedCrystalMat ??= new THREE.MeshStandardMaterial({ color: "#d9f2ec", emissive: "#3fa796", emissiveIntensity: 0.6 });
-  return { geo: sharedCrystalGeo, mat: sharedCrystalMat };
 }
 
 interface CubeData {
@@ -78,11 +69,9 @@ function Cube({ data, reducedMotion }: { data: CubeData; reducedMotion: boolean 
   const ref = useRef<THREE.Group>(null);
   const body = useRef<THREE.Group>(null);
   const mat = useRef<THREE.MeshStandardMaterial>(null);
-  const crystals = useRef<THREE.Group>(null);
   const invalidate = useThree((st) => st.invalidate);
   const geo = useMemo(cubeGeometry, []);
   const grain = useMemo(grainTexture, []);
-  const crys = useMemo(crystal, []);
   const { pos, rot } = useMemo(() => slot(data.index), [data.index]);
   const spinDir = hash(data.index, 4) > 0.5 ? 1 : -1;
 
@@ -93,27 +82,17 @@ function Cube({ data, reducedMotion }: { data: CubeData; reducedMotion: boolean 
     const t = now();
 
     if (data.leaveAt !== undefined && t >= data.leaveAt) {
-      // 날아가기: 위로 솟으며 민트색으로 바뀌고 작아짐 + 설탕 결정 흩어짐
+      // 빠지기: 색은 그대로, 살짝 가라앉으며 작아진다 (눈에 띄지 않게)
       const p = clamp01((t - data.leaveAt) / LEAVE_MS);
       const e = easeInCubic(p);
-      g.position.set(pos.x + spinDir * e * 0.9, pos.y + easeOutCubic(p) * 0.5 + e * 2.6, pos.z - e * 0.6);
-      b.rotation.set(rot.x + e * 4 * spinDir, rot.y + e * 6, rot.z + e * 3);
+      g.position.set(pos.x, pos.y - e * 0.1, pos.z);
+      b.rotation.set(rot.x, rot.y, rot.z);
       b.scale.setScalar(Math.max(0.001, 1 - e));
-      mat.current?.color.copy(SUGAR).lerp(SAVED, clamp01(p * 2.2));
-      if (crystals.current) {
-        crystals.current.visible = p > 0.05;
-        crystals.current.children.forEach((c, i) => {
-          const a = (i / crystals.current!.children.length) * Math.PI * 2;
-          const r = easeOutCubic(p) * 0.9;
-          c.position.set(Math.cos(a) * r, Math.sin(a * 1.3) * r * 0.6 + p * 0.3, Math.sin(a) * r);
-          c.scale.setScalar(1 - p);
-        });
-      }
+      mat.current?.color.copy(SUGAR);
       if (p < 1) invalidate();
       return;
     }
 
-    if (crystals.current) crystals.current.visible = false;
     mat.current?.color.copy(SUGAR);
     b.scale.setScalar(1);
 
@@ -138,11 +117,6 @@ function Cube({ data, reducedMotion }: { data: CubeData; reducedMotion: boolean 
         <mesh geometry={geo}>
           <meshStandardMaterial ref={mat} color="#fff8ea" roughness={0.7} bumpMap={grain} bumpScale={0.9} />
         </mesh>
-      </group>
-      <group ref={crystals} visible={false}>
-        {Array.from({ length: 7 }, (_, i) => (
-          <mesh key={i} geometry={crys.geo} material={crys.mat} />
-        ))}
       </group>
     </group>
   );
@@ -178,8 +152,8 @@ export function SugarPile({ count, resetKey, reducedMotion }: PileProps) {
         // 전부 위에서부터 날려 보내고, 새 메뉴 각설탕을 떨어뜨림
         const out = [...active]
           .sort((a, b) => b.index - a.index)
-          .map((c, i) => ({ ...c, leaveAt: t + i * 25 }));
-        const delay = isFirst ? 350 : 600;
+          .map((c, i) => ({ ...c, leaveAt: t + i * 8 }));
+        const delay = isFirst ? 350 : 380;
         const fresh = Array.from({ length: target }, (_, i) => ({
           id: nextId.current++,
           index: i,
@@ -202,7 +176,7 @@ export function SugarPile({ count, resetKey, reducedMotion }: PileProps) {
         const out = sorted
           .slice(target)
           .reverse()
-          .map((c, i) => ({ ...c, leaveAt: t + i * 70 }));
+          .map((c, i) => ({ ...c, leaveAt: t + i * 14 }));
         return [...leaving, ...keep, ...out];
       }
       return prev;
@@ -212,7 +186,7 @@ export function SugarPile({ count, resetKey, reducedMotion }: PileProps) {
       const timer = window.setTimeout(() => {
         const cut = now() - LEAVE_MS - 50;
         setCubes((prev) => prev.filter((c) => c.leaveAt === undefined || c.leaveAt > cut));
-      }, LEAVE_MS + MAX_CUBES * 70 + 200);
+      }, LEAVE_MS + MAX_CUBES * 14 + 200);
       return () => window.clearTimeout(timer);
     }
   }, [target, resetKey, reducedMotion]);
