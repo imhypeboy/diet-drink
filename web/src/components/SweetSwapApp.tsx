@@ -160,33 +160,40 @@ export function SweetSwapApp() {
               <span className="level-chip" data-level={level} data-over={dailyPct >= 100} key={entry.id}>
                 {LEVEL_LABEL[level]}
               </span>
-              <span>각설탕 {cubes === 0 ? "1개 미만" : `약 ${Math.round(shownCubes)}개`}</span>
-            </p>
-            <p className="readout-sub">
-              총당류, 1일 권고의 {dailyPct}%{cubes > MAX_CUBES ? `, 화면엔 ${MAX_CUBES}개까지` : ""}
+              <span className="cubes-text">각설탕 {cubes === 0 ? "1개 미만" : `약 ${Math.round(shownCubes)}개`}</span>
             </p>
           </div>
+
+          {/* 좌측 하단: 1일 권고 대비. 등급 색으로 */}
+          <p className="stage-note">
+            1일 권고의 {dailyPct}%{dailyPct > 100 ? " 초과" : ""}
+          </p>
         </section>
 
         <div className="panel">
           <div className="controls">
-            <div className="brands" role="group" aria-label="브랜드">
-              {BRANDS.map((b) => (
-                <button key={b.id} type="button" className="brand" aria-pressed={!searching && b.id === brandId} onClick={() => pickBrand(b.id)}>
-                  {b.name}
-                </button>
-              ))}
-            </div>
-
-            {!searching && brand.categories.length > 0 && (
-              <div className="brands cats" role="group" aria-label="분류">
-                {["", ...brand.categories].map((c) => (
-                  <button key={c || "all"} type="button" className="brand" aria-pressed={cat === c} onClick={() => setCat(c)}>
-                    {c || "전체"}
+            {/* 묶음 1: 무엇을 볼까 (브랜드 → 그 안의 분류) */}
+            <div className="scope">
+              <div className="brands" role="group" aria-label="브랜드">
+                {BRANDS.map((b) => (
+                  <button key={b.id} type="button" className="brand" aria-pressed={!searching && b.id === brandId} onClick={() => pickBrand(b.id)}>
+                    {b.name}
                   </button>
                 ))}
               </div>
-            )}
+
+              {!searching && brand.categories.length > 0 && (
+                <div className="brands cats" role="group" aria-label="분류">
+                  {["", ...brand.categories].map((c) => (
+                    <button key={c || "all"} type="button" className="brand" aria-pressed={cat === c} onClick={() => setCat(c)}>
+                      {c || "전체"}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* 묶음 2: 어떻게 찾을까 (검색, 정렬) */}
 
             <div className="toolbar">
               <label className="search">
@@ -285,19 +292,6 @@ export function SweetSwapApp() {
                               <b>공개 자료 없음</b>
                             </dd>
                           </div>
-                          <div>
-                            <dt>출처</dt>
-                            <dd>
-                              <span className="badge" data-grade={e.grade}>
-                                {GRADE_LABEL[e.grade]}
-                              </span>
-                              {e.sourceUrl && (
-                                <a href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
-                                  원문 보기<span className="sr-only"> (새 창)</span>
-                                </a>
-                              )}
-                            </dd>
-                          </div>
                           {shortSpec(e.spec) !== e.spec && (
                             <div>
                               <dt>조건</dt>
@@ -314,6 +308,19 @@ export function SweetSwapApp() {
                               </dd>
                             </div>
                           )}
+                          <div className="wide">
+                            <dt>출처</dt>
+                            <dd>
+                              <span className="badge" data-grade={e.grade}>
+                                {GRADE_LABEL[e.grade]}
+                              </span>
+                              {e.sourceUrl && (
+                                <a href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
+                                  원문 보기<span className="sr-only"> (새 창)</span>
+                                </a>
+                              )}
+                            </dd>
+                          </div>
                         </dl>
                       </div>
                     </div>

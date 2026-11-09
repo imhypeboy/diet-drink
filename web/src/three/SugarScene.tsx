@@ -25,13 +25,15 @@ function Layout({ look, menuKey, cubes, pulseKey, reducedMotion }: SugarScenePro
   const pileX = portrait ? -0.95 : -1.2;
   const scale = portrait ? 0.86 : 1;
   const y = portrait ? -1.3 : -1.1;
+  // 컵과 각설탕 전체를 가운데에서 살짝 오른쪽으로: 왼쪽 글자와 겹치지 않고 컵이 시선의 중심에 놓인다
+  const shiftX = portrait ? 0.3 : 0.45;
 
   return (
     <group scale={scale} position={[0, y, 0]}>
-      <group position={[cupX, 0, 0]}>
+      <group position={[cupX + shiftX, 0, 0]}>
         <Cup look={look} menuKey={menuKey} pulseKey={pulseKey} reducedMotion={reducedMotion} />
       </group>
-      <group position={[pileX, 0, 0.25]}>
+      <group position={[pileX + shiftX, 0, 0.25]}>
         <SugarPile count={cubes} resetKey={menuKey} reducedMotion={reducedMotion} />
       </group>
       <ContactShadows position={[0, 0.001, 0]} opacity={0.5} scale={9} blur={2.4} far={3} resolution={256} color="#2a2f3d" />
