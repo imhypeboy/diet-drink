@@ -28,7 +28,14 @@ function sortEntries(pool: DrinkEntry[], sort: Sort): DrinkEntry[] {
   );
 }
 
-const brandEntries = (brandId: string) => ENTRIES.filter((e) => e.brandId === brandId);
+/** 목록 행에서는 "크기 미기재/미확인" 같은 빈 정보를 숨긴다 (펼치면 "조건"에 전부 나온다) */
+const shortSpec = (spec: string) =>
+  spec
+    .split(" · ")
+    .filter((p) => !/미기재|미확인/.test(p))
+    .join(" · ");
+
+const brandEntries =(brandId: string) => ENTRIES.filter((e) => e.brandId === brandId);
 
 export function SweetSwapApp() {
   const reduced = useReducedMotion();
@@ -162,34 +169,29 @@ export function SweetSwapApp() {
               <span>각설탕 {cubes === 0 ? "1개 미만" : `약 ${Math.round(shownCubes)}개`}</span>
             </p>
             <p className="readout-sub">
-              총당류가 1일 권고 {WHO_DAILY_G}g의 {dailyPct}%예요{cubes > MAX_CUBES ? `. 화면엔 ${MAX_CUBES}개까지 보여요` : ""}
+              총당류, 1일 권고의 {dailyPct}%{cubes > MAX_CUBES ? `, 화면엔 ${MAX_CUBES}개까지` : ""}
             </p>
           </div>
         </section>
 
         <div className="panel">
-          <p className="notice">
-            표시값은 모두 <b>총당류</b>예요. 우유의 유당과 과일의 당이 함께 들어 있고, 첨가당만 따로 공개한 자료는 찾지 못했어요.
-          </p>
-
           <div className="controls">
             <div className="brands" role="group" aria-label="브랜드">
               {BRANDS.map((b) => (
                 <button key={b.id} type="button" className="brand" aria-pressed={!searching && b.id === brandId} onClick={() => pickBrand(b.id)}>
                   {b.name}
-                  <small>{b.count}</small>
                 </button>
               ))}
             </div>
 
             <div className="toolbar">
               <label className="search">
-                <span className="sr-only">메뉴 검색, 모든 브랜드에서 찾아요</span>
+                <span className="sr-only">메뉴 검색</span>
                 <input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="모든 브랜드에서 검색 (초성 가능)"
+                  placeholder="메뉴 검색"
                   enterKeyHint="search"
                   autoComplete="off"
                   autoCorrect="off"
@@ -209,9 +211,11 @@ export function SweetSwapApp() {
           </div>
 
           <h2 className="sr-only" id="menu-list" tabIndex={-1}>메뉴 목록</h2>
-          <p className="count" aria-live="polite">
-            {searching ? `‘${query.trim()}’ 검색 결과 ${list.length}개` : `${BRANDS.find((b) => b.id === brandId)!.name} ${list.length}개`}
-          </p>
+          {searching && (
+            <p className="count" aria-live="polite">
+              {`‘${query.trim()}’ 검색 결과 ${list.length}개`}
+            </p>
+          )}
 
           {list.length === 0 ? (
             <div className="empty">
@@ -248,10 +252,12 @@ export function SweetSwapApp() {
                         <span className="row-name">{e.name}</span>
                         <span className="row-sub">
                           {searching && <span>{e.brandName}</span>}
-                          <span>{e.spec}</span>
-                          <span className="badge" data-grade={e.grade}>
-                            {GRADE_LABEL[e.grade]}
-                          </span>
+                          {shortSpec(e.spec) && <span>{shortSpec(e.spec)}</span>}
+                          {e.grade !== "official" && (
+                            <span className="badge" data-grade={e.grade}>
+                              {GRADE_LABEL[e.grade]}
+                            </span>
+                          )}
                         </span>
                       </span>
                       <span className="row-val" data-level={lv}>
@@ -273,7 +279,6 @@ export function SweetSwapApp() {
                             <dt>첨가당</dt>
                             <dd>
                               <b>공개 자료 없음</b>
-                              <span>출처가 총당류만 표시해서 첨가당으로 읽으면 안 돼요.</span>
                             </dd>
                           </div>
                           <div>
@@ -282,8 +287,8 @@ export function SweetSwapApp() {
                               <b>
                                 <span className="badge" data-grade={e.grade}>
                                   {GRADE_LABEL[e.grade]}
-                                </span>{" "}
-                                {GRADE_DESC[e.grade]}
+                                </span>
+                                {e.grade !== "official" && ` ${GRADE_DESC[e.grade]}`}
                               </b>
                               {e.note && <span>{e.note}</span>}
                               {e.sourceUrl && (
@@ -293,6 +298,14 @@ export function SweetSwapApp() {
                               )}
                             </dd>
                           </div>
+                          {shortSpec(e.spec) !== e.spec && (
+                            <div>
+                              <dt>조건</dt>
+                              <dd>
+                                <b>{e.spec}</b>
+                              </dd>
+                            </div>
+                          )}
                           {e.kcal !== undefined && (
                             <div>
                               <dt>열량</dt>
@@ -302,7 +315,7 @@ export function SweetSwapApp() {
                             </div>
                           )}
                         </dl>
-                        <p className="detail-foot">조사일 {RESEARCH_DATE} · 크기·온도·레시피에 따라 달라지고, 지금은 판매하지 않을 수 있어요.</p>
+                        <p className="detail-foot">조사일 {RESEARCH_DATE}</p>
                       </div>
                     </div>
                   </li>

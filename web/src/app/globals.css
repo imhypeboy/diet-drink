@@ -187,13 +187,7 @@ button { -webkit-appearance: none; appearance: none; touch-action: manipulation;
 /* ---------- 패널 ---------- */
 .panel { padding: var(--s4) var(--s4) 0; min-width: 0; }
 
-.notice {
-  font-size: 0.8125rem; color: var(--ink-2); line-height: 1.5;
-  background: var(--surface-2); border-radius: var(--r-sm); padding: var(--s2) var(--s3);
-}
-.notice b { color: var(--ink); font-weight: 700; }
-
-.controls { display: grid; gap: var(--s2); margin-top: var(--s4); }
+.controls { display: grid; gap: var(--s2); }
 
 .brands {
   display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity;
@@ -212,9 +206,7 @@ button { -webkit-appearance: none; appearance: none; touch-action: manipulation;
   display: inline-flex; align-items: center; gap: var(--s2);
   transition: background-color var(--t-press) var(--ease-out), color var(--t-press) var(--ease-out), border-color var(--t-press) var(--ease-out), transform var(--t-press) var(--ease-out);
 }
-.brand small { font-size: 0.75rem; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .brand[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.brand[aria-pressed="true"] small { color: inherit; opacity: 0.72; }
 .brand:active { transform: scale(0.97); }
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -235,10 +227,11 @@ button { -webkit-appearance: none; appearance: none; touch-action: manipulation;
 }
 .sorts button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px var(--shadow); }
 
-.count { font-size: 0.8125rem; color: var(--ink-2); margin: var(--s4) 0 var(--s2); }
+.count { font-size: 0.8125rem; color: var(--ink-2); margin: var(--s4) 0 0; }
 
 /* ---------- 목록 ---------- */
-.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.list { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; gap: var(--s2); }
+.count + .list { margin-top: var(--s2); }
 
 .item {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
