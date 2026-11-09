@@ -47,6 +47,14 @@ export function SweetSwapApp() {
     return sortEntries(pool, sort);
   }, [brandId, query, searching, sort]);
 
+  // 목록(브랜드·검색 결과)에 없는 메뉴가 무대에 남지 않게, 선택을 목록 맨 위로 옮긴다
+  useEffect(() => {
+    if (list.length > 0 && !list.some((e) => e.id === selectedId)) {
+      setSelectedId(list[0].id);
+      setOpen(false);
+    }
+  }, [list, selectedId]);
+
   const entry = ENTRIES.find((e) => e.id === selectedId)!;
   const level = sugarLevel(entry.totalG);
   const cubes = sugarCubes(entry.totalG);
@@ -71,6 +79,32 @@ export function SweetSwapApp() {
     setOpen(true);
   }
 
+  // 주소와 상태를 맞춘다: ?b=브랜드&s=정렬&q=검색
+  const restored = useRef(false);
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const b = sp.get("b");
+    const so = sp.get("s");
+    const q = sp.get("q");
+    const nextSort = (SORTS.some((x) => x.id === so) ? so : "high") as Sort;
+    if (b && BRANDS.some((x) => x.id === b)) {
+      setBrandId(b);
+      setSelectedId(sortEntries(brandEntries(b), nextSort)[0].id);
+    }
+    if (so && SORTS.some((x) => x.id === so)) setSort(nextSort);
+    if (q) setQuery(q);
+    restored.current = true;
+  }, []);
+  useEffect(() => {
+    if (!restored.current) return;
+    const sp = new URLSearchParams();
+    if (brandId !== BRANDS[0].id) sp.set("b", brandId);
+    if (sort !== "high") sp.set("s", sort);
+    if (query.trim()) sp.set("q", query.trim());
+    const qs = sp.toString();
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+  }, [brandId, sort, query]);
+
   // 선택한 행이 고정된 무대에 가려지지 않게 맞춘다 (CSS scroll-margin-top과 함께 동작)
   useEffect(() => {
     if (!open) return;
@@ -79,8 +113,9 @@ export function SweetSwapApp() {
 
   return (
     <div className="app">
+      <a className="skip" href="#menu-list">메뉴 목록으로 건너뛰기</a>
       <header className="topbar">
-        <h1 className="wordmark">스윗스왑</h1>
+        <h1 className="wordmark">알고 마시자</h1>
         <details className="legend">
           <summary>출처 등급이란?</summary>
           <dl>
@@ -122,13 +157,12 @@ export function SweetSwapApp() {
             </p>
             <p className="readout-meta">
               <span className="level-chip" data-level={level}>
-                <i aria-hidden="true" />
                 {LEVEL_LABEL[level]}
               </span>
               <span>각설탕 {cubes === 0 ? "1개 미만" : `약 ${Math.round(shownCubes)}개`}</span>
             </p>
             <p className="readout-sub">
-              총당류 · 1일 권고 {WHO_DAILY_G}g의 {dailyPct}%{cubes > MAX_CUBES ? ` · 화면엔 ${MAX_CUBES}개까지` : ""}
+              총당류가 1일 권고 {WHO_DAILY_G}g의 {dailyPct}%예요{cubes > MAX_CUBES ? `. 화면엔 ${MAX_CUBES}개까지 보여요` : ""}
             </p>
           </div>
         </section>
@@ -158,6 +192,10 @@ export function SweetSwapApp() {
                   placeholder="모든 브랜드에서 검색 (초성 가능)"
                   enterKeyHint="search"
                   autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  name="q"
                 />
               </label>
               <div className="sorts" role="group" aria-label="정렬">
@@ -170,7 +208,7 @@ export function SweetSwapApp() {
             </div>
           </div>
 
-          <h2 className="sr-only">메뉴 목록</h2>
+          <h2 className="sr-only" id="menu-list" tabIndex={-1}>메뉴 목록</h2>
           <p className="count" aria-live="polite">
             {searching ? `‘${query.trim()}’ 검색 결과 ${list.length}개` : `${BRANDS.find((b) => b.id === brandId)!.name} ${list.length}개`}
           </p>

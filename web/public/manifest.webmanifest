@@ -1,6 +1,6 @@
 {
-  "name": "스윗스왑",
-  "short_name": "스윗스왑",
+  "name": "알고 마시자",
+  "short_name": "알고마시자",
   "description": "카페 음료 한 잔의 총당류를 각설탕 개수로 바로 확인해요",
   "start_url": ".",
   "display": "standalone",

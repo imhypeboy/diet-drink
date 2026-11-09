@@ -1,4 +1,4 @@
-# CLAUDE.md — 스윗스왑(SweetSwap) / diet-drink
+# CLAUDE.md — 알고 마시자(구 스윗스왑, SweetSwap) / diet-drink
 
 카페 음료의 **첨가당을 줄이는 주문 옵션**을 추천하고, 주문 앱에서 그대로 따라 누를 수 있게 정리해 주는 모바일 웹. 기획서·기능명세서는 `docs/PRD.md`(기준 문서)이며, 기능 ID(F-01~F-10)와 수용 기준을 따른다.
 
