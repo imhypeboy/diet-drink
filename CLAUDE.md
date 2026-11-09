@@ -16,10 +16,12 @@
 
 ## 현재 상태
 - `web/`: Next.js 15 + React 19 + TypeScript + Tailwind v4 + three.js(@react-three/fiber, drei) 프론트엔드 프로토타입.
-- **화면 데이터는 조사 보고서 v2**(`docs/research/cafe-sugar-report-v2.md`, 조사일 2026-11-09) 154개 메뉴. `web/src/lib/report-data.ts`가 표를 그대로 옮긴 값(자동 생성), `report-menus.ts`가 화면용으로 가공한다. 수치는 모두 **총당류**이고 **첨가당은 어느 출처에서도 분리 표시되지 않아 값이 없다** — 화면은 "공개 자료 없음"으로 보여준다. 출처 등급(공식/공공DB/제3자/2차)과 원문 링크를 행마다 보여준다. 2차 자료 행은 공식 확인 전 값이다.
+- **화면 데이터는 조사 보고서**(메가 외: `docs/research/cafe-sugar-report-v2.md`, 메가 149개: `docs/research/mega-nutrition-transcription.md`, 조사일 2026-11-09) 12개 브랜드 285개 메뉴. `web/src/lib/report-data.ts`가 표를 그대로 옮긴 값(자동 생성), `report-menus.ts`가 화면용으로 가공한다. 기획·범위·모션·검수 기준은 `docs/PLAN.md`. 수치는 모두 **총당류**이고 **첨가당은 어느 출처에서도 분리 표시되지 않아 값이 없다** — 화면은 "공개 자료 없음"으로 보여준다. 출처 등급(공식/공공DB/제3자/2차)과 원문 링크를 행마다 보여준다. 2차 자료 행은 공식 확인 전 값이다.
 - 옵션 시뮬레이터·추천·주문 시트(Plan A)는 보고서에 시럽 펌프·우유량·가격이 없어 화면에서 빠져 있다. 로직과 샘플 데이터(`sugar.ts`, `sample-data.ts`)는 테스트용으로 남아 있다.
 - 배포: Vercel 프로젝트 `diet-drink`(Root Directory `web`), `main` 푸시 시 자동 배포. https://diet-drink.vercel.app
 - 디자인 시스템: `docs/DESIGN.md`.
+- **모바일 웹 확인 기준은 iPhone 17 Pro 시리즈 화면**: 17 Pro **402×874**, 17 Pro Max **440×956** (보조로 갤럭시 360×740). 화면을 확인할 때 이 크기로 맞춘다.
+- 3D 휘핑크림·소스(`web/src/three/whip.ts`, `Cup.tsx`)는 메뉴 **이름 기준 연출**이다(출처에 토핑 정보 없음). 규칙은 `report-menus.ts`의 `WHIP_RE`/`CHOCO_RE`/`CARAMEL_RE`.
 - 백엔드(Rust Axum API, PostgreSQL)는 아직 없음. PRD 6~7장 스키마·API 설계를 따른다.
 
 ## 폴더 구조

@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BRANDS, ENTRIES, GRADE_DESC, GRADE_LABEL, RESEARCH_DATE, type DrinkEntry } from "@/lib/report-menus";
+import { BRANDS, ENTRIES, GRADE_DESC, GRADE_LABEL, type DrinkEntry } from "@/lib/report-menus";
 import { LEVEL_LABEL, MAX_CUBES, matchesQuery, sugarCubes, sugarLevel } from "@/lib/sugar";
 import { useReducedMotion, useTweenedNumber, useWebGLSupport } from "./hooks";
 
@@ -31,9 +31,9 @@ function sortEntries(pool: DrinkEntry[], sort: Sort): DrinkEntry[] {
 /** 목록 행에서는 "크기 미기재/미확인" 같은 빈 정보를 숨긴다 (펼치면 "조건"에 전부 나온다) */
 const shortSpec = (spec: string) =>
   spec
-    .split(" · ")
+    .split(/\s*[,·]\s*/)
     .filter((p) => !/미기재|미확인/.test(p))
-    .join(" · ");
+    .join(", ");
 
 const brandEntries =(brandId: string) => ENTRIES.filter((e) => e.brandId === brandId);
 
@@ -44,15 +44,18 @@ export function SweetSwapApp() {
   const [brandId, setBrandId] = useState(BRANDS[0].id);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("high");
+  const [cat, setCat] = useState("");
   const [selectedId, setSelectedId] = useState<string>(() => sortEntries(brandEntries(BRANDS[0].id), "high")[0].id);
   const [open, setOpen] = useState(false);
   const rowRefs = useRef<Record<string, HTMLLIElement | null>>({});
 
   const searching = query.trim().length > 0;
   const list = useMemo(() => {
-    const pool = searching ? ENTRIES.filter((e) => matchesQuery(e.name, query)) : brandEntries(brandId);
+    const pool = searching
+      ? ENTRIES.filter((e) => matchesQuery(e.name, query))
+      : brandEntries(brandId).filter((e) => !cat || e.category === cat);
     return sortEntries(pool, sort);
-  }, [brandId, query, searching, sort]);
+  }, [brandId, query, searching, sort, cat]);
 
   // 목록(브랜드·검색 결과)에 없는 메뉴가 무대에 남지 않게, 선택을 목록 맨 위로 옮긴다
   useEffect(() => {
@@ -63,6 +66,7 @@ export function SweetSwapApp() {
   }, [list, selectedId]);
 
   const entry = ENTRIES.find((e) => e.id === selectedId)!;
+  const brand = BRANDS.find((b) => b.id === brandId)!;
   const level = sugarLevel(entry.totalG);
   const cubes = sugarCubes(entry.totalG);
   const shownSugar = useTweenedNumber(entry.totalG, reduced);
@@ -72,6 +76,7 @@ export function SweetSwapApp() {
   function pickBrand(id: string) {
     if (id === brandId && !searching) return;
     setBrandId(id);
+    setCat("");
     setQuery("");
     setSelectedId(sortEntries(brandEntries(id), sort)[0].id);
     setOpen(false);
@@ -93,6 +98,7 @@ export function SweetSwapApp() {
     const b = sp.get("b");
     const so = sp.get("s");
     const q = sp.get("q");
+    const c = sp.get("c");
     const nextSort = (SORTS.some((x) => x.id === so) ? so : "high") as Sort;
     if (b && BRANDS.some((x) => x.id === b)) {
       setBrandId(b);
@@ -100,6 +106,7 @@ export function SweetSwapApp() {
     }
     if (so && SORTS.some((x) => x.id === so)) setSort(nextSort);
     if (q) setQuery(q);
+    if (c && b && BRANDS.find((x) => x.id === b)?.categories.includes(c)) setCat(c);
     restored.current = true;
   }, []);
   useEffect(() => {
@@ -108,9 +115,10 @@ export function SweetSwapApp() {
     if (brandId !== BRANDS[0].id) sp.set("b", brandId);
     if (sort !== "high") sp.set("s", sort);
     if (query.trim()) sp.set("q", query.trim());
+    if (cat) sp.set("c", cat);
     const qs = sp.toString();
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
-  }, [brandId, sort, query]);
+  }, [brandId, sort, query, cat]);
 
   // 선택한 행이 고정된 무대에 가려지지 않게 맞춘다 (CSS scroll-margin-top과 함께 동작)
   useEffect(() => {
@@ -163,7 +171,7 @@ export function SweetSwapApp() {
               </span>
             </p>
             <p className="readout-meta">
-              <span className="level-chip" data-level={level}>
+              <span className="level-chip" data-level={level} data-over={dailyPct >= 100} key={entry.id}>
                 {LEVEL_LABEL[level]}
               </span>
               <span>각설탕 {cubes === 0 ? "1개 미만" : `약 ${Math.round(shownCubes)}개`}</span>
@@ -183,6 +191,16 @@ export function SweetSwapApp() {
                 </button>
               ))}
             </div>
+
+            {!searching && brand.categories.length > 0 && (
+              <div className="brands cats" role="group" aria-label="분류">
+                {["", ...brand.categories].map((c) => (
+                  <button key={c || "all"} type="button" className="brand" aria-pressed={cat === c} onClick={() => setCat(c)}>
+                    {c || "전체"}
+                  </button>
+                ))}
+              </div>
+            )}
 
             <div className="toolbar">
               <label className="search">
@@ -284,13 +302,9 @@ export function SweetSwapApp() {
                           <div>
                             <dt>출처</dt>
                             <dd>
-                              <b>
-                                <span className="badge" data-grade={e.grade}>
-                                  {GRADE_LABEL[e.grade]}
-                                </span>
-                                {e.grade !== "official" && ` ${GRADE_DESC[e.grade]}`}
-                              </b>
-                              {e.note && <span>{e.note}</span>}
+                              <span className="badge" data-grade={e.grade}>
+                                {GRADE_LABEL[e.grade]}
+                              </span>
                               {e.sourceUrl && (
                                 <a href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
                                   원문 보기<span className="sr-only"> (새 창)</span>
@@ -315,7 +329,6 @@ export function SweetSwapApp() {
                             </div>
                           )}
                         </dl>
-                        <p className="detail-foot">조사일 {RESEARCH_DATE}</p>
                       </div>
                     </div>
                   </li>

@@ -8,7 +8,11 @@ export type MilkType = "whole" | "oat" | "almond" | "none";
 export interface DrinkLook {
   liquid: string; // 음료 본체 색
   top?: string; // 위층(우유 거품, 크림 등) 색
-  drizzle?: string; // 드리즐 색
+  drizzle?: string; // 드리즐 색 (휘핑이 없을 때는 수면 위에 얹는다)
+  /** 휘핑크림을 얹는다 (프라푸치노·프라페·쉐이크류). 이름 기준 연출이며 실제 토핑과 다를 수 있다. */
+  whip?: boolean;
+  /** 휘핑 위·유리 안쪽에 두르는 소스 색 (카라멜·초코) */
+  sauce?: string;
   iced: boolean;
 }
 

@@ -11,12 +11,16 @@ export interface Brand {
   id: string;
   name: string;
   count: number;
+  /** 분류가 있는 브랜드의 분류 목록 (등장 순서) */
+  categories: string[];
 }
 
 export interface DrinkEntry {
   id: string;
   brandId: string;
   brandName: string;
+  /** 브랜드 안의 분류 (메가처럼 메뉴가 많은 브랜드만) */
+  category?: string;
   name: string;
   /** 온도·크기 표기 (출처 그대로) */
   spec: string;
@@ -61,7 +65,32 @@ const LOOKS: Array<[RegExp, DrinkLook]> = [
   [/라떼|카푸치노|브레베/, { liquid: "#cfae82", top: "#f3e6d0", iced: true }],
 ];
 const DEFAULT_LOOK: DrinkLook = { liquid: "#cfae82", top: "#f3e6d0", iced: true };
-const lookFor = (name: string): DrinkLook => LOOKS.find(([re]) => re.test(name))?.[1] ?? DEFAULT_LOOK;
+
+/**
+ * 토핑은 이름으로 정한 연출이다 (출처에 토핑 정보가 없다).
+ * 휘핑: 프라푸치노·프라페·쉐이크·퐁크러쉬·빽스치노. 소스: 초코/카라멜 계열 이름.
+ */
+const WHIP_RE = /프라푸치노|프라페|쉐이크|퐁크러쉬|빽스치노/;
+const CHOCO_RE = /초코|초콜릿|모카|자바|너티|오레오|쿠키/;
+const CARAMEL_RE = /카라멜|마키아또|마끼아또|달고나|팝콘/;
+const SAUCE_CHOCO = "#3a2216";
+const SAUCE_CARAMEL = "#b8651b";
+
+function lookFor(name: string): DrinkLook {
+  const base = LOOKS.find(([re]) => re.test(name))?.[1] ?? DEFAULT_LOOK;
+  const whip = WHIP_RE.test(name);
+  const sauce = CHOCO_RE.test(name) ? SAUCE_CHOCO : CARAMEL_RE.test(name) ? SAUCE_CARAMEL : undefined;
+  // 휘핑이 있으면 위층 띠(거품) 대신 휘핑이 얹힌다. 휘핑이 없는 마키아또류는 기존처럼 수면 드리즐.
+  const look: DrinkLook = { ...base };
+  if (whip) {
+    look.whip = true;
+    delete look.top;
+    if (sauce) look.sauce = sauce;
+  } else if (sauce && CARAMEL_RE.test(name)) {
+    look.drizzle = sauce;
+  }
+  return look;
+}
 
 const brandName = new Map<string, string>(REPORT_BRANDS.map((b) => [b.id, b.name]));
 
@@ -69,6 +98,7 @@ export const ENTRIES: DrinkEntry[] = REPORT_ROWS.map((r, i) => ({
   id: `${r.brand}-${i}`,
   brandId: r.brand,
   brandName: brandName.get(r.brand) ?? r.brand,
+  category: r.category,
   name: r.name,
   spec: r.spec,
   totalG: r.totalG,
@@ -79,8 +109,12 @@ export const ENTRIES: DrinkEntry[] = REPORT_ROWS.map((r, i) => ({
   look: lookFor(r.name),
 }));
 
-export const BRANDS: Brand[] = REPORT_BRANDS.map((b) => ({
-  id: b.id,
-  name: b.name,
-  count: ENTRIES.filter((e) => e.brandId === b.id).length,
-}));
+export const BRANDS: Brand[] = REPORT_BRANDS.map((b) => {
+  const mine = ENTRIES.filter((e) => e.brandId === b.id);
+  return {
+    id: b.id,
+    name: b.name,
+    count: mine.length,
+    categories: [...new Set(mine.map((e) => e.category).filter((c): c is string => !!c))],
+  };
+});
