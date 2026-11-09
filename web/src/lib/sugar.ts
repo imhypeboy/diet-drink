@@ -43,15 +43,17 @@ export function nutrition(menu: Menu, choice: Choice): Nutrition {
   const lo = lactoseG * (1 - CONFIG.milkMlUncertainty);
   const hi = lactoseG * (1 + CONFIG.milkMlUncertainty);
   const plantSugar = choice.milk !== "whole" ? milkSugar : 0;
-  const addedMin = round1(Math.max(0, sugarG - hi - plantSugar));
-  const addedMax = round1(Math.max(0, sugarG - lo));
+  // 보고서 기반 메뉴는 보고서의 추정 첨가당을 그대로 쓴다.
+  const reported = menu.addedG !== undefined;
+  const addedMin = reported ? menu.addedG! : round1(Math.max(0, sugarG - hi - plantSugar));
+  const addedMax = reported ? menu.addedG! : round1(Math.max(0, sugarG - lo));
 
   return {
     sugarG,
     kcal,
     extraWon,
     priceWon: menu.priceWon + extraWon,
-    lactoseG: round1(lactoseG),
+    lactoseG: reported ? round1(Math.max(0, sugarG - menu.addedG!)) : round1(lactoseG),
     addedMin,
     addedMax,
     hasSugarAlcohol: syrup.sugarAlcohol && pumps > 0,

@@ -28,6 +28,16 @@ export interface Menu {
   defaultMilk: MilkType;
   look: DrinkLook;
   isSeasonal?: boolean;
+  /** 조사 보고서 기반 메뉴 전용 */
+  brandId?: string;
+  /** 보고서의 추정 첨가당(g). 있으면 유당 계산 대신 이 값을 그대로 쓴다 */
+  addedG?: number;
+  /** 보고서의 ICE/HOT 또는 규격 표기 */
+  spec?: string;
+  /** 주요 당 원료 */
+  ingredients?: string;
+  /** 브랜드 공식 자료로 확인했는지. 보고서 값은 false */
+  verified?: boolean;
 }
 
 export interface Choice {

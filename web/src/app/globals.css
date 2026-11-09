@@ -325,3 +325,7 @@ button, input { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* 브랜드 칩: 스와치 없이 이름만 */
+.brand-chip { grid-template-columns: 1fr; grid-template-rows: auto; min-width: 0; min-height: 44px; padding: 10px 16px; }
+.brand-chip .chip-name { white-space: nowrap; }

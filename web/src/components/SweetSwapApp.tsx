@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BRAND, MENUS, MILKS, SYRUPS } from "@/lib/sample-data";
+import { BRAND, MILKS, SYRUPS } from "@/lib/sample-data";
+import { BRANDS, REPORT_MENUS } from "@/lib/report-menus";
 import {
   LEVEL_LABEL,
   defaultChoice,
@@ -26,8 +27,11 @@ export function SweetSwapApp() {
   const reduced = useReducedMotion();
   const webgl = useWebGLSupport();
 
+  const [brandId, setBrandId] = useState(BRANDS[0].id);
+  const brand = BRANDS.find((b) => b.id === brandId)!;
+  const MENUS = useMemo(() => REPORT_MENUS.filter((m) => m.brandId === brandId), [brandId]);
   const [menuId, setMenuId] = useState(MENUS[0].id);
-  const menu = MENUS.find((m) => m.id === menuId)!;
+  const menu = MENUS.find((m) => m.id === menuId) ?? MENUS[0];
   const [choice, setChoice] = useState<Choice>(() => defaultChoice(MENUS[0]));
   const [query, setQuery] = useState("");
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -44,6 +48,15 @@ export function SweetSwapApp() {
   const shownCubes = useTweenedNumber(cubes, reduced);
 
   const filtered = MENUS.filter((m) => matchesQuery(m.name, query));
+
+  function pickBrand(id: string) {
+    if (id === brandId) return;
+    const first = REPORT_MENUS.find((m) => m.brandId === id)!;
+    setBrandId(id);
+    setMenuId(first.id);
+    setChoice(defaultChoice(first));
+    setQuery("");
+  }
 
   function pickMenu(m: Menu) {
     if (m.id === menuId) return;
@@ -67,7 +80,7 @@ export function SweetSwapApp() {
       <header className="topbar">
         <h1 className="wordmark">스윗스왑</h1>
         <p className="sample-tag">
-          샘플 데이터로 만든 시안이에요. 실제 메뉴·영양 값이 아니에요.
+          조사 보고서 기반 수치예요. 브랜드 공식 자료로 확인하기 전이라 달라질 수 있어요.
         </p>
       </header>
 
@@ -89,7 +102,7 @@ export function SweetSwapApp() {
           </div>
 
           <div className="readout" data-level={level}>
-            <p className="readout-menu">{menu.name}</p>
+            <p className="readout-menu">{brand.name} · {menu.name}</p>
             <p className="readout-grams" aria-live="polite">
               <span className="num">{g1(shownSugar)}</span>
               <span className="unit">g</span>
@@ -109,6 +122,23 @@ export function SweetSwapApp() {
         </section>
 
         <div className="panel">
+          {/* 브랜드 고르기 */}
+          <section className="block" aria-labelledby="brand-h">
+            <div className="block-head">
+              <h2 id="brand-h">브랜드</h2>
+              <span className="hint">{brand.volume}</span>
+            </div>
+            <ul className="menu-rail" role="list">
+              {BRANDS.map((b) => (
+                <li key={b.id}>
+                  <button type="button" className="menu-chip brand-chip" aria-pressed={b.id === brandId} onClick={() => pickBrand(b.id)}>
+                    <span className="chip-name">{b.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           {/* 메뉴 고르기 */}
           <section className="block" aria-labelledby="menu-h">
             <div className="block-head">
@@ -160,10 +190,12 @@ export function SweetSwapApp() {
           <section className="block estimate" aria-labelledby="est-h">
             <h2 id="est-h">이 중 첨가당은</h2>
             <p className="estimate-value">
-              약 {g1(now.addedMin)}~{g1(now.addedMax)}g
+              약 {g1(now.addedMin)}{now.addedMax !== now.addedMin ? `~${g1(now.addedMax)}` : ""}g
             </p>
             <p className="note">
-              {menu.milkMl > 0 && choice.milk === "whole"
+              {menu.addedG !== undefined
+                ? `총당류 ${g1(now.sugarG)}g 중 시럽·소스·파우더 등으로 더해진 당의 보고서 추정값이에요. 공식 자료로 확인하기 전 값이에요.`
+                : menu.milkMl > 0 && choice.milk === "whole"
                 ? `우유 속 유당(약 ${g1(now.lactoseG)}g)을 빼고 계산했어요. 우유 양이 공개되지 않아 범위로 보여드려요.`
                 : "우유가 없거나 식물성 우유라서, 당류 대부분이 첨가당일 가능성이 높아요."}
             </p>
@@ -257,11 +289,13 @@ export function SweetSwapApp() {
                 </p>
               )}
             </section>
-          ) : (
+          ) : menu.addedG !== undefined && base.sugarG === 0 ? null : (
             <section className="block premix" aria-labelledby="pre-h">
-              <h2 id="pre-h">이 메뉴는 당을 빼기 어려워요</h2>
+              <h2 id="pre-h">{menu.addedG !== undefined ? "같은 브랜드에서 더 낮은 메뉴" : "이 메뉴는 당을 빼기 어려워요"}</h2>
               <p className="note">
-                베이스에 당이 미리 섞여 나오는 메뉴라 옵션으로 줄일 수 없어요. 대신 같은 종류에서 당이 적은 메뉴를 골라보세요.
+                {menu.addedG !== undefined
+                  ? "보고서에는 옵션별 수치가 없어서, 같은 브랜드에서 당류가 더 낮은 메뉴를 보여드려요."
+                  : "베이스에 당이 미리 섞여 나오는 메뉴라 옵션으로 줄일 수 없어요. 대신 같은 종류에서 당이 적은 메뉴를 골라보세요."}
               </p>
               <ul className="alt-list" role="list">
                 {MENUS.filter((m) => m.id !== menu.id)
@@ -322,15 +356,17 @@ export function SweetSwapApp() {
         </div>
       </main>
 
-      <div className="cta-bar">
-        <div className="cta-price">
-          <span>예상 금액</span>
-          <strong>{won(now.priceWon)}</strong>
+      {menu.priceWon > 0 && (
+        <div className="cta-bar">
+          <div className="cta-price">
+            <span>예상 금액</span>
+            <strong>{won(now.priceWon)}</strong>
+          </div>
+          <button type="button" className="cta" onClick={() => setSheetOpen(true)}>
+            이 옵션으로 주문하기
+          </button>
         </div>
-        <button type="button" className="cta" onClick={() => setSheetOpen(true)}>
-          이 옵션으로 주문하기
-        </button>
-      </div>
+      )}
 
       <OrderSheet open={sheetOpen} onClose={() => setSheetOpen(false)} menu={menu} choice={choice} priceWon={now.priceWon} hasSugarAlcohol={now.hasSugarAlcohol} />
     </div>
