@@ -1,0 +1,51 @@
+export type MenuType = "CUSTOMIZABLE" | "PREMIX";
+export type Category = "커피" | "논커피" | "티·에이드" | "블렌디드";
+
+export type SyrupType = "classic" | "light" | "none";
+export type MilkType = "whole" | "oat" | "almond" | "none";
+
+/** 3D 씬에서 음료를 그릴 때 쓰는 모양 정보 */
+export interface DrinkLook {
+  liquid: string; // 음료 본체 색
+  top?: string; // 위층(우유 거품, 크림 등) 색
+  drizzle?: string; // 드리즐 색
+  iced: boolean;
+}
+
+export interface Menu {
+  id: string;
+  name: string;
+  /** 초성 검색용 */
+  category: Category;
+  type: MenuType;
+  priceWon: number;
+  kcalBase: number; // 시럽·우유를 뺀 나머지 열량
+  /** 시럽·우유 외 재료에 든 당(소스, 드리즐, 베이스 등) */
+  fixedSugarG: number;
+  syrupFlavor?: string; // "바닐라" 등. 없으면 시럽 옵션 없음
+  defaultPumps: number;
+  milkMl: number; // 0이면 우유 없음
+  defaultMilk: MilkType;
+  look: DrinkLook;
+  isSeasonal?: boolean;
+}
+
+export interface Choice {
+  syrup: SyrupType;
+  pumps: number;
+  milk: MilkType;
+}
+
+export interface Nutrition {
+  sugarG: number;
+  kcal: number;
+  extraWon: number;
+  priceWon: number;
+  lactoseG: number;
+  /** 첨가당 추정 범위 */
+  addedMin: number;
+  addedMax: number;
+  hasSugarAlcohol: boolean;
+}
+
+export type SugarLevel = "low" | "mid" | "high" | "very-high";
