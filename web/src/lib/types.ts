@@ -13,6 +13,10 @@ export interface DrinkLook {
   whip?: boolean;
   /** 휘핑 위·유리 안쪽에 두르는 소스 색 (카라멜·초코) */
   sauce?: string;
+  /** 위에 하얀 한 스쿱을 얹는다 (요거트스무디) */
+  scoop?: boolean;
+  /** 아래가 진한 층을 이루는 질감 (블루베리 스무디) */
+  swirl?: boolean;
   iced: boolean;
 }
 

@@ -91,3 +91,62 @@ export function setReveal(geo: THREE.TubeGeometry, frac: number) {
   const per = geo.parameters.radialSegments * 6;
   geo.setDrawRange(0, Math.floor(Math.max(0, Math.min(1, frac)) * segs) * per);
 }
+
+let scoopGeo: THREE.BufferGeometry | null = null;
+
+/** 스무디 위에 얹는 한 스쿱 (살짝 울퉁불퉁한 공) */
+export function getScoopGeometry(): THREE.BufferGeometry {
+  if (scoopGeo) return scoopGeo;
+  const geo = new THREE.SphereGeometry(0.42, 44, 30);
+  const pos = geo.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const bump = 1 + 0.035 * Math.sin(x * 11 + z * 7) * Math.cos(y * 9 + x * 5) + 0.02 * Math.sin(y * 17 + z * 13);
+    // 아랫부분은 컵 안으로 눌려 평평하게
+    pos.setXYZ(i, x * bump, y < -0.2 ? -0.2 + (y + 0.2) * 0.3 : y * bump, z * bump);
+  }
+  geo.computeVertexNormals();
+  return (scoopGeo = geo);
+}
+
+let swirlTex: THREE.CanvasTexture | null = null;
+
+/**
+ * 블루베리처럼 아래가 진하고 위로 갈수록 연해지는 스무디용 질감 (흰 줄이 섞인 진한 바닥).
+ * 흑백 값이 음료 색에 곱해진다. 위쪽 행이 컵 윗부분이다.
+ */
+export function getSwirlTexture(): THREE.CanvasTexture {
+  if (swirlTex) return swirlTex;
+  const W = 128;
+  const H = 256;
+  const c = document.createElement("canvas");
+  c.width = W;
+  c.height = H;
+  const g = c.getContext("2d")!;
+  const img = g.createImageData(W, H);
+  const smooth = (a: number, b: number, x: number) => {
+    const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  };
+  for (let y = 0; y < H; y++) {
+    const t = y / (H - 1); // 0 위 → 1 아래
+    for (let x = 0; x < W; x++) {
+      const u = (x / W) * Math.PI * 2; // 가로로 이어지게 주기 함수만 쓴다
+      const edge = 0.5 + 0.07 * Math.sin(u * 3 + t * 5) + 0.05 * Math.sin(u * 7 - t * 9) + 0.03 * Math.sin(u * 13 + t * 17);
+      const dark = smooth(edge - 0.1, edge + 0.22, t);
+      const streak = Math.pow(Math.max(0, Math.sin(u * 3 + t * 16 + 1.6 * Math.sin(u * 2 + t * 4))), 3); // 진한 곳에 섞인 흰 줄(비스듬한 결)
+      const v = 1 - 0.74 * dark + 0.3 * streak * dark;
+      const o = (y * W + x) * 4;
+      const b = Math.max(0, Math.min(255, Math.round(v * 255)));
+      img.data[o] = img.data[o + 1] = img.data[o + 2] = b;
+      img.data[o + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return (swirlTex = tex);
+}

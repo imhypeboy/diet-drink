@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { DrinkLook } from "@/lib/types";
 import { clamp01, easeInCubic, easeInOutCubic, easeOutBack, easeOutCubic, now } from "./anim";
-import { getSpiralGeometry, getWhipGeometry, setReveal } from "./whip";
+import { getScoopGeometry, getSpiralGeometry, getSwirlTexture, getWhipGeometry, setReveal } from "./whip";
 
 // 컵 치수(로컬 좌표)
 const BOTTOM = 0.12;
@@ -33,6 +33,8 @@ export function Cup({ look, menuKey, pulseKey, reducedMotion }: Props) {
   const drizzle = useRef<THREE.Group>(null);
   const ice = useRef<THREE.Group>(null);
   const whipRef = useRef<THREE.Group>(null);
+  const scoopRef = useRef<THREE.Group>(null);
+  const swirlOn = useRef(false);
 
   const liquidMat = useRef<THREE.MeshStandardMaterial>(null);
   const topMat = useRef<THREE.MeshStandardMaterial>(null);
@@ -93,6 +95,8 @@ export function Cup({ look, menuKey, pulseKey, reducedMotion }: Props) {
 
   // 휘핑·소스: 모양은 한 번만 만들어 공유한다
   const whipGeo = useMemo(getWhipGeometry, []);
+  const scoopGeo = useMemo(getScoopGeometry, []);
+  const swirlTex = useMemo(getSwirlTexture, []);
   const spiralGeo = useMemo(getSpiralGeometry, []);
   const sauceMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#3a2216", roughness: 0.28 }), []);
   const sauceColor = useMemo(() => new THREE.Color(), []);
@@ -136,6 +140,13 @@ export function Cup({ look, menuKey, pulseKey, reducedMotion }: Props) {
     const color = draining ? s.fromColor : s.toColor;
     const top = draining ? s.fromTop : s.toTop;
     liquidMat.current?.color.copy(color);
+    // 블루베리처럼 바닥이 진한 질감은 바뀔 때만 적용한다 (재컴파일 방지)
+    const wantSwirl = !!cur.swirl;
+    if (liquidMat.current && swirlOn.current !== wantSwirl) {
+      liquidMat.current.map = wantSwirl ? swirlTex : null;
+      liquidMat.current.needsUpdate = true;
+      swirlOn.current = wantSwirl;
+    }
     topMat.current?.color.copy(top);
     surfaceMat.current?.color.copy(s.hasTop ? top : tmpColor.copy(color));
 
@@ -185,6 +196,16 @@ export function Cup({ look, menuKey, pulseKey, reducedMotion }: Props) {
       wGroup.position.y = levelY - 0.03;
       wGroup.scale.set(wScale, wScale, wScale);
 
+      // 스쿱: 휘핑과 같은 타이밍으로 얹힌다
+      const scoop = scoopRef.current;
+      if (scoop) {
+        const hasScoop = !!cur.scoop;
+        const sScale = hasScoop ? (draining ? 1 - easeInCubic(clamp01(p / 0.3)) : easeOutBack(clamp01((T - 1000) / 450))) : 0;
+        scoop.visible = hasScoop && sScale > 0.001;
+        scoop.position.y = levelY - 0.05;
+        scoop.scale.set(sScale, sScale, sScale);
+      }
+
       const sauce = hasWhip ? cur.sauce : undefined;
       const reveal = sauce ? (draining ? 1 : clamp01((T - 1350) / 550)) : 0;
       if (sauce) sauceMat.color.copy(sauceColor.set(sauce));
@@ -192,7 +213,7 @@ export function Cup({ look, menuKey, pulseKey, reducedMotion }: Props) {
     }
 
     // 움직임이 남아 있을 때만 다음 프레임을 요청한다 (frameloop="demand")
-    if (p < 1 || q < 1 || (T < 1900 && (s.to.whip || s.from.whip))) invalidate();
+    if (p < 1 || q < 1 || (T < 1900 && (s.to.whip || s.from.whip || s.to.scoop || s.from.scoop))) invalidate();
   });
 
   // 유리컵 단면(Lathe)
@@ -269,6 +290,12 @@ export function Cup({ look, menuKey, pulseKey, reducedMotion }: Props) {
           <meshStandardMaterial color="#fffaf0" roughness={0.55} />
         </mesh>
         <mesh geometry={spiralGeo} material={sauceMat} />
+      </group>
+      {/* 요거트스무디 위의 한 스쿱 */}
+      <group ref={scoopRef} visible={false}>
+        <mesh geometry={scoopGeo} position={[0, 0.26, 0]}>
+          <meshStandardMaterial color="#fbf7ef" roughness={0.72} />
+        </mesh>
       </group>
       {/* 얼음 */}
       <group ref={ice}>

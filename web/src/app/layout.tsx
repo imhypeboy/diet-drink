@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "알고 마시자",
   description: "카페 음료 한 잔의 총당류를 각설탕 개수로 바로 확인해요",
   manifest: "manifest.webmanifest",
+  authors: [{ name: "강종호" }],
+  creator: "강종호",
 };
 
 export const viewport: Viewport = {

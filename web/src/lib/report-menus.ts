@@ -48,6 +48,7 @@ export const GRADE_DESC: Record<SourceGrade, string> = {
 
 /** 메뉴 이름에서 컵 색을 정한다 (위에 있는 규칙이 먼저). 3D 씬 표현용이라 수치와 무관. */
 const LOOKS: Array<[RegExp, DrinkLook]> = [
+  [/블루베리/, { liquid: "#c47fb0", iced: true }], // 블루레몬(파랑)보다 먼저: 블루베리 스무디는 보라빛 분홍이다
   [/블루|유니콘/, { liquid: "#5aa9e6", iced: true }],
   [/체리/, { liquid: "#c0394f", iced: true }],
   [/딸기|스트로베리|아사이/, { liquid: "#ea7c93", top: "#fbe3e8", iced: true }],
@@ -73,6 +74,8 @@ const DEFAULT_LOOK: DrinkLook = { liquid: "#cfae82", top: "#f3e6d0", iced: true 
 const WHIP_RE = /프라푸치노|프라페|쉐이크|퐁크러쉬|빽스치노/;
 const CHOCO_RE = /초코|초콜릿|모카|자바|너티|오레오|쿠키/;
 const CARAMEL_RE = /카라멜|마키아또|마끼아또|달고나|팝콘/;
+const BLENDED_RE = /스무디|프라페|쉐이크|퐁크러쉬|프라푸치노|블렌디드|빽스치노/; // 갈아 만든 음료는 얼음 조각이 보이지 않는다
+const SCOOP_RE = /요거트스무디/;
 const SAUCE_CHOCO = "#3a2216";
 const SAUCE_CARAMEL = "#b8651b";
 
@@ -82,6 +85,9 @@ function lookFor(name: string): DrinkLook {
   const sauce = CHOCO_RE.test(name) ? SAUCE_CHOCO : CARAMEL_RE.test(name) ? SAUCE_CARAMEL : undefined;
   // 휘핑이 있으면 위층 띠(거품) 대신 휘핑이 얹힌다. 휘핑이 없는 마키아또류는 기존처럼 수면 드리즐.
   const look: DrinkLook = { ...base };
+  if (BLENDED_RE.test(name)) look.iced = false;
+  if (SCOOP_RE.test(name)) look.scoop = true;
+  if (/블루베리/.test(name) && BLENDED_RE.test(name)) look.swirl = true;
   if (whip) {
     look.whip = true;
     delete look.top;
