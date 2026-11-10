@@ -1,9 +1,9 @@
-// 자동 생성: docs/research/cafe-sugar-report-v2.md(메가 제외, 이후 v3·빽다방 보고서로 일부 갱신)와 docs/research/mega-nutrition-transcription.md(메가) 표를 그대로 옮긴 값. 조사일 2026-11-09, 일부 브랜드는 v3(docs/research/cafe-sugar-report-v3.md, 2026-11-10)로 갱신.
+// 자동 생성: docs/research/cafe-sugar-report-v2.md(메가 제외, 이후 v3·빽다방 보고서로 일부 갱신)와 docs/research/mega-nutrition-transcription.md(메가) 표를 그대로 옮긴 값. 조사일 2026-11-09, 일부 브랜드는 v3(docs/research/cafe-sugar-report-v3.md, 2026-11-10), 빽다방 보고서, other coffee V5(docs/research/other-coffee-v5.md)로 갱신.
 // 수치는 모두 '총당류'입니다. 첨가당은 어느 출처에서도 분리 표시되지 않아 값이 없습니다.
 export type SourceGrade = "official" | "publicdb" | "thirdparty" | "secondary";
 export interface ReportRow { brand: string; category?: string; name: string; spec: string; totalG: number; kcal?: number; grade: SourceGrade; sourceUrl?: string; note?: string }
-export const REPORT_BRANDS = [{"id":"mega","name":"메가MGC커피"},{"id":"compose","name":"컴포즈커피"},{"id":"starbucks","name":"스타벅스"},{"id":"hollys","name":"할리스"},{"id":"mammoth","name":"매머드커피"},{"id":"paiks","name":"빽다방"},{"id":"twosome","name":"투썸플레이스"},{"id":"ediya","name":"이디야커피"},{"id":"oozy","name":"우지커피"},{"id":"hio","name":"하이오커피"},{"id":"tenpercent","name":"텐퍼센트커피"},{"id":"banapresso","name":"바나프레소"}] as const;
-export const REPORT_ROWS: ReportRow[] = [
+export const REPORT_BRANDS = [{"id":"mega","name":"메가MGC커피"},{"id":"compose","name":"컴포즈커피"},{"id":"starbucks","name":"스타벅스"},{"id":"hollys","name":"할리스"},{"id":"mammoth","name":"매머드커피"},{"id":"paiks","name":"빽다방"},{"id":"twosome","name":"투썸플레이스"},{"id":"ediya","name":"이디야커피"},{"id":"oozy","name":"우지커피"},{"id":"hio","name":"하이오커피"},{"id":"tenpercent","name":"텐퍼센트커피"},{"id":"banapresso","name":"바나프레소"},{"id":"tenbillion","name":"백억커피"}] as const;
+const ROWS_0: ReportRow[] = [
  {
   "brand": "mega",
   "category": "커피",
@@ -1645,24 +1645,6 @@ export const REPORT_ROWS: ReportRow[] = [
  },
  {
   "brand": "compose",
-  "name": "바닐라라떼",
-  "spec": "HOT, 591ml",
-  "totalG": 29.6,
-  "grade": "publicdb",
-  "sourceUrl": "https://gapjigi.com/scan/eatout/m/D220-723050000-0002/",
-  "note": "식약처 데이터 전재, DB 기준일 2025-05-08"
- },
- {
-  "brand": "compose",
-  "name": "카페라떼",
-  "spec": "ICED, 591ml",
-  "totalG": 10,
-  "grade": "publicdb",
-  "sourceUrl": "https://gapjigi.com/scan/eatout/b/b0u21z3r0yly5ir/",
-  "note": "식약처 데이터 전재, undefined"
- },
- {
-  "brand": "compose",
   "name": "카라멜마끼아또",
   "spec": "ICED, 591ml",
   "totalG": 30.7,
@@ -1752,51 +1734,6 @@ export const REPORT_ROWS: ReportRow[] = [
   "sourceUrl": "https://www.hollys.co.kr/menu/espresso.do"
  },
  {
-  "brand": "mammoth",
-  "name": "초코라떼",
-  "spec": "HOT, 16oz",
-  "totalG": 41.9,
-  "grade": "secondary",
-  "sourceUrl": "https://www.diningcode.com/profile.php?rid=BAhKKoYevCLn",
-  "note": "매장 후기의 영양정보"
- },
- {
-  "brand": "mammoth",
-  "name": "초코라떼",
-  "spec": "ICE, 20oz",
-  "totalG": 38.3,
-  "grade": "secondary",
-  "sourceUrl": "https://www.diningcode.com/profile.php?rid=BAhKKoYevCLn",
-  "note": "매장 후기의 영양정보"
- },
- {
-  "brand": "twosome",
-  "name": "카페 라떼",
-  "spec": "ICE, 414ml",
-  "totalG": 7,
-  "grade": "secondary",
-  "sourceUrl": "https://xn--ok1b339atva46w.com/?cat=yogurt",
-  "note": "저당위키, 공식 원문 미대조"
- },
- {
-  "brand": "twosome",
-  "name": "바닐라 라떼",
-  "spec": "HOT, 355ml",
-  "totalG": 31,
-  "grade": "secondary",
-  "sourceUrl": "https://xn--ok1b339atva46w.com/?cat=yogurt",
-  "note": "저당위키, 공식 원문 미대조"
- },
- {
-  "brand": "twosome",
-  "name": "카페 모카",
-  "spec": "ICE, 414ml",
-  "totalG": 31,
-  "grade": "secondary",
-  "sourceUrl": "https://xn--ok1b339atva46w.com/?cat=yogurt",
-  "note": "저당위키, 공식 원문 미대조"
- },
- {
   "brand": "ediya",
   "name": "너티초콜릿",
   "spec": "ICE, L 컵 532ml",
@@ -1825,15 +1762,6 @@ export const REPORT_ROWS: ReportRow[] = [
   "note": "매장 후기"
  },
  {
-  "brand": "tenpercent",
-  "name": "텐라떼",
-  "spec": "ICE, 10oz",
-  "totalG": 22.58,
-  "grade": "secondary",
-  "sourceUrl": "https://www.diningcode.com/profile.php?rid=WPiNoqZZ2BIh",
-  "note": "매장 후기; 위 디카페인 제품과 레시피·게시 시점이 다를 수 있음"
- },
- {
   "brand": "banapresso",
   "name": "화이트 아메리카노",
   "spec": "미확인",
@@ -1849,16 +1777,6 @@ export const REPORT_ROWS: ReportRow[] = [
   "spec": "미확인",
   "totalG": 0,
   "kcal": 2,
-  "grade": "official",
-  "sourceUrl": "https://www.banapresso.com/info/tasty/31",
-  "note": "당시 공식 게시물(2025-06) 기준, 현재 레시피와 다를 수 있음"
- },
- {
-  "brand": "banapresso",
-  "name": "카페라떼",
-  "spec": "미확인",
-  "totalG": 12.15,
-  "kcal": 164,
   "grade": "official",
   "sourceUrl": "https://www.banapresso.com/info/tasty/31",
   "note": "당시 공식 게시물(2025-06) 기준, 현재 레시피와 다를 수 있음"
@@ -1920,15 +1838,6 @@ export const REPORT_ROWS: ReportRow[] = [
   "totalG": 25,
   "grade": "thirdparty",
   "sourceUrl": "https://cafe-menu-beta-three.vercel.app/menu/671925e5981d53715b66e77d",
-  "note": "제3자 사이트 전재, 기준일 미확인"
- },
- {
-  "brand": "twosome",
-  "name": "아이스 바닐라라떼",
-  "spec": "Regular, 414ml",
-  "totalG": 23,
-  "grade": "thirdparty",
-  "sourceUrl": "https://cafe-menu-beta-three.vercel.app/menu/6701163748f2f5701ae8bb4e",
   "note": "제3자 사이트 전재, 기준일 미확인"
  },
  {
@@ -2772,86 +2681,6 @@ export const REPORT_ROWS: ReportRow[] = [
   "sourceUrl": "https://www.hollys.co.kr/menu/signature.do"
  },
  {
-  "brand": "mammoth",
-  "name": "시그니처 라떼",
-  "spec": "HOT, 16oz",
-  "totalG": 22.4,
-  "grade": "official",
-  "sourceUrl": "https://mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=780"
- },
- {
-  "brand": "mammoth",
-  "name": "시그니처 라떼",
-  "spec": "ICE, 22oz",
-  "totalG": 16.8,
-  "grade": "official",
-  "sourceUrl": "https://mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=780"
- },
- {
-  "brand": "mammoth",
-  "name": "바닐라 라떼",
-  "spec": "HOT, 16oz",
-  "totalG": 37.16,
-  "grade": "official",
-  "sourceUrl": "https://www.mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=129"
- },
- {
-  "brand": "mammoth",
-  "name": "바닐라 라떼",
-  "spec": "ICE, 22oz",
-  "totalG": 33.56,
-  "grade": "official",
-  "sourceUrl": "https://www.mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=129"
- },
- {
-  "brand": "mammoth",
-  "name": "고구마 라떼",
-  "spec": "HOT, 16oz",
-  "totalG": 39.43,
-  "grade": "official",
-  "sourceUrl": "https://www.mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=149"
- },
- {
-  "brand": "mammoth",
-  "name": "고구마 라떼",
-  "spec": "ICE, 22oz",
-  "totalG": 42.09,
-  "grade": "official",
-  "sourceUrl": "https://www.mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=149"
- },
- {
-  "brand": "mammoth",
-  "name": "말차 클래식 라떼",
-  "spec": "HOT, 16oz",
-  "totalG": 48.7,
-  "grade": "official",
-  "sourceUrl": "https://mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=793"
- },
- {
-  "brand": "mammoth",
-  "name": "말차 클래식 라떼",
-  "spec": "ICE, 22oz",
-  "totalG": 45.1,
-  "grade": "official",
-  "sourceUrl": "https://mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=793"
- },
- {
-  "brand": "mammoth",
-  "name": "디카페인 돌체 콜드브루 라떼",
-  "spec": "HOT, 16oz",
-  "totalG": 48.6,
-  "grade": "official",
-  "sourceUrl": "https://www.mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=112"
- },
- {
-  "brand": "mammoth",
-  "name": "디카페인 돌체 콜드브루 라떼",
-  "spec": "ICE, 22oz",
-  "totalG": 43.2,
-  "grade": "official",
-  "sourceUrl": "https://www.mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=112"
- },
- {
   "brand": "twosome",
   "name": "구운 밤 라떼",
   "spec": "온도 미확인, 355ml",
@@ -3079,7 +2908,9 @@ export const REPORT_ROWS: ReportRow[] = [
   "grade": "official",
   "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
   "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
- },
+ }
+];
+const ROWS_1: ReportRow[] = [
  {
   "brand": "hio",
   "category": "커피",
@@ -3867,24 +3698,6 @@ export const REPORT_ROWS: ReportRow[] = [
   "totalG": 13,
   "grade": "official",
   "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=12%2C&skeyword="
- },
- {
-  "brand": "compose",
-  "name": "고구마라떼",
-  "spec": "ICE, 591ml",
-  "totalG": 37.2,
-  "grade": "thirdparty",
-  "sourceUrl": "https://gapjigi.com/scan/eatout/b/b0u21z3r0yly5ir/",
-  "note": "제3자 목록, 공식 원문 미대조"
- },
- {
-  "brand": "compose",
-  "name": "그린티라떼",
-  "spec": "ICE, 591ml",
-  "totalG": 42,
-  "grade": "thirdparty",
-  "sourceUrl": "https://gapjigi.com/scan/eatout/b/b0u21z3r0yly5ir/",
-  "note": "제3자 목록, 공식 원문 미대조"
  },
  {
   "brand": "oozy",
@@ -5866,7 +5679,9 @@ export const REPORT_ROWS: ReportRow[] = [
   "totalG": 32,
   "grade": "official",
   "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
- },
+ }
+];
+const ROWS_2: ReportRow[] = [
  {
   "brand": "paiks",
   "category": "음료",
@@ -6326,5 +6141,5148 @@ export const REPORT_ROWS: ReportRow[] = [
   "totalG": 103,
   "grade": "official",
   "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "mammoth",
+  "name": "아메리카노",
+  "spec": "HOT, 16oz",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "아메리카노",
+  "spec": "ICE, 22oz",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "꿀 커피",
+  "spec": "HOT, 16oz",
+  "totalG": 20.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "꿀 커피",
+  "spec": "ICE, 22oz",
+  "totalG": 20.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "카페 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 14.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "카페 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 10.8,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "시그니처 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 22.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "시그니처 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 16.8,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "골든 코코넛 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 19.8,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "골든 코코넛 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 14.9,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "꿀 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 34.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "꿀 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 31.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "바닐라 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 38.9,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "바닐라 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 35.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사, 개별 메뉴 페이지는 ICE 22oz 33.56g로 다르게 표기"
+ },
+ {
+  "brand": "mammoth",
+  "name": "아몬드 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 38.9,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "아몬드 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 35.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "카페 모카",
+  "spec": "HOT, 16oz",
+  "totalG": 35.9,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "카페 모카",
+  "spec": "ICE, 22oz",
+  "totalG": 32.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "헤이즐넛 커피",
+  "spec": "HOT, 16oz",
+  "totalG": 24.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "헤이즐넛 커피",
+  "spec": "ICE, 22oz",
+  "totalG": 24.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "헤이즐넛 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 39.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "헤이즐넛 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 35.5,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "헤이즐넛 모카",
+  "spec": "HOT, 16oz",
+  "totalG": 45.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "헤이즐넛 모카",
+  "spec": "ICE, 22oz",
+  "totalG": 42.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "베트남 연유 커피",
+  "spec": "HOT, 16oz",
+  "totalG": 57,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "베트남 연유 커피",
+  "spec": "ICE, 22oz",
+  "totalG": 74.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "믹스 커피",
+  "spec": "HOT, 16oz",
+  "totalG": 48.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "믹스 커피",
+  "spec": "ICE, 22oz",
+  "totalG": 48.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "솔티드 카라멜 마키아토",
+  "spec": "HOT, 16oz",
+  "totalG": 48,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "솔티드 카라멜 마키아토",
+  "spec": "ICE, 22oz",
+  "totalG": 44.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "아샷추 복숭아 아이스티",
+  "spec": "ICE, 22oz",
+  "totalG": 49.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "아인슈페너 커피",
+  "spec": "ICE, 14oz",
+  "totalG": 9.6,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "아인슈페너 라떼",
+  "spec": "ICE, 14oz",
+  "totalG": 15,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "바닐라 크럼블 아이스크림 라떼",
+  "spec": "ICE, 14oz",
+  "totalG": 43.5,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 아메리카노",
+  "spec": "HOT, 16oz",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 아메리카노",
+  "spec": "ICE, 22oz",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 꿀 커피",
+  "spec": "HOT, 16oz",
+  "totalG": 20.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 꿀 커피",
+  "spec": "ICE, 22oz",
+  "totalG": 20.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 카페 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 14.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 카페 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 10.8,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 시그니처 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 22.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 시그니처 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 16.8,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 꿀 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 34.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 꿀 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 31.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 바닐라 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 38.9,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 바닐라 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 35.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 아몬드 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 38.9,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 아몬드 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 35.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 카페 모카",
+  "spec": "HOT, 16oz",
+  "totalG": 35.9,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 카페 모카",
+  "spec": "ICE, 22oz",
+  "totalG": 32.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 헤이즐넛 커피",
+  "spec": "HOT, 16oz",
+  "totalG": 24.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 헤이즐넛 커피",
+  "spec": "ICE, 22oz",
+  "totalG": 24.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 헤이즐넛 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 39.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 헤이즐넛 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 35.5,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 헤이즐넛 모카",
+  "spec": "HOT, 16oz",
+  "totalG": 45.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 헤이즐넛 모카",
+  "spec": "ICE, 22oz",
+  "totalG": 42.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 베트남 연유 커피",
+  "spec": "HOT, 16oz",
+  "totalG": 57,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 베트남 연유 커피",
+  "spec": "ICE, 22oz",
+  "totalG": 74.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 솔티드 카라멜 마키아토",
+  "spec": "HOT, 16oz",
+  "totalG": 48,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 솔티드 카라멜 마키아토",
+  "spec": "ICE, 22oz",
+  "totalG": 44.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "콜드브루",
+  "spec": "HOT, 16oz",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "콜드브루",
+  "spec": "ICE, 22oz",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "콜드브루 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 14.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "콜드브루 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 10.8,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 콜드브루",
+  "spec": "HOT, 16oz",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 콜드브루",
+  "spec": "ICE, 22oz",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 콜드브루 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 14.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 콜드브루 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 10.8,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 돌체 콜드브루 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 48.6,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 돌체 콜드브루 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 45,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 달고나 콜드브루 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 54.9,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 달고나 콜드브루 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 51.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "레몬 토닉 콜드브루",
+  "spec": "ICE, 22oz",
+  "totalG": 53.2,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "초코 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 41.9,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "초코 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 38.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "말차 클래식 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 48.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "말차 클래식 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 45.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "고구마 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 45.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "고구마 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 42.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "토피넛 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 37.8,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "토피넛 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 34.2,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "딸기 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 73.5,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "곡물 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 27,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "곡물 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 26.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "로얄 밀크티",
+  "spec": "HOT, 16oz",
+  "totalG": 39.6,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "로얄 밀크티",
+  "spec": "ICE, 22oz",
+  "totalG": 36,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "유자 티 / 에이드",
+  "spec": "HOT, 16oz",
+  "totalG": 55,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "유자 티 / 에이드",
+  "spec": "ICE, 22oz",
+  "totalG": 70.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "한라봉 티 / 에이드",
+  "spec": "HOT, 16oz",
+  "totalG": 50.5,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "한라봉 티 / 에이드",
+  "spec": "ICE, 22oz",
+  "totalG": 65.6,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "자몽 티 / 에이드",
+  "spec": "HOT, 16oz",
+  "totalG": 31.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "자몽 티 / 에이드",
+  "spec": "ICE, 22oz",
+  "totalG": 58.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "자몽허니 블랙티",
+  "spec": "HOT, 16oz",
+  "totalG": 37,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "자몽허니 블랙티",
+  "spec": "ICE, 22oz",
+  "totalG": 37,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "블루레몬 티 / 에이드",
+  "spec": "HOT, 16oz",
+  "totalG": 53.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "블루레몬 티 / 에이드",
+  "spec": "ICE, 22oz",
+  "totalG": 71.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "장수 오미자 티 / 에이드",
+  "spec": "HOT, 16oz",
+  "totalG": 24.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "장수 오미자 티 / 에이드",
+  "spec": "ICE, 22oz",
+  "totalG": 51.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "레몬밤 민트티",
+  "spec": "HOT, 16oz",
+  "totalG": 46.8,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "레몬밤 민트티",
+  "spec": "ICE, 22oz",
+  "totalG": 46.8,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "히비스커스 유자티",
+  "spec": "HOT, 16oz",
+  "totalG": 44.2,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "히비스커스 유자티",
+  "spec": "ICE, 22oz",
+  "totalG": 44.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "지리산 청매실티",
+  "spec": "HOT, 16oz",
+  "totalG": 42.6,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "지리산 청매실티",
+  "spec": "ICE, 22oz",
+  "totalG": 42.6,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "캐모마일티",
+  "spec": "HOT, 16oz",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "캐모마일티",
+  "spec": "ICE, 22oz",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "페퍼민트티",
+  "spec": "HOT, 16oz",
+  "totalG": 0.6,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "페퍼민트티",
+  "spec": "ICE, 22oz",
+  "totalG": 0.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "얼그레이티",
+  "spec": "HOT, 16oz",
+  "totalG": 0.2,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "얼그레이티",
+  "spec": "ICE, 22oz",
+  "totalG": 0.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "레몬&오렌지 홍차티",
+  "spec": "HOT, 16oz",
+  "totalG": 0.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "레몬&오렌지 홍차티",
+  "spec": "ICE, 22oz",
+  "totalG": 0.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "애플 히비스커스티",
+  "spec": "HOT, 16oz",
+  "totalG": 0.2,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "애플 히비스커스티",
+  "spec": "ICE, 22oz",
+  "totalG": 0.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "오렌지 루이보스티",
+  "spec": "HOT, 16oz",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "오렌지 루이보스티",
+  "spec": "ICE, 22oz",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "청포도 에이드",
+  "spec": "ICE, 22oz",
+  "totalG": 57.9,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "깔라만시 에이드",
+  "spec": "ICE, 22oz",
+  "totalG": 43.5,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "제로 체리콕 에이드",
+  "spec": "ICE, 22oz",
+  "totalG": 0.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "매머드 에이드",
+  "spec": "ICE, 32oz",
+  "totalG": 87.3,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "플레인 요거트 스무디",
+  "spec": "ICE, 22oz",
+  "totalG": 51.9,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "딸기 요거트 스무디",
+  "spec": "ICE, 22oz",
+  "totalG": 70.2,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "블루베리 요거트 스무디",
+  "spec": "ICE, 22oz",
+  "totalG": 68.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "밀크쉐이크",
+  "spec": "ICE, 22oz",
+  "totalG": 46.6,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "딸기 밀크쉐이크",
+  "spec": "ICE, 22oz",
+  "totalG": 74.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "피넛버터 밀크쉐이크",
+  "spec": "ICE, 22oz",
+  "totalG": 59.5,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "곡물 쉐이크",
+  "spec": "ICE, 22oz",
+  "totalG": 56.5,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "민트 초코 프라페",
+  "spec": "ICE, 22oz",
+  "totalG": 66,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "자바칩 프라페",
+  "spec": "ICE, 22oz",
+  "totalG": 85.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "오레오 초코 프라페",
+  "spec": "ICE, 22oz",
+  "totalG": 68.8,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "mammoth",
+  "name": "초코 프라페",
+  "spec": "ICE, 22oz",
+  "totalG": 81.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/notice/view.html?noticeSeq=129",
+  "note": "공식 영양성분표 2026.10.08 일부 전사"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "다크 아메리카노",
+  "spec": "HOT, 384ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "다크 아메리카노",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "미디엄 아메리카노",
+  "spec": "HOT, 384ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "미디엄 아메리카노",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "디카페인 아메리카노",
+  "spec": "HOT, 384ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "디카페인 아메리카노",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "카페라떼",
+  "spec": "HOT, 384ml",
+  "totalG": 12.99,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "카페라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 7.84,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "아인슈페너",
+  "spec": "HOT, 384ml",
+  "totalG": 20.57,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "아인슈페너",
+  "spec": "ICE, 473ml",
+  "totalG": 18.3,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "바닐라빈라떼",
+  "spec": "HOT, 384ml",
+  "totalG": 33.16,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "바닐라빈라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 24.46,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "돌체라떼",
+  "spec": "HOT, 384ml",
+  "totalG": 38.97,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "돌체라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 28.04,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "카페모카",
+  "spec": "HOT, 384ml",
+  "totalG": 34.74,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "카페모카",
+  "spec": "ICE, 473ml",
+  "totalG": 22.7,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "콜드브루",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "디카페인 콜드브루",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "돌체 콜드브루라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 29.85,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "디카페인 돌체 콜드브루라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 29.26,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "토닉커피",
+  "spec": "ICE, 473ml",
+  "totalG": 26.36,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "쇼콜라프레소",
+  "spec": "온도·제공량 미표기",
+  "totalG": 16.07,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "솔티드밀크카라멜",
+  "spec": "ICE, 473ml",
+  "totalG": 33.62,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "플랫화이트",
+  "spec": "ICE, 473ml",
+  "totalG": 6.17,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "텐라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 22.58,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "시그니처라떼",
+  "spec": "414ml",
+  "totalG": 29,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "리얼초코",
+  "spec": "HOT, 384ml",
+  "totalG": 39.49,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "리얼초코",
+  "spec": "ICE, 473ml",
+  "totalG": 29.31,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "로얄밀크티",
+  "spec": "HOT, 384ml",
+  "totalG": 34.33,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "로얄밀크티",
+  "spec": "ICE, 473ml",
+  "totalG": 34.33,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "블랙자몽티",
+  "spec": "HOT, 384ml",
+  "totalG": 60.57,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "블랙자몽티",
+  "spec": "ICE, 473ml",
+  "totalG": 44.58,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "고흥유자차",
+  "spec": "HOT, 384ml",
+  "totalG": 71.98,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "허니레몬티",
+  "spec": "HOT, 384ml",
+  "totalG": 50.93,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "허니자몽티",
+  "spec": "HOT, 384ml",
+  "totalG": 66.87,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "레몬에이드",
+  "spec": "ICE, 473ml",
+  "totalG": 45.57,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "자몽에이드",
+  "spec": "ICE, 473ml",
+  "totalG": 47.47,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "오렌지에이드",
+  "spec": "ICE, 473ml",
+  "totalG": 36.56,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "아보카도바나나스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 33.07,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "애플망고스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 38.51,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "플레인 요거트 스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 55.63,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "블루베리 요거트 스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 70.08,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "스트로베리 요거트 스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 63.1,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "제로 피치 스윗티",
+  "spec": "ICE, 473ml",
+  "totalG": 0.2,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "제로 석류 스윗티",
+  "spec": "ICE, 473ml",
+  "totalG": 0.6,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "tenpercent",
+  "name": "제로 체리 콕",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(2025년 11월 개정으로 보임), 게시 출처·현재 유효성 미확인"
+ },
+ {
+  "brand": "compose",
+  "name": "에스프레소",
+  "spec": "45ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "아메리카노",
+  "spec": "HOT, 591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "아메리카노",
+  "spec": "ICE, 591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 아메리카노",
+  "spec": "ICE, 946ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "카페라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 14,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "카페라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 10,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "카푸치노",
+  "spec": "HOT, 591ml",
+  "totalG": 13,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "바닐라라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 19,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "바닐라라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 15,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "헤이즐넛라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 19,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "헤이즐넛라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 15,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "돌체라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 39,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "돌체라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 30,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "달고나라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 46,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "아샷추",
+  "spec": "ICE, 591ml",
+  "totalG": 45,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 아샷추",
+  "spec": "ICE, 946ml",
+  "totalG": 67,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 카페라떼",
+  "spec": "ICE, 946ml",
+  "totalG": 18,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 바닐라라떼",
+  "spec": "ICE, 946ml",
+  "totalG": 26,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 헤이즐넛라떼",
+  "spec": "ICE, 946ml",
+  "totalG": 26,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 돌체라떼",
+  "spec": "ICE, 946ml",
+  "totalG": 58,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "꿀 아메리카노",
+  "spec": "HOT, 591ml",
+  "totalG": 42,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "꿀 아메리카노",
+  "spec": "ICE, 591ml",
+  "totalG": 35,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "컴포즈 믹스커피",
+  "spec": "ICE, 591ml",
+  "totalG": 29,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "콜드브루",
+  "spec": "HOT, 591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "콜드브루",
+  "spec": "ICE, 591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "콜드브루라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 13,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "콜드브루라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 8,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인 콜드브루",
+  "spec": "HOT, 591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인 콜드브루",
+  "spec": "ICE, 591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인 콜드브루라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 13,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인 콜드브루라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 8,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인커피",
+  "spec": "HOT, 591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인커피",
+  "spec": "ICE, 591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 디카페인커피",
+  "spec": "ICE, 946ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 14,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 10,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 디카페인라떼",
+  "spec": "ICE, 946ml",
+  "totalG": 18,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인바닐라라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 19,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인바닐라라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 15,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인헤이즐넛라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 19,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인헤이즐넛라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 15,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인돌체라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 39,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인돌체라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 30,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "더블초코라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 67,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "더블초코라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 58,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "곡물라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 48,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "곡물라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 45,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "그린티라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 53,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "그린티라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 44,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "쿠키초코라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 75,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "쿠키초코라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 73,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "밀크티",
+  "spec": "HOT, 591ml",
+  "totalG": 34,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "밀크티",
+  "spec": "ICE, 591ml",
+  "totalG": 32,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "흑당 라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 47,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "흑당 버블 라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 50,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "딸기라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 69,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "망고라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 67,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "고구마라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 51,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "고구마라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 42,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "블루베리라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 71,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "오렌지당근주스",
+  "spec": "ICE, 591ml",
+  "totalG": 37,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "키위주스",
+  "spec": "ICE, 591ml",
+  "totalG": 43,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "딸기주스",
+  "spec": "ICE, 591ml",
+  "totalG": 50,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "딸기스무디",
+  "spec": "ICE, 591ml",
+  "totalG": 106,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "망고스무디",
+  "spec": "ICE, 591ml",
+  "totalG": 98,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "블루베리스무디",
+  "spec": "ICE, 591ml",
+  "totalG": 93,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "플레인요거트스무디",
+  "spec": "ICE, 591ml",
+  "totalG": 60,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "딸기요거트스무디",
+  "spec": "ICE, 591ml",
+  "totalG": 67,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "망고요거트스무디",
+  "spec": "ICE, 591ml",
+  "totalG": 66,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "블루베리요거트스무디",
+  "spec": "ICE, 591ml",
+  "totalG": 67,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "망고에이드",
+  "spec": "ICE, 591ml",
+  "totalG": 43,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "자몽에이드",
+  "spec": "ICE, 591ml",
+  "totalG": 49,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
  }
 ];
+const ROWS_3: ReportRow[] = [
+ {
+  "brand": "compose",
+  "name": "레몬에이드",
+  "spec": "ICE, 591ml",
+  "totalG": 44,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "유자에이드",
+  "spec": "ICE, 591ml",
+  "totalG": 67,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "블루레몬에이드",
+  "spec": "ICE, 591ml",
+  "totalG": 51,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "청포도에이드",
+  "spec": "ICE, 591ml",
+  "totalG": 52,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "페퍼민트",
+  "spec": "591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "캐모마일",
+  "spec": "591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "히비스커스",
+  "spec": "591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "얼그레이",
+  "spec": "591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "블랙퍼스트",
+  "spec": "591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "아이스티",
+  "spec": "HOT, 591ml",
+  "totalG": 45,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "아이스티",
+  "spec": "ICE, 591ml",
+  "totalG": 45,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 아이스티",
+  "spec": "ICE, 946ml",
+  "totalG": 67,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인 아이스티",
+  "spec": "ICE, 591ml",
+  "totalG": 24,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "제로슈가 제로칼로리 아이스티",
+  "spec": "ICE, 591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "디카페인 제로슈가 제로칼로리 아이스티",
+  "spec": "ICE, 591ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 디카페인 아이스티",
+  "spec": "ICE, 946ml",
+  "totalG": 36,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 제로슈가 제로칼로리 아이스티",
+  "spec": "ICE, 946ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 디카페인 제로슈가 제로칼로리 아이스티",
+  "spec": "ICE, 946ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 아망추",
+  "spec": "ICE, 946ml",
+  "totalG": 81,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "자몽허니블랙티",
+  "spec": "HOT, 591ml",
+  "totalG": 63,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "자몽허니블랙티",
+  "spec": "ICE, 591ml",
+  "totalG": 56,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "허니유자티",
+  "spec": "591ml",
+  "totalG": 49,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "허니자몽티",
+  "spec": "591ml",
+  "totalG": 60,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "허니레몬티",
+  "spec": "591ml",
+  "totalG": 55,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "매실차",
+  "spec": "591ml",
+  "totalG": 44,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "쌍화차",
+  "spec": "591ml",
+  "totalG": 54,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "청귤생강차",
+  "spec": "591ml",
+  "totalG": 46,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "리얼초코자바칩프라페",
+  "spec": "591ml",
+  "totalG": 71,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "쿠키초코프라페",
+  "spec": "591ml",
+  "totalG": 59,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "모카자바칩프라페",
+  "spec": "591ml",
+  "totalG": 68,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "그린티프라페",
+  "spec": "591ml",
+  "totalG": 89,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "플레인 밀크쉐이크",
+  "spec": "591ml",
+  "totalG": 53,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "팥절미 밀크쉐이크",
+  "spec": "591ml",
+  "totalG": 96,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "쿠키 밀크쉐이크",
+  "spec": "591ml",
+  "totalG": 66,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "캔디소다 밀크쉐이크",
+  "spec": "591ml",
+  "totalG": 69,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "커피 밀크쉐이크",
+  "spec": "591ml",
+  "totalG": 56,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "아이스크림 카페라떼",
+  "spec": "414ml",
+  "totalG": 22,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "솔티드 카라멜 아이스크림 라떼",
+  "spec": "414ml",
+  "totalG": 33,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "아이스크림 자바칩",
+  "spec": "414ml",
+  "totalG": 59,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "아이스크림 쿠키앤초코",
+  "spec": "414ml",
+  "totalG": 54,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "아이스크림 모카",
+  "spec": "414ml",
+  "totalG": 34,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "아이스크림 초코딸기",
+  "spec": "414ml",
+  "totalG": 59,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "바닐라 크림 라떼",
+  "spec": "414ml",
+  "totalG": 38,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "너티 크림 라떼",
+  "spec": "414ml",
+  "totalG": 23,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "논산에서 온 수박주스",
+  "spec": "591ml",
+  "totalG": 52,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "솔티드 콜리치",
+  "spec": "591ml",
+  "totalG": 40,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "빅포즈 솔티드 콜리치",
+  "spec": "946ml",
+  "totalG": 73,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "구미식 사이다 수박화채",
+  "spec": "591ml",
+  "totalG": 79,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "구미식 딸기우유 수박화채",
+  "spec": "591ml",
+  "totalG": 93,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "비스코프 라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 66,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "비스코프 라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 62,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "딸기 자스민 밀크 티브리즈",
+  "spec": "HOT, 591ml",
+  "totalG": 34,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "딸기 자스민 밀크 티브리즈",
+  "spec": "ICE, 591ml",
+  "totalG": 33,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "요거폼 포도자스민 티브리즈",
+  "spec": "591ml",
+  "totalG": 50,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "딥라떼",
+  "spec": "414ml",
+  "totalG": 30,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "딥라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 36,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "딥라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 36,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "치즈 딥라떼",
+  "spec": "414ml",
+  "totalG": 32,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "치즈 딥라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 49,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "치즈 딥라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 49,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "슈 클라우드 라떼",
+  "spec": "414ml",
+  "totalG": 27,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "슈 클라우드 라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 40,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "슈 클라우드 라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 40,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "커피 클라우드 라떼",
+  "spec": "414ml",
+  "totalG": 22,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "커피 클라우드 라떼",
+  "spec": "HOT, 591ml",
+  "totalG": 36,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "커피 클라우드 라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 36,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "compose",
+  "name": "청귤캐모마일티",
+  "spec": "591ml",
+  "totalG": 13,
+  "grade": "official",
+  "sourceUrl": "https://composecoffee.com/notice/112590",
+  "note": "공식 공지 PDF 일부 전사(정수 표기)"
+ },
+ {
+  "brand": "banapresso",
+  "name": "카페라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 13.5,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu?m=9",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "카페라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 8.55,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu?m=9",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "아그작라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 35.92,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "바닐라빈라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 21.92,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "아메리카노",
+  "spec": "ICE, 650ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "시그니처아메리카노",
+  "spec": "ICE, 650ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "오렌지아메리카노",
+  "spec": "ICE, 650ml",
+  "totalG": 29.67,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "아샷추",
+  "spec": "ICE, 650ml",
+  "totalG": 47.47,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "바나리카노",
+  "spec": "ICE, 940ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "크리미라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 16.49,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "빅바나 카페라떼",
+  "spec": "ICE, 940ml",
+  "totalG": 18,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "바닐라빈크리미라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 25.42,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "빅바나 크리미라떼",
+  "spec": "ICE, 940ml",
+  "totalG": 34.8,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "아이스크림라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 13.3,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "코코넛연유라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 32.45,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "제로슈가 아샷추",
+  "spec": "ICE, 650ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "저당 크리미라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 8.16,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "스위티소금라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 36.05,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "연유라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 32.75,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "바닐라빈크림아메리카노",
+  "spec": "ICE, 650ml",
+  "totalG": 9.91,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "강남다방커피",
+  "spec": "ICE, 650ml",
+  "totalG": 30.54,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "밀크카라멜마키아또",
+  "spec": "ICE, 650ml",
+  "totalG": 45.35,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "바닐라빈크리미더블샷",
+  "spec": "ICE, 295ml",
+  "totalG": 20.38,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "빅바나 아샷추",
+  "spec": "ICE, 940ml",
+  "totalG": 85.44,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "빅바나 강남다방커피",
+  "spec": "ICE, 940ml",
+  "totalG": 48.68,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "빅바나 저당 크리미라떼",
+  "spec": "ICE, 940ml",
+  "totalG": 17.17,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "빅바나 제로슈가 아샷추",
+  "spec": "ICE, 940ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "카푸치노",
+  "spec": "HOT, 450ml",
+  "totalG": 12.09,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "banapresso",
+  "name": "오렌지라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 36.82,
+  "grade": "official",
+  "sourceUrl": "https://banapresso.com/menu",
+  "note": "공식 메뉴 상세 일부 확인"
+ },
+ {
+  "brand": "tenbillion",
+  "name": "카페라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 6.35,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/menu",
+  "note": "공식 메뉴 상세, 카페라떼만 확인"
+ },
+ {
+  "brand": "tenbillion",
+  "name": "카페라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 13.1,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/menu",
+  "note": "공식 메뉴 상세, 카페라떼만 확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "스페니쉬 연유 라떼",
+  "spec": "HOT, R 355ml",
+  "totalG": 30,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "스페니쉬 연유 라떼",
+  "spec": "HOT, L 473ml",
+  "totalG": 36,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "카라멜 마키아또",
+  "spec": "HOT, R 355ml",
+  "totalG": 28,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "카라멜 마키아또",
+  "spec": "HOT, L 473ml",
+  "totalG": 36,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "바닐라 라떼",
+  "spec": "HOT, R 355ml",
+  "totalG": 30,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "바닐라 라떼",
+  "spec": "HOT, L 473ml",
+  "totalG": 40,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "카페 모카",
+  "spec": "HOT, R 355ml",
+  "totalG": 31,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "카페 모카",
+  "spec": "HOT, L 473ml",
+  "totalG": 41,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "카페라떼",
+  "spec": "HOT, R 355ml",
+  "totalG": 11,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "카페라떼",
+  "spec": "HOT, L 473ml",
+  "totalG": 14,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "카푸치노",
+  "spec": "HOT, R 355ml",
+  "totalG": 9,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "카푸치노",
+  "spec": "HOT, L 473ml",
+  "totalG": 12,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "숏 라떼",
+  "spec": "HOT, SHORT",
+  "totalG": 7,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "아메리카노",
+  "spec": "HOT, R 355ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "아메리카노",
+  "spec": "HOT, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "롱블랙",
+  "spec": "HOT, SHORT",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "에스프레소",
+  "spec": "HOT, 싱글",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "에스프레소",
+  "spec": "HOT, 더블",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "에스프레소 콘 파나",
+  "spec": "HOT, 싱글",
+  "totalG": 2,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "에스프레소 콘 파나",
+  "spec": "HOT, 더블",
+  "totalG": 3,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "1호점 신촌 커피",
+  "spec": "HOT, R 355ml",
+  "totalG": 30,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "1호점 신촌 커피",
+  "spec": "HOT, L 473ml",
+  "totalG": 40,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "아인슈페너",
+  "spec": "HOT, R 355ml",
+  "totalG": 19,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "아인슈페너",
+  "spec": "HOT, L 473ml",
+  "totalG": 22,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "디카페인 오트 화이트 카페",
+  "spec": "HOT, R 355ml",
+  "totalG": 19,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "디카페인 오트 화이트 카페",
+  "spec": "HOT, L 473ml",
+  "totalG": 25,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "디카페인 데이앤나잇",
+  "spec": "HOT, R 355ml",
+  "totalG": 7,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 HOT",
+  "name": "디카페인 데이앤나잇",
+  "spec": "HOT, L 473ml",
+  "totalG": 7,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "스페니쉬 연유 카페라떼",
+  "spec": "ICE, R 414ml",
+  "totalG": 36,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "스페니쉬 연유 카페라떼",
+  "spec": "ICE, L 473ml",
+  "totalG": 46,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "스페니쉬 연유 카페라떼",
+  "spec": "ICE, M 591ml",
+  "totalG": 55,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "카라멜 마키아또",
+  "spec": "ICE, R 414ml",
+  "totalG": 24,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "카라멜 마키아또",
+  "spec": "ICE, L 473ml",
+  "totalG": 30,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "카라멜 마키아또",
+  "spec": "ICE, M 591ml",
+  "totalG": 36,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "바닐라 라떼",
+  "spec": "ICE, R 414ml",
+  "totalG": 23,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "바닐라 라떼",
+  "spec": "ICE, L 473ml",
+  "totalG": 30,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "바닐라 라떼",
+  "spec": "ICE, M 591ml",
+  "totalG": 35,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "카페 모카",
+  "spec": "ICE, R 414ml",
+  "totalG": 27,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "카페 모카",
+  "spec": "ICE, L 473ml",
+  "totalG": 36,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "카페 모카",
+  "spec": "ICE, M 591ml",
+  "totalG": 40,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "카페라떼",
+  "spec": "ICE, R 414ml",
+  "totalG": 7,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "카페라떼",
+  "spec": "ICE, L 473ml",
+  "totalG": 9,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "카페라떼",
+  "spec": "ICE, M 591ml",
+  "totalG": 10,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "숏 라떼",
+  "spec": "ICE, SHORT",
+  "totalG": 6,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "아메리카노",
+  "spec": "ICE, R 414ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "아메리카노",
+  "spec": "ICE, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "아메리카노",
+  "spec": "ICE, M 591ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "롱블랙",
+  "spec": "ICE, SHORT",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "아이스크림 카페 라떼",
+  "spec": "ICE, R 414ml",
+  "totalG": 13,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "아이스크림 카페 라떼",
+  "spec": "ICE, L 473ml",
+  "totalG": 14,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "아이스크림 카페 라떼",
+  "spec": "ICE, M 591ml",
+  "totalG": 19,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "1호점 신촌 커피",
+  "spec": "ICE, R 414ml",
+  "totalG": 28,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "1호점 신촌 커피",
+  "spec": "ICE, L 473ml",
+  "totalG": 32,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "1호점 신촌 커피",
+  "spec": "ICE, M 591ml",
+  "totalG": 40,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "아인슈페너",
+  "spec": "ICE, R 414ml",
+  "totalG": 15,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "아인슈페너",
+  "spec": "ICE, L 473ml",
+  "totalG": 22,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "아인슈페너",
+  "spec": "ICE, M 591ml",
+  "totalG": 24,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "디카페인 오트 화이트 카페",
+  "spec": "ICE, R 414ml",
+  "totalG": 16,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "디카페인 오트 화이트 카페",
+  "spec": "ICE, L 473ml",
+  "totalG": 20,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "디카페인 오트 화이트 카페",
+  "spec": "ICE, M 591ml",
+  "totalG": 24,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "디카페인 데이앤나잇",
+  "spec": "ICE, R 414ml",
+  "totalG": 7,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "디카페인 데이앤나잇",
+  "spec": "ICE, L 473ml",
+  "totalG": 10,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "디카페인 데이앤나잇",
+  "spec": "ICE, M 591ml",
+  "totalG": 11,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "콜드브루",
+  "spec": "ICE, R 414ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "콜드브루",
+  "spec": "ICE, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "콜드브루",
+  "spec": "ICE, M 591ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "콜드브루 라떼",
+  "spec": "ICE, R 414ml",
+  "totalG": 5,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "콜드브루 라떼",
+  "spec": "ICE, L 473ml",
+  "totalG": 6,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "콜드브루 라떼",
+  "spec": "ICE, M 591ml",
+  "totalG": 7,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "올-타임 콜드브루",
+  "spec": "ICE, R 414ml",
+  "totalG": 34,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "올-타임 콜드브루",
+  "spec": "ICE, L 473ml",
+  "totalG": 45,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "커피 ICE 및 콜드브루",
+  "name": "올-타임 콜드브루",
+  "spec": "ICE, M 591ml",
+  "totalG": 51,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "얼그레이",
+  "spec": "HOT, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "민트",
+  "spec": "HOT, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "카모마일",
+  "spec": "HOT, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "크림 카라멜",
+  "spec": "HOT, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "잉글리쉬 브렉퍼스트",
+  "spec": "HOT, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "제주 유기농 녹차",
+  "spec": "HOT, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "허니 레몬티",
+  "spec": "HOT, R 355ml",
+  "totalG": 24,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "애플 민트티",
+  "spec": "HOT, R 355ml",
+  "totalG": 24,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "얼그레이",
+  "spec": "ICE, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "민트",
+  "spec": "ICE, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "카모마일",
+  "spec": "ICE, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "크림 카라멜",
+  "spec": "ICE, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "잉글리쉬 브렉퍼스트",
+  "spec": "ICE, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "제주 유기농 녹차",
+  "spec": "ICE, L 473ml",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인, 원문 '불검출'"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "허니 레몬티",
+  "spec": "ICE, R 414ml",
+  "totalG": 21,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "애플 민트티",
+  "spec": "ICE, R 414ml",
+  "totalG": 34,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "유자 레몬티",
+  "spec": "HOT, R 355ml",
+  "totalG": 37,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "유자 레몬티",
+  "spec": "HOT, L 473ml",
+  "totalG": 44,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "오렌지 자몽티",
+  "spec": "HOT, R 355ml",
+  "totalG": 45,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "오렌지 자몽티",
+  "spec": "HOT, L 473ml",
+  "totalG": 56,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "피치 블랙티",
+  "spec": "HOT, R 355ml",
+  "totalG": 39,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "피치 블랙티",
+  "spec": "HOT, L 473ml",
+  "totalG": 49,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "유자 레몬티",
+  "spec": "ICE, R 414ml",
+  "totalG": 43,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "유자 레몬티",
+  "spec": "ICE, L 473ml",
+  "totalG": 57,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "오렌지 자몽티",
+  "spec": "ICE, R 414ml",
+  "totalG": 53,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "오렌지 자몽티",
+  "spec": "ICE, L 473ml",
+  "totalG": 73,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "피치 블랙티",
+  "spec": "ICE, R 414ml",
+  "totalG": 31,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "피치 블랙티",
+  "spec": "ICE, L 473ml",
+  "totalG": 41,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "차 및 과일차",
+  "name": "피치 블랙티",
+  "spec": "ICE, M 591ml",
+  "totalG": 45,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "로얄 밀크티",
+  "spec": "HOT, R 355ml",
+  "totalG": 25,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "로얄 밀크티",
+  "spec": "HOT, L 473ml",
+  "totalG": 33,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "그린티 라떼",
+  "spec": "HOT, R 355ml",
+  "totalG": 40,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "그린티 라떼",
+  "spec": "HOT, L 473ml",
+  "totalG": 49,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "로얄 밀크티",
+  "spec": "ICE, R 414ml",
+  "totalG": 23,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "로얄 밀크티",
+  "spec": "ICE, L 473ml",
+  "totalG": 30,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "그린티 라떼",
+  "spec": "ICE, R 414ml",
+  "totalG": 26,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "그린티 라떼",
+  "spec": "ICE, L 473ml",
+  "totalG": 34,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "그린티 라떼",
+  "spec": "ICE, M 591ml",
+  "totalG": 40,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "버블 밀크티",
+  "spec": "ICE, R 414ml",
+  "totalG": 68,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "버블 밀크티",
+  "spec": "ICE, L 473ml",
+  "totalG": 78,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "버블 그린티 라떼",
+  "spec": "ICE, R 414ml",
+  "totalG": 35,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "버블 그린티 라떼",
+  "spec": "ICE, L 473ml",
+  "totalG": 44,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "오렌지 자몽 주스",
+  "spec": "L",
+  "totalG": 43,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "키위 바나나 주스",
+  "spec": "L",
+  "totalG": 66,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "소프트 아이스크림 컵",
+  "spec": "ONE SIZE",
+  "totalG": 19,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "소프트 아이스크림 콘",
+  "spec": "ONE SIZE",
+  "totalG": 19,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "티 라떼·주스·아이스크림",
+  "name": "바닐라 아포가토",
+  "spec": "ONE SIZE",
+  "totalG": 26,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "스트로베리 피치 프라페",
+  "spec": "ICE, R 414ml",
+  "totalG": 66,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "스트로베리 피치 프라페",
+  "spec": "ICE, L 473ml",
+  "totalG": 75,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "스트로베리 초콜릿 프라페",
+  "spec": "ICE, R 414ml",
+  "totalG": 62,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "스트로베리 초콜릿 프라페",
+  "spec": "ICE, L 473ml",
+  "totalG": 80,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "스트로베리 초콜릿 프라페",
+  "spec": "ICE, M 591ml",
+  "totalG": 93,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "망고 프라페",
+  "spec": "ICE, R 414ml",
+  "totalG": 86,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "망고 프라페",
+  "spec": "ICE, L 473ml",
+  "totalG": 110,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "망고 프라페",
+  "spec": "ICE, M 591ml",
+  "totalG": 122,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "요거트 프라페",
+  "spec": "ICE, R 414ml",
+  "totalG": 46,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "요거트 프라페",
+  "spec": "ICE, L 473ml",
+  "totalG": 60,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "요거트 프라페",
+  "spec": "ICE, M 591ml",
+  "totalG": 73,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "로얄 밀크티 쉐이크",
+  "spec": "ICE, R 414ml",
+  "totalG": 51,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "로얄 밀크티 쉐이크",
+  "spec": "ICE, L 473ml",
+  "totalG": 67,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "바닐라 밀크 쉐이크",
+  "spec": "ICE, R 414ml",
+  "totalG": 21,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "초코 밀크 쉐이크",
+  "spec": "ICE, R 414ml",
+  "totalG": 33,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "민트 초코 프라페",
+  "spec": "ICE, R 414ml",
+  "totalG": 36,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "민트 초코 프라페",
+  "spec": "ICE, L 473ml",
+  "totalG": 47,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "민트 초코 프라페",
+  "spec": "ICE, M 591ml",
+  "totalG": 53,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "오틀리 모카 프라페",
+  "spec": "ICE, R 414ml",
+  "totalG": 54,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "오틀리 모카 프라페",
+  "spec": "ICE, L 473ml",
+  "totalG": 72,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "오틀리 모카 프라페",
+  "spec": "ICE, M 591ml",
+  "totalG": 86,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "오렌지 에이드",
+  "spec": "ICE, L 473ml",
+  "totalG": 30,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "오렌지 에이드",
+  "spec": "ICE, M 591ml",
+  "totalG": 34,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "자몽 에이드",
+  "spec": "ICE, L 473ml",
+  "totalG": 34,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "자몽 에이드",
+  "spec": "ICE, M 591ml",
+  "totalG": 40,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "복숭아 에이드",
+  "spec": "ICE, R 414ml",
+  "totalG": 41,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "복숭아 에이드",
+  "spec": "ICE, L 473ml",
+  "totalG": 47,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "샤인머스캣 청포도 에이드",
+  "spec": "ICE, R 414ml",
+  "totalG": 43,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "샤인머스캣 청포도 에이드",
+  "spec": "ICE, L 473ml",
+  "totalG": 49,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "허니 레몬 에이드",
+  "spec": "ICE, R 414ml",
+  "totalG": 44,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "허니 레몬 에이드",
+  "spec": "ICE, L 473ml",
+  "totalG": 48,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "초콜릿 라떼",
+  "spec": "HOT, R 355ml",
+  "totalG": 42,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "초콜릿 라떼",
+  "spec": "HOT, L 473ml",
+  "totalG": 54,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "플레인 요거트 드링크",
+  "spec": "ICE, R 414ml",
+  "totalG": 17,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "플레인 요거트 드링크",
+  "spec": "ICE, L 473ml",
+  "totalG": 23,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "플레인 요거트 드링크",
+  "spec": "ICE, M 591ml",
+  "totalG": 27,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "블루베리 요거트 드링크",
+  "spec": "ICE, R 414ml",
+  "totalG": 51,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "블루베리 요거트 드링크",
+  "spec": "ICE, L 473ml",
+  "totalG": 69,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "블루베리 요거트 드링크",
+  "spec": "ICE, M 591ml",
+  "totalG": 78,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "초콜릿 라떼",
+  "spec": "ICE, R 414ml",
+  "totalG": 39,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "초콜릿 라떼",
+  "spec": "ICE, L 473ml",
+  "totalG": 53,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "초콜릿 라떼",
+  "spec": "ICE, M 591ml",
+  "totalG": 59,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "달고나 라떼",
+  "spec": "HOT, R 355ml",
+  "totalG": 41,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "달고나 라떼",
+  "spec": "HOT, L 473ml",
+  "totalG": 54,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "쑥 라떼",
+  "spec": "HOT, R 355ml",
+  "totalG": 30,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "쑥 라떼",
+  "spec": "HOT, L 473ml",
+  "totalG": 37,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "고구마 라떼",
+  "spec": "HOT, R 355ml",
+  "totalG": 19,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "고구마 라떼",
+  "spec": "HOT, L 473ml",
+  "totalG": 25,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "20곡 오틀리 라떼",
+  "spec": "HOT, R 355ml",
+  "totalG": 26,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "20곡 오틀리 라떼",
+  "spec": "HOT, L 473ml",
+  "totalG": 35,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "달고나 라떼",
+  "spec": "ICE, R 414ml",
+  "totalG": 39,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "달고나 라떼",
+  "spec": "ICE, L 473ml",
+  "totalG": 50,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "달고나 라떼",
+  "spec": "ICE, M 591ml",
+  "totalG": 56,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "쑥 라떼",
+  "spec": "ICE, R 414ml",
+  "totalG": 34,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "쑥 라떼",
+  "spec": "ICE, L 473ml",
+  "totalG": 44,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "쑥 라떼",
+  "spec": "ICE, M 591ml",
+  "totalG": 50,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "고구마 라떼",
+  "spec": "ICE, R 414ml",
+  "totalG": 25,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "고구마 라떼",
+  "spec": "ICE, L 473ml",
+  "totalG": 31,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "20곡 오틀리 라떼",
+  "spec": "ICE, R 414ml",
+  "totalG": 23,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "20곡 오틀리 라떼",
+  "spec": "ICE, L 473ml",
+  "totalG": 26,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "아이스 블렌디드·에이드·기타",
+  "name": "20곡 오틀리 라떼",
+  "spec": "ICE, M 591ml",
+  "totalG": 32,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "윈터 페이보릿 뱅쇼",
+  "spec": "HOT, R 355ml",
+  "totalG": 45,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "윈터 페이보릿 뱅쇼",
+  "spec": "HOT, L 473ml",
+  "totalG": 60,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "윈터 페이보릿 뱅쇼",
+  "spec": "ICE, R 414ml",
+  "totalG": 45,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "윈터 페이보릿 뱅쇼",
+  "spec": "ICE, L 473ml",
+  "totalG": 61,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "윈터 페이보릿 뱅쇼",
+  "spec": "ICE, M 591ml",
+  "totalG": 70,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "윈터 페이보릿 하이볼",
+  "spec": "L",
+  "totalG": 40,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "윈터 페이보릿 하이볼",
+  "spec": "M",
+  "totalG": 44,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "카페 에그노그",
+  "spec": "HOT, R 355ml",
+  "totalG": 25,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "카페 에그노그",
+  "spec": "HOT, L 473ml",
+  "totalG": 33,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "카페 에그노그",
+  "spec": "ICE, R 414ml",
+  "totalG": 23,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "카페 에그노그",
+  "spec": "ICE, L 473ml",
+  "totalG": 26,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "카페 에그노그",
+  "spec": "ICE, M 591ml",
+  "totalG": 32,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "자스민 시트러스 티",
+  "spec": "HOT, R 355ml",
+  "totalG": 41,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "자스민 시트러스 티",
+  "spec": "HOT, L 473ml",
+  "totalG": 54,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "자스민 시트러스 티",
+  "spec": "ICE, R 414ml",
+  "totalG": 57,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "자스민 시트러스 티",
+  "spec": "ICE, L 473ml",
+  "totalG": 74,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "자스민 시트러스 티",
+  "spec": "ICE, M 591ml",
+  "totalG": 82,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "딸기 퐁당 라떼",
+  "spec": "R",
+  "totalG": 31,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "딸기 퐁당 라떼",
+  "spec": "L",
+  "totalG": 40,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "딸기 퐁당 라떼",
+  "spec": "M",
+  "totalG": 45,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "생딸기 듬뿍 주스",
+  "spec": "R",
+  "totalG": 36,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "생딸기 듬뿍 주스",
+  "spec": "L",
+  "totalG": 46,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ }
+];
+const ROWS_4: ReportRow[] = [
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "생딸기 듬뿍 주스",
+  "spec": "M",
+  "totalG": 52,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "스트로베리 가든 프라페",
+  "spec": "ICE, R 414ml",
+  "totalG": 81,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "스트로베리 가든 프라페",
+  "spec": "ICE, L 473ml",
+  "totalG": 106,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "스트로베리 가든 프라페",
+  "spec": "ICE, M 591ml",
+  "totalG": 117,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "스트로베리 가든 밀크티",
+  "spec": "R",
+  "totalG": 43,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "스트로베리 가든 밀크티",
+  "spec": "L",
+  "totalG": 54,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "스트로베리 가든 밀크티",
+  "spec": "M",
+  "totalG": 62,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "디카페인 콜드브루",
+  "spec": "R",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "디카페인 콜드브루",
+  "spec": "L",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "디카페인 콜드브루",
+  "spec": "M",
+  "totalG": 0,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "디카페인 콜드브루 라떼",
+  "spec": "R",
+  "totalG": 6,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "디카페인 콜드브루 라떼",
+  "spec": "L",
+  "totalG": 7,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "디카페인 콜드브루 라떼",
+  "spec": "M",
+  "totalG": 9,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "딥 초콜릿 라떼",
+  "spec": "R",
+  "totalG": 49,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "딥 초콜릿 라떼",
+  "spec": "L",
+  "totalG": 63,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "딥 초콜릿 라떼",
+  "spec": "M",
+  "totalG": 71,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "티라미수 라떼",
+  "spec": "R",
+  "totalG": 40,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "티라미수 라떼",
+  "spec": "L",
+  "totalG": 53,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "티라미수 라떼",
+  "spec": "ICE, R 414ml",
+  "totalG": 33,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "티라미수 라떼",
+  "spec": "ICE, L 473ml",
+  "totalG": 43,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "티라미수 라떼",
+  "spec": "ICE, M 591ml",
+  "totalG": 47,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "복자 요거트 프라페",
+  "spec": "ICE, R 414ml",
+  "totalG": 72,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "복자 요거트 프라페",
+  "spec": "ICE, L 473ml",
+  "totalG": 91,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "복자 요거트 프라페",
+  "spec": "ICE, M 591ml",
+  "totalG": 102,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "카모마일 블러썸",
+  "spec": "L",
+  "totalG": 39,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "카모마일 블러썸",
+  "spec": "M",
+  "totalG": 43,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "twosome",
+  "category": "시즌 메뉴",
+  "name": "체리 블러썸 아이스크림",
+  "spec": "L",
+  "totalG": 52,
+  "grade": "thirdparty",
+  "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ }
+];
+export const REPORT_ROWS: ReportRow[] = [...ROWS_0, ...ROWS_1, ...ROWS_2, ...ROWS_3, ...ROWS_4];
