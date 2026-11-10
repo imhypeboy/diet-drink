@@ -239,14 +239,16 @@ html[data-hero="on"] .hero {
   /* 바닥 그림자가 이미지 가장자리에서 잘려 보이지 않게 가장자리를 흐린다 */
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to top, transparent 4%, #000 16%);
   -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to top, transparent 4%, #000 16%); mask-composite: intersect;
-  /* 메뉴 전환: 컵이 살짝 내려앉으며 음료가 아래에서 위로 차오른다 (기존 3D의 "채우기"를 이미지로 옮긴 것) */
-  animation: drink-fill 620ms var(--ease-out) both;
 }
-@keyframes drink-fill {
-  0% { opacity: 0; clip-path: inset(88% 0 0 0); transform: translateY(6px); }
-  18% { opacity: 1; }
-  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
-}
+/* 이미지 전환 (연속 선택 기준, DrinkStage.tsx)
+ * 첫 진입: 1초 동안 살짝 올라오며 등장, 반동 없이 멈춘다 / 다른 음료: 제자리에서 0.24초 교차 페이드 */
+.dstage-drink.is-wait { opacity: 0; }
+.dstage-drink.is-enter { animation: drink-enter 1000ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.dstage-drink.is-in { animation: drink-in 240ms linear both; }
+.dstage-drink.is-out { animation: drink-out 240ms linear both; }
+@keyframes drink-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes drink-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drink-out { from { opacity: 1; } to { opacity: 0; } }
 /* 다크 모드: 검은 그림자가 묻히므로, 컵 밑에 옅은 바닥 빛을 깔아 놓인 느낌을 유지한다 */
 @media (prefers-color-scheme: dark) {
   .dstage::before {
@@ -426,7 +428,8 @@ html[data-hero="on"] .hero {
 
 /* ---------- 접근성: 모션·투명도 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .item, .level-chip, .dstage-drink, .dstage-cube { animation: none; }
+  .item, .level-chip, .dstage-cube, .dstage-drink.is-enter, .dstage-drink.is-in, .dstage-drink.is-out { animation: none; }
+  .dstage-drink.is-out { opacity: 0; }
   .detail, .detail-inner, .bar i { transition: none; }
   .row:active, .brand:active, .sorts button:active, .hero-cta:active { transform: none; }
 }

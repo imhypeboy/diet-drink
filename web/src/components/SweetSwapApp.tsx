@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BRANDS, ENTRIES, GRADE_LABEL, ZERO_LABEL, type DrinkEntry } from "@/lib/report-menus";
 import { CONFIG, LEVEL_LABEL, MAX_CUBES, matchesQuery, sugarCubes, sugarLevel } from "@/lib/sugar";
 import { DrinkStage } from "./DrinkStage";
-import { useReducedMotion, useTweenedNumber, useWebGLSupport } from "./hooks";
+import { useReducedMotion, useWebGLSupport } from "./hooks";
 
 const SugarScene = dynamic(() => import("@/three/SugarScene"), { ssr: false });
 
@@ -80,13 +80,11 @@ export function SweetSwapApp() {
   const brand = BRANDS.find((b) => b.id === brandId)!;
   const level = sugarLevel(entry.totalG);
   const cubes = sugarCubes(entry.totalG);
-  const shownSugar = useTweenedNumber(entry.totalG, reduced);
-  const shownCubes = useTweenedNumber(cubes, reduced);
   const dailyPct = Math.round((entry.totalG / WHO_DAILY_G) * 100);
   const noResult = list.length === 0;
   // 3D는 MAX_CUBES개까지만 쌓는다. 넘으면 글자도 "이상"으로 맞춰 화면 수치와 장면이 어긋나지 않게 한다
   const overCap = cubes > MAX_CUBES;
-  const cubesPhrase = cubes === 0 ? "1개 미만" : overCap ? `${MAX_CUBES}개 이상` : `약 ${Math.min(Math.round(shownCubes), MAX_CUBES)}개`;
+  const cubesPhrase = cubes === 0 ? "1개 미만" : overCap ? `${MAX_CUBES}개 이상` : `약 ${cubes}개`;
 
   function pickBrand(id: string) {
     if (id === brandId && !searching) return;
@@ -218,7 +216,7 @@ export function SweetSwapApp() {
               </p>
               <p className="readout-kind" aria-hidden="true">총당류</p>
               <p className="readout-grams">
-                <span className="num" aria-hidden="true">{g1(shownSugar)}</span>
+                <span className="num" aria-hidden="true">{g1(entry.totalG)}</span>
                 <span className="unit" aria-hidden="true">g</span>
                 <span className="sr-only" aria-live="polite">
                   {entry.brandName} {entry.name}, 총당류 {g1(entry.totalG)}그램, 각설탕 {cubes === 0 ? "1개 미만" : overCap ? `${MAX_CUBES}개 이상` : `약 ${cubes}개`}, 1일 권고량의 {dailyPct}퍼센트
