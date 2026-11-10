@@ -9204,24 +9204,6 @@ const ROWS_3: ReportRow[] = [
   "note": "공식 메뉴 상세 일부 확인"
  },
  {
-  "brand": "tenbillion",
-  "name": "카페라떼",
-  "spec": "ICE, 473ml",
-  "totalG": 6.35,
-  "grade": "official",
-  "sourceUrl": "https://10billioncoffee.co.kr/menu",
-  "note": "공식 메뉴 상세, 카페라떼만 확인"
- },
- {
-  "brand": "tenbillion",
-  "name": "카페라떼",
-  "spec": "HOT, 380ml",
-  "totalG": 13.1,
-  "grade": "official",
-  "sourceUrl": "https://10billioncoffee.co.kr/menu",
-  "note": "공식 메뉴 상세, 카페라떼만 확인"
- },
- {
   "brand": "twosome",
   "category": "커피 HOT",
   "name": "스페니쉬 연유 라떼",
@@ -11038,9 +11020,7 @@ const ROWS_3: ReportRow[] = [
   "totalG": 46,
   "grade": "thirdparty",
   "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
- }
-];
-const ROWS_4: ReportRow[] = [
+ },
  {
   "brand": "twosome",
   "category": "시즌 메뉴",
@@ -11058,7 +11038,9 @@ const ROWS_4: ReportRow[] = [
   "totalG": 81,
   "grade": "thirdparty",
   "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
- },
+ }
+];
+const ROWS_4: ReportRow[] = [
  {
   "brand": "twosome",
   "category": "시즌 메뉴",
@@ -11283,6 +11265,1556 @@ const ROWS_4: ReportRow[] = [
   "totalG": 52,
   "grade": "thirdparty",
   "note": "사용자 제공 이미지 전사(개정 2024.03.01), 공식 게시 원문·현재 판매 여부 미확인"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "버블티",
+  "name": "흑당 버블티",
+  "spec": "ICE, 473ml",
+  "totalG": 31.96,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "버블티",
+  "name": "꿀 말차 버블티",
+  "spec": "ICE, 473ml",
+  "totalG": 33,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "버블티",
+  "name": "딸기 홍차 버블티",
+  "spec": "ICE, 473ml",
+  "totalG": 30.4,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "찐 우유",
+  "name": "찐 멜론 우유",
+  "spec": "ICE, 473ml",
+  "totalG": 31.33,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "찐 우유",
+  "name": "찐 딸기 우유",
+  "spec": "ICE, 473ml",
+  "totalG": 35.91,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "찐 우유",
+  "name": "찐 망고 우유",
+  "spec": "ICE, 473ml",
+  "totalG": 41.3,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "찐 우유",
+  "name": "찐 블루베리 우유",
+  "spec": "ICE, 473ml",
+  "totalG": 36.6,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "찐 우유",
+  "name": "찐 체리 우유",
+  "spec": "ICE, 473ml",
+  "totalG": 41.96,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "주스",
+  "name": "딸기주스",
+  "spec": "ICE, 473ml",
+  "totalG": 35.88,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "주스",
+  "name": "망고주스",
+  "spec": "ICE, 473ml",
+  "totalG": 28.12,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "주스",
+  "name": "보성 키위주스",
+  "spec": "ICE, 473ml",
+  "totalG": 41.86,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "주스",
+  "name": "수박주스(착즙)",
+  "spec": "ICE, 473ml",
+  "totalG": 22.1,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "주스",
+  "name": "파인사과주스(착즙)",
+  "spec": "ICE, 473ml",
+  "totalG": 37.14,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "에이드",
+  "name": "레몬에이드",
+  "spec": "ICE, 473ml",
+  "totalG": 38.92,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "에이드",
+  "name": "제로 레몬에이드",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠, 공식 표에서 대체당(알룰로스·에리스리톨)이 든 음료로 표시"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "에이드",
+  "name": "블루레몬에이드",
+  "spec": "ICE, 473ml",
+  "totalG": 46.15,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "에이드",
+  "name": "자몽에이드",
+  "spec": "ICE, 473ml",
+  "totalG": 45.29,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "에이드",
+  "name": "체리에이드",
+  "spec": "ICE, 473ml",
+  "totalG": 37.38,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "에이드",
+  "name": "청포도에이드",
+  "spec": "ICE, 473ml",
+  "totalG": 19.23,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "에이드",
+  "name": "자두에이드",
+  "spec": "ICE, 473ml",
+  "totalG": 38.34,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "에이드",
+  "name": "더블베리에이드",
+  "spec": "ICE, 473ml",
+  "totalG": 37.01,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "에이드",
+  "name": "체리콕",
+  "spec": "ICE, 473ml",
+  "totalG": 38.68,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "에이드",
+  "name": "제로 백억 슈퍼드링크",
+  "spec": "ICE, 473ml",
+  "totalG": 0.31,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 공식 표에서 대체당(알룰로스·에리스리톨)이 든 음료로 표시"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "밀크 쉐이크",
+  "name": "바닐라 밀크쉐이크",
+  "spec": "ICE, 473ml",
+  "totalG": 65.96,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "밀크 쉐이크",
+  "name": "더블 치즈 밀크쉐이크",
+  "spec": "ICE, 473ml",
+  "totalG": 47.73,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "밀크 쉐이크",
+  "name": "쿠앤크 밀크쉐이크",
+  "spec": "ICE, 473ml",
+  "totalG": 75.36,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "백억커피스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 53.26,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "초코스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 57.5,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "민트초코스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 56.06,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "말차스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 63.53,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "미숫가루스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 39.32,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "배스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 55.91,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "자두스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 66.87,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "보성 키위스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 50.61,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "딸기스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 52.62,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "망고스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 60.95,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "딸기망고스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 54.96,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "플레인요거트스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 60.27,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "딸기요거트스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 54.63,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "망고요거트스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 61.23,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스무디",
+  "name": "블루베리요거트스무디",
+  "spec": "ICE, 473ml",
+  "totalG": 66.16,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "퓨어티",
+  "name": "페퍼민트",
+  "spec": "HOT, 380ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "퓨어티",
+  "name": "페퍼민트",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "퓨어티",
+  "name": "얼그레이",
+  "spec": "HOT, 380ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "퓨어티",
+  "name": "얼그레이",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "퓨어티",
+  "name": "캐모마일",
+  "spec": "HOT, 380ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "퓨어티",
+  "name": "캐모마일",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "퓨어티",
+  "name": "히비스커스",
+  "spec": "HOT, 380ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "퓨어티",
+  "name": "히비스커스",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "복숭아아이스티",
+  "spec": "ICE, 473ml",
+  "totalG": 44.4,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "제로복숭아아이스티",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠, 공식 표에서 대체당(알룰로스·에리스리톨)이 든 음료로 표시"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "레몬차",
+  "spec": "HOT, 380ml",
+  "totalG": 62.25,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "레몬차",
+  "spec": "ICE, 473ml",
+  "totalG": 41.03,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "자몽차",
+  "spec": "HOT, 380ml",
+  "totalG": 54.55,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "자몽차",
+  "spec": "ICE, 473ml",
+  "totalG": 37.07,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "오미자차",
+  "spec": "HOT, 380ml",
+  "totalG": 75.63,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "오미자차",
+  "spec": "ICE, 473ml",
+  "totalG": 53.13,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "전통식혜",
+  "spec": "ICE, 473ml",
+  "totalG": 47.64,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "매실차",
+  "spec": "HOT, 380ml",
+  "totalG": 67.85,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "매실차",
+  "spec": "ICE, 473ml",
+  "totalG": 49.31,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "유자차",
+  "spec": "HOT, 380ml",
+  "totalG": 62.09,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "유자차",
+  "spec": "ICE, 473ml",
+  "totalG": 40.64,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "자몽허니블랙티",
+  "spec": "HOT, 380ml",
+  "totalG": 50.01,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "자몽허니블랙티",
+  "spec": "ICE, 473ml",
+  "totalG": 37.2,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "스윗티",
+  "name": "아샷추",
+  "spec": "ICE, 473ml",
+  "totalG": 36.09,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "아메리카노",
+  "spec": "HOT, 380ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "아메리카노",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "에어로카노",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "꿀 아메리카노",
+  "spec": "HOT, 380ml",
+  "totalG": 30.8,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "꿀 아메리카노",
+  "spec": "ICE, 473ml",
+  "totalG": 23.72,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "바닐라 아메리카노",
+  "spec": "HOT, 380ml",
+  "totalG": 23.38,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "바닐라 아메리카노",
+  "spec": "ICE, 473ml",
+  "totalG": 14.9,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "헤이즐넛 아메리카노",
+  "spec": "HOT, 380ml",
+  "totalG": 23.31,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "헤이즐넛 아메리카노",
+  "spec": "ICE, 473ml",
+  "totalG": 13.83,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "버터리치크림라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 36.8,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "백억 리치 라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 17.08,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "백억 리치 라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 10.85,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "카페라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 13.1,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "카페라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 6.35,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "오트밀크 라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 2.96,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "오트밀크 라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 2.11,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "코코넛밀크라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 15.86,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "코코넛밀크라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 9.71,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "꿀 카페라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 37.1,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "꿀 카페라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 27.13,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "바닐라라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 39.48,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "바닐라라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 25.38,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "라이트 바닐라라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 8.73,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 공식 표에서 대체당(알룰로스·에리스리톨)이 든 음료로 표시"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "라이트 바닐라라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 4.69,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 공식 표에서 대체당(알룰로스·에리스리톨)이 든 음료로 표시"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "카페모카",
+  "spec": "HOT, 380ml",
+  "totalG": 45.09,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "카페모카",
+  "spec": "ICE, 473ml",
+  "totalG": 33.98,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "카라멜마키아또",
+  "spec": "HOT, 380ml",
+  "totalG": 57.63,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "카라멜마키아또",
+  "spec": "ICE, 473ml",
+  "totalG": 31.73,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "연유라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 36.86,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "연유라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 26.09,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "백억커피",
+  "spec": "HOT, 380ml",
+  "totalG": 40.61,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "커피",
+  "name": "백억커피",
+  "spec": "ICE, 473ml",
+  "totalG": 22.24,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 아메리카노",
+  "spec": "HOT, 380ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 아메리카노",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 꿀 아메리카노",
+  "spec": "HOT, 380ml",
+  "totalG": 32.34,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 꿀 아메리카노",
+  "spec": "ICE, 473ml",
+  "totalG": 22.01,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 바닐라 아메리카노",
+  "spec": "HOT, 380ml",
+  "totalG": 29.17,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 바닐라 아메리카노",
+  "spec": "ICE, 473ml",
+  "totalG": 16.37,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 헤이즐넛 아메리카노",
+  "spec": "HOT, 380ml",
+  "totalG": 25.79,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 헤이즐넛 아메리카노",
+  "spec": "ICE, 473ml",
+  "totalG": 15.49,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 버터리치크림라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 35.78,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 백억 리치 라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 18.51,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 백억 리치 라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 13.34,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 카페라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 12.43,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 카페라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 6.93,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 오트밀크 라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 2.84,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 오트밀크 라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 1.34,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 코코넛밀크라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 14.87,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 코코넛밀크라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 8.68,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 꿀 카페라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 38.3,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 꿀 카페라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 28.44,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 바닐라라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 37.66,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 바닐라라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 27.4,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 카페모카",
+  "spec": "HOT, 380ml",
+  "totalG": 13.77,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 원문 값이 일반 카페모카(45.09g)보다 크게 낮아 원본 재확인 필요"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 카페모카",
+  "spec": "ICE, 473ml",
+  "totalG": 31.97,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 카라멜마키아또",
+  "spec": "HOT, 380ml",
+  "totalG": 57.73,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 카라멜마키아또",
+  "spec": "ICE, 473ml",
+  "totalG": 40.32,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 연유라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 43.36,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "디카페인 커피",
+  "name": "디카페인 연유라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 29.52,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "콜드브루",
+  "name": "콜드브루",
+  "spec": "ICE, 473ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준), 표의 당류 칸이 '-'(수치 없음)라 0으로 둠"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "콜드브루",
+  "name": "콜드브루 라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 4.31,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "콜드브루",
+  "name": "리치 콜드브루라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 8.76,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "콜드브루",
+  "name": "오트 콜드브루라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 1.36,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "콜드브루",
+  "name": "연유 콜드브루라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 15.07,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "콜드브루",
+  "name": "바닐라 콜드브루라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 17.65,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "고구마라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 42.19,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "고구마라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 24.26,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "미숫가루라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 35.7,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "미숫가루라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 22.86,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "토피넛라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 28.73,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "초코라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 50.41,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "초코라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 31.24,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "초코 리치 라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 54.44,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "초코 리치 라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 35.12,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "민트초코라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 45.91,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "민트초코라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 29.63,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "말차라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 59.71,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "말차라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 36.93,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "말차 리치 라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 68.81,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "말차 리치 라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 43.04,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "보성홍차밀크티",
+  "spec": "HOT, 380ml",
+  "totalG": 39.38,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "라떼",
+  "name": "보성홍차밀크티",
+  "spec": "ICE, 473ml",
+  "totalG": 25.87,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "시즌 음료",
+  "name": "선셋 코스모폴리탄",
+  "spec": "ICE, 473ml",
+  "totalG": 36.65,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "시즌 음료",
+  "name": "트로피컬 피나콜라다",
+  "spec": "ICE, 473ml",
+  "totalG": 39.32,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "시즌 음료",
+  "name": "대추 쌍화차",
+  "spec": "HOT, 380ml",
+  "totalG": 41.58,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "시즌 음료",
+  "name": "대추 쌍화차",
+  "spec": "ICE, 473ml",
+  "totalG": 27.68,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "시즌 음료",
+  "name": "오트 율무 라떼",
+  "spec": "HOT, 380ml",
+  "totalG": 28.55,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "시즌 음료",
+  "name": "오트 율무 라떼",
+  "spec": "ICE, 473ml",
+  "totalG": 17.62,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "시즌 음료",
+  "name": "꿀 유자 캐모마일티",
+  "spec": "HOT, 380ml",
+  "totalG": 49.57,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
+ },
+ {
+  "brand": "tenbillion",
+  "category": "시즌 음료",
+  "name": "꿀 유자 캐모마일티",
+  "spec": "ICE, 473ml",
+  "totalG": 40.55,
+  "grade": "official",
+  "sourceUrl": "https://10billioncoffee.co.kr/community/notice/14",
+  "note": "공식 영양성분표 이미지 전사(2026년 10월 기준)"
  }
 ];
 export const REPORT_ROWS: ReportRow[] = [...ROWS_0, ...ROWS_1, ...ROWS_2, ...ROWS_3, ...ROWS_4];
