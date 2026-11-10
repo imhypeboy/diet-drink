@@ -1,3 +1,4 @@
+import { CATEGORY_ORDER, categoryOf } from "./category";
 import { REPORT_BRANDS, REPORT_ROWS, type SourceGrade } from "./report-data";
 import type { DrinkLook } from "./types";
 
@@ -134,13 +135,17 @@ function lookFor(name: string, spec: string): DrinkLook {
   return look;
 }
 
+const order = (c: string) => {
+  const i = (CATEGORY_ORDER as readonly string[]).indexOf(c);
+  return i < 0 ? 99 : i;
+};
 const brandName = new Map<string, string>(REPORT_BRANDS.map((b) => [b.id, b.name]));
 
 export const ENTRIES: DrinkEntry[] = REPORT_ROWS.map((r, i) => ({
   id: `${r.brand}-${i}`,
   brandId: r.brand,
   brandName: brandName.get(r.brand) ?? r.brand,
-  category: r.category,
+  category: r.brand === "mega" ? r.category : categoryOf(r.name),
   name: r.name,
   spec: r.spec,
   totalG: r.totalG,
@@ -157,6 +162,6 @@ export const BRANDS: Brand[] = REPORT_BRANDS.map((b) => {
     id: b.id,
     name: b.name,
     count: mine.length,
-    categories: [...new Set(mine.map((e) => e.category).filter((c): c is string => !!c))],
+    categories: [...new Set(mine.map((e) => e.category).filter((c): c is string => !!c))].sort((a, b) => order(a) - order(b)),
   };
 });
