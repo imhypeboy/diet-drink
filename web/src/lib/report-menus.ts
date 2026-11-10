@@ -1,4 +1,4 @@
-import { CATEGORY_ORDER, categoryOf } from "./category";
+import { CATEGORY_ORDER, categoryFor } from "./category";
 import { REPORT_BRANDS, REPORT_ROWS, type SourceGrade } from "./report-data";
 import type { DrinkLook } from "./types";
 
@@ -139,13 +139,15 @@ const order = (c: string) => {
   const i = (CATEGORY_ORDER as readonly string[]).indexOf(c);
   return i < 0 ? 99 : i;
 };
+// 공통 분류만 쓰는 카페는 정해진 순서로, 출처 분류가 섞인 카페는 처음 나온 순서 그대로
+const sortCats = (cs: string[]) => (cs.every((c) => order(c) < 99) ? [...cs].sort((a, b) => order(a) - order(b)) : cs);
 const brandName = new Map<string, string>(REPORT_BRANDS.map((b) => [b.id, b.name]));
 
 export const ENTRIES: DrinkEntry[] = REPORT_ROWS.map((r, i) => ({
   id: `${r.brand}-${i}`,
   brandId: r.brand,
   brandName: brandName.get(r.brand) ?? r.brand,
-  category: r.brand === "mega" ? r.category : categoryOf(r.name),
+  category: categoryFor(r.name, r.category),
   name: r.name,
   spec: r.spec,
   totalG: r.totalG,
@@ -162,6 +164,6 @@ export const BRANDS: Brand[] = REPORT_BRANDS.map((b) => {
     id: b.id,
     name: b.name,
     count: mine.length,
-    categories: [...new Set(mine.map((e) => e.category).filter((c): c is string => !!c))].sort((a, b) => order(a) - order(b)),
+    categories: sortCats([...new Set(mine.map((e) => e.category).filter((c): c is string => !!c))]),
   };
 });

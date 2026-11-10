@@ -17,6 +17,8 @@ describe("categoryOf", () => {
     expect(categoryOf("딸기 주스")).toBe("에이드·주스");
     expect(categoryOf("망고 스무디")).toBe("스무디·프라페");
     expect(categoryOf("초코 쉐이크")).toBe("스무디·프라페");
-    expect(categoryOf("소프트 아이스크림 콘")).toBe("기타");
+    expect(categoryOf("소프트 아이스크림 콘")).toBe("디저트");
+    expect(categoryOf("구미식 사이다 수박화채")).toBe("에이드·주스");
+    expect(categoryOf("바닐라 아포가토")).toBe("커피");
   });
 });
