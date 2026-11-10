@@ -34,6 +34,8 @@ def set_cup(kind):
     global H, R0, R1, FILL
     if kind == "hot":
         H, R0, R1, FILL = 1.02, 0.40, 0.44, 0.88
+    elif kind == "bowl":  # 아이스크림 컵: 낮고 넓은 투명 컵
+        H, R0, R1, FILL = 0.72, 0.36, 0.58, 0.24
     else:
         H, R0, R1, FILL = 1.55, 0.33, 0.47, 1.30
 
@@ -180,7 +182,8 @@ def ramp_liquid(name, stops, noise=0.12, noise_scale=3.0, rough=0.3, sss=0.5, ss
     L.new(mr.outputs[0], cr.inputs[0])
     if pulp:
         # 과육: 아래쪽에만, 노이즈로 일그러뜨린 보로노이 얼룩 (크고 작은 두 겹)
-        pcol, zmax = pulp
+        pcol, zmax, *rest = pulp
+        wk = rest[0] if rest else 1.0
         zone = N.new("ShaderNodeMapRange"); zone.interpolation_type = "SMOOTHSTEP"
         zone.inputs[1].default_value = zmax * 0.45; zone.inputs[2].default_value = zmax
         zone.inputs[3].default_value = 1; zone.inputs[4].default_value = 0
@@ -190,7 +193,7 @@ def ramp_liquid(name, stops, noise=0.12, noise_scale=3.0, rough=0.3, sss=0.5, ss
         acc = None
         for scale, lo, hi, w in ((6.0, 0.2, 0.42, 0.3), (13.0, 0.14, 0.36, 0.3)):
             vadd = N.new("ShaderNodeVectorMath"); vadd.operation = "MULTIPLY_ADD"
-            vadd.inputs[1].default_value = (w, w, w)
+            vadd.inputs[1].default_value = (w * wk, w * wk, w * wk)
             L.new(warp.outputs["Color"], vadd.inputs[0])
             L.new(tc.outputs["Object"], vadd.inputs[2])
             vor = N.new("ShaderNodeTexVoronoi"); vor.inputs["Scale"].default_value = scale
@@ -447,10 +450,243 @@ TABLE = {
     "americano-hot": ("dark", "hot", ("#3a1a08", "#4a220b", "#5e2c0e", "#74380f")),
     "tea-ice": ("clear", "ice", "#e0902c", (0.5, 0.7)),
     "tea-hot": ("clear", "hot", "#e0902c", (0.45, 0.7)),
+    "tea-red-ice": ("clear", "ice", "#b3262e", (0.4, 0.6)),
+    "tea-red-hot": ("clear", "hot", "#b3262e", (0.35, 0.6)),
+    "tea-green-ice": ("clear", "ice", "#c9d86a", (0.55, 0.7)),
+    "tea-green-hot": ("clear", "hot", "#c9d86a", (0.5, 0.7)),
     "ade-red": ("clear", "ice", "#f2553a", (0.45, 0.7)),
     "ade-yellow": ("clear", "ice", "#f7d23e", (0.5, 0.7)),
     "ade-green": ("clear", "ice", "#a9d34b", (0.5, 0.7)),
     "ade-blue": ("clear", "ice", "#3f9be8", (0.45, 0.7)),
+}
+
+
+# ---------- 블렌디드(스무디·프라페)·크림층 음료 ----------
+def soft_mat(name, color, rough=0.6, sss=0.35, grain=0.0):
+    m, b, nt = mat(name)
+    setp(b, **{"Base Color": (*hexrgb(color), 1), "Roughness": rough, "Subsurface Weight": sss,
+               "Subsurface Radius": (1, 0.8, 0.7), "Subsurface Scale": 0.05})
+    if grain:
+        nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 60; nz.inputs["Detail"].default_value = 5
+        bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = grain
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+        nt.links.new(nz.outputs["Fac"], bump.inputs["Height"])
+        nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def dome_profile(height=0.3):
+    z0 = H - 0.012
+    r = r_in(z0) + 0.003
+    return [(0, z0 + height), (r * 0.18, z0 + height * 0.95), (r * 0.45, z0 + height * 0.74),
+            (r * 0.72, z0 + height * 0.42), (r * 0.93, z0 + height * 0.12), (r, z0 - 0.02), (0, z0 - 0.02)]
+
+
+def dome(color, height=0.3, lumpy=0.045):
+    """컵 위로 봉긋하게 올라온 스무디."""
+    o = lathe("dome", dome_profile(height), steps=96)
+    sub = o.modifiers.new("s", "SUBSURF"); sub.levels = 2; sub.render_levels = 2
+    tex = bpy.data.textures.new("lump", "CLOUDS"); tex.noise_scale = 0.22
+    dm = o.modifiers.new("d", "DISPLACE"); dm.texture = tex; dm.strength = lumpy
+    o.data.materials.append(soft_mat("dome", color, grain=0.25))
+    return o
+
+
+def whip(drizzle=None, sprinkle=None, seed=1, z0=None, k=1.0, kh=1.0):
+    """짜 올린 휘핑크림: 골이 진 덩어리를 돌려 쌓는다. drizzle=소스 색, sprinkle=(색, 개수)"""
+    random.seed(seed)
+    m, b, nt = mat("whip")
+    setp(b, **{"Base Color": (*hexrgb("#fbf7ee"), 1), "Roughness": 0.5, "Subsurface Weight": 0.5,
+               "Subsurface Radius": (1, 0.9, 0.8), "Subsurface Scale": 0.06})
+    if drizzle:  # 소스: 비스듬한 줄무늬
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        wv = nt.nodes.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 1.3; wv.inputs["Distortion"].default_value = 3.0
+        wv.bands_direction = "DIAGONAL"
+        mr = nt.nodes.new("ShaderNodeMapRange"); mr.interpolation_type = "SMOOTHSTEP"
+        mr.inputs[1].default_value = 0.62; mr.inputs[2].default_value = 0.72
+        mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"
+        mix.inputs[6].default_value = (*hexrgb("#fbf7ee"), 1)
+        mix.inputs[7].default_value = (*hexrgb(drizzle), 1)
+        nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
+        nt.links.new(wv.outputs["Fac"], mr.inputs[0])
+        nt.links.new(mr.outputs[0], mix.inputs[0])
+        nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    z = H - 0.06 if z0 is None else z0
+    layers = [(r * k, h * k * kh) for r, h in ((0.40, 0.17), (0.31, 0.16), (0.22, 0.15), (0.135, 0.15), (0.06, 0.13))]
+    centers = []
+    for i, (r, h) in enumerate(layers):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=24, radius=1)
+        o = bpy.context.object
+        for v in o.data.vertices:
+            th = math.atan2(v.co.y, v.co.x)
+            f = 1 + 0.17 * math.cos(7 * th + i * 0.5 + v.co.z * 1.2)
+            v.co.x *= f; v.co.y *= f
+        o.scale = (r, r, h * 0.8)
+        zc = z + h * 0.5
+        o.location = (0, 0, zc)
+        for pl in o.data.polygons:
+            pl.use_smooth = True
+        o.data.materials.append(m)
+        centers.append((r, h * 0.8, zc))
+        z += h * 0.62
+    if sprinkle:
+        col, n = sprinkle
+        sm, sb, _ = mat("sprinkle")
+        setp(sb, **{"Base Color": (*hexrgb(col), 1), "Roughness": 0.6})
+        for _ in range(n):
+            r, hz, zc = random.choice(centers[:4])
+            th = random.uniform(0, math.tau); ph = random.uniform(0.25, 1.35)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=random.uniform(0.012, 0.024))
+            o = bpy.context.object
+            o.location = (r * 1.02 * math.cos(th) * math.sin(ph), r * 1.02 * math.sin(th) * math.sin(ph), zc + hz * math.cos(ph))
+            o.rotation_euler = Euler((random.uniform(0, 3), random.uniform(0, 3), 0))
+            o.data.materials.append(sm)
+
+
+def cereal(seed=2):
+    """퐁크러쉬: 고리 모양 시리얼을 수북이."""
+    random.seed(seed)
+    prof = dome_profile(0.3)
+    lathe("cmound", prof, steps=64).data.materials.append(soft_mat("cmound", "#b98143", rough=0.8, sss=0.1))
+    mats = [soft_mat("c%d" % i, c, rough=0.75, sss=0.15) for i, c in enumerate(("#d79a4f", "#c48540", "#e2ad63"))]
+    for _ in range(190):
+        t = random.uniform(0, 0.93) ** 0.8  # 0=꼭대기, 1=가장자리
+        k = t * 5
+        i = min(int(k), 4); f = k - i
+        r = prof[i][0] + (prof[i + 1][0] - prof[i][0]) * f
+        z = prof[i][1] + (prof[i + 1][1] - prof[i][1]) * f
+        th = random.uniform(0, math.tau)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.042, minor_radius=0.019, major_segments=20, minor_segments=10)
+        o = bpy.context.object
+        o.location = (r * math.cos(th), r * math.sin(th), z + random.uniform(0.0, 0.035))
+        o.rotation_euler = Euler((random.uniform(-1.2, 1.2), random.uniform(-1.2, 1.2), random.uniform(0, 3)))
+        for pl in o.data.polygons:
+            pl.use_smooth = True
+        o.data.materials.append(random.choice(mats))
+
+
+def pstops(pairs):
+    return [(p, hexrgb(h)) for p, h in pairs]
+
+
+def make2(spec):
+    """BLEND 표의 한 줄로 음료를 만든다."""
+    global FILL
+    temp = spec.get("temp", "ice")
+    set_cup(spec.get("cup", temp))
+    top = spec.get("top")
+    if top in ("dome", "whip", "cereal"):
+        FILL = H - 0.03  # 블렌디드는 컵 끝까지
+    if "fill" in spec:
+        FILL = spec["fill"]
+    cup()
+    if top == "soft":  # 컵에 담은 소프트아이스크림 (+ 바닥의 에스프레소)
+        if "body" in spec:
+            em = ramp_liquid("esp", stops(*spec["body"]), noise=0.05, sss=0.0, rough=0.08, z0=BASE, z1=FILL)
+            em.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.06
+            dim_world_reflection(0.22)
+            liquid_body(BASE, FILL).data.materials.append(em)
+        # 컵을 가득 채운 아이스크림 몸통 + 컵 위로 솟은 소용돌이
+        z0 = FILL if "body" in spec else BASE
+        fill = liquid_body(z0, H * 0.8, "icecream")
+        fill.data.materials.append(soft_mat("icecream", "#fbf7ee", rough=0.5, sss=0.5, grain=0.15))
+        whip(spec.get("drizzle"), spec.get("sprinkle"), z0=H * 0.66, k=1.12, kh=1.25)
+        return
+    liq = liquid_body(BASE, FILL)
+    body = spec["body"]
+    st = pstops(body) if isinstance(body[0], tuple) else stops(*body)
+    pulp = spec.get("pulp")
+    if pulp:
+        pulp = (hexrgb(pulp[0]), *pulp[1:])
+    dark = spec.get("dark")
+    bm = ramp_liquid("body", st, noise=spec.get("marble", 0.12), noise_scale=spec.get("mscale", 2.6),
+                     sss=0.0 if dark else 0.2, rough=0.45, sss_col=(1, 0.8, 0.6), z0=BASE, z1=FILL, pulp=pulp)
+    if dark:  # 짙은 색: 넓은 조명·환경광 반사가 회색 막이 되지 않게 (아메리카노와 같은 처리)
+        bm.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.06
+        dim_world_reflection(0.22)
+    liq.data.materials.append(bm)
+    if top == "dome":
+        dome(spec["topc"])
+    elif top == "whip":
+        whip(spec.get("drizzle"), spec.get("sprinkle"))
+    elif top == "cereal":
+        cereal()
+    elif top == "scoop":  # 아이스크림 한 스쿱
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=0.27)
+        o = bpy.context.object
+        o.location = (-0.03, -0.02, FILL + 0.1)
+        o.scale = (1, 1, 0.82)
+        tex = bpy.data.textures.new("scoop", "CLOUDS"); tex.noise_scale = 0.12
+        dm = o.modifiers.new("d", "DISPLACE"); dm.texture = tex; dm.strength = 0.03
+        for pl in o.data.polygons:
+            pl.use_smooth = True
+        o.data.materials.append(soft_mat("scoop", spec.get("topc", "#fbf3df"), rough=0.55, sss=0.4, grain=0.2))
+        straw("#efe9e2")
+    elif temp == "ice":
+        if spec.get("ice", True):
+            ice_cubes(6, FILL - 0.03, FILL + 0.08, seed=3, r_max=0.27)
+        straw("#efe9e2")
+    if temp == "hot":
+        handle()
+
+
+W = "#fbf7ee"
+BLEND = {
+    # 스무디(봉긋한 윗면)
+    "smoothie-white": dict(body=("#f6f3ea", "#f8f5ee"), top="dome", topc="#fbf8f1"),
+    "smoothie-yellow": dict(body=("#f2a81c", "#f6b72a", "#f9c63a"), top="dome", topc="#fbc83c"),
+    "smoothie-orange": dict(body=[(0, "#e8621c"), (0.16, "#ee7a2a"), (0.3, "#f7a94a"), (1, "#f9b85a")], marble=0.3, top="dome", topc="#f9b55a"),
+    "smoothie-red": dict(body=("#e2485a", "#ea6170", "#ef7482"), marble=0.2, top="dome", topc="#f07a86"),
+    "smoothie-purple": dict(body=[(0, "#3a1440"), (0.12, "#7a2a70"), (0.4, "#d77bb8"), (1, "#eaa6d2")], marble=0.75, mscale=3.4,
+                            pulp=("#4a1650", 0.75, 1.4), top="dome", topc="#e596c8"),
+    "smoothie-green": dict(body=("#8fb04a", "#9cbc56", "#a9c864"), top="dome", topc="#aecb68"),
+    "smoothie-brown": dict(dark=True, body=("#6e4630", "#7b513a", "#875c44"), top="dome", topc="#8a5f47"),
+    "smoothie-beige": dict(body=("#d9b98c", "#dfc299", "#e6cca6"), top="dome", topc="#e8cfaa"),
+    # 프라페(휘핑크림)
+    "frappe-choco": dict(dark=True, body=("#4f2f1f", "#5c3826", "#6a422d"), top="whip", drizzle="#3a2014"),
+    "frappe-coffee": dict(body=[(0, "#c79a68"), (0.8, "#d3aa7a"), (0.9, "#f1e6d2"), (1, "#f5ecdc")], top="whip", drizzle="#b8742a"),
+    "frappe-green": dict(body=("#7d9f3c", "#8bab48", "#97b654"), top="whip"),
+    "frappe-mint": dict(body=("#a5dcc0", "#b0e2c8", "#bce8d1"), pulp=("#3a2a22", 1.0, 0.6), top="whip", sprinkle=("#d8344a", 70)),
+    "frappe-cookie": dict(body=("#8d8480", "#a39a95", "#b3aba6"), pulp=("#2a2422", 1.0, 0.8), marble=0.3, top="whip", sprinkle=("#2a2422", 110)),
+    "frappe-pink": dict(body=[(0, "#c22a48"), (0.14, "#e0607a"), (0.4, "#f6c4cf"), (1, "#fbe6ea")], marble=0.7, mscale=3.0, top="whip", sprinkle=("#2a2422", 80)),
+    "frappe-white": dict(body=("#f3ecdf", "#f6f0e5"), top="whip"),
+    "frappe-yellow": dict(body=("#f2b02a", "#f6c040"), top="whip"),
+    # 퐁크러쉬(시리얼)
+    "pong-beige": dict(body=("#c9b29a", "#d2bda6", "#d8c5af"), pulp=("#b07a3c", 0.3, 0.4), top="cereal"),
+    "pong-pink": dict(body=("#e9a3ae", "#eeb0ba", "#f1bcc4"), pulp=("#b07a3c", 0.3, 0.4), top="cereal"),
+    "pong-brown": dict(dark=True, body=("#8a5a44", "#96654e", "#a07058"), pulp=("#b07a3c", 0.3, 0.4), top="cereal"),
+    # 주스(불투명, 얼음)
+    "juice-red": dict(body=("#e03a44", "#e64a52", "#ea5a60")),
+    "juice-pink": dict(body=("#f08a9a", "#f39aa8", "#f6aab6")),
+    "juice-yellow": dict(body=("#f3c21e", "#f6cc30", "#f8d544")),
+    "juice-orange": dict(body=("#f08a24", "#f39a34", "#f6a944")),
+    "juice-purple": dict(dark=True, body=("#6a2a78", "#7a3888", "#8a4898")),
+    "juice-green": dict(body=("#9cc24a", "#a8cc58", "#b4d566")),
+    # 크림층이 얹힌 커피
+    "cream-latte-ice": dict(body=[(0, "#d9bb94"), (0.6, "#cba77c"), (0.76, "#c39c70"), (0.8, W), (1, W)], marble=0.05, ice=False),
+    "cream-latte-hot": dict(temp="hot", body=[(0, "#c79d72"), (0.7, "#cba57c"), (0.76, W), (1, W)], marble=0.05),
+    "einspanner-ice": dict(dark=True, body=[(0, "#3a1a08"), (0.7, "#5a2a0e"), (0.75, "#6a340f"), (0.79, W), (1, W)], marble=0.05, ice=False),
+    "einspanner-hot": dict(dark=True, temp="hot", body=[(0, "#3a1a08"), (0.66, "#5a2a0e"), (0.72, W), (1, W)], marble=0.05),
+    # 펄이 든 밀크티
+    "bubble-milk-tea": dict(body=[(0, "#6a3a1c"), (0.14, "#a8743e"), (0.34, "#d3b086"), (1, "#e0c49e")], marble=0.35, pulp=("#24120a", 0.34, 0.0)),
+    # 남은 메뉴: 기존 구성에 색만 바꾸거나 크림·펄·스쿱만 더한 것
+    "cream-choco-ice": dict(dark=True, body=[(0, "#5a3524"), (0.74, "#6a4230"), (0.78, W), (1, W)], marble=0.05, ice=False),
+    "cream-choco-hot": dict(dark=True, temp="hot", body=[(0, "#5a3524"), (0.68, "#6a4230"), (0.74, W), (1, W)], marble=0.05),
+    "cream-matcha-ice": dict(body=[(0, "#dfe9c2"), (0.4, "#a9c676"), (0.74, "#86aa52"), (0.78, W), (1, W)], marble=0.1, ice=False),
+    "bubble-green": dict(body=[(0, "#5a6a2a"), (0.14, "#8fae5e"), (0.34, "#b9d08a"), (1, "#cfe0a8")], marble=0.35, pulp=("#24120a", 0.34, 0.0)),
+    "bubble-pink": dict(body=[(0, "#b8405a"), (0.14, "#e58aa0"), (0.34, "#f6c0cc"), (1, "#fbdbe2")], marble=0.35, pulp=("#24120a", 0.34, 0.0)),
+    "scoop-latte-ice": dict(body=[(0, "#f6efe2"), (0.3, "#eeddc2"), (0.6, "#d9b98c"), (0.85, "#b98548"), (1, "#a8733a")], marble=0.6, mscale=2.2, top="whip"),
+    "scoop-choco-ice": dict(dark=True, body=("#5a3626", "#63402d", "#6e4a36"), top="whip", drizzle="#3a2014", sprinkle=("#2a1810", 60)),
+    "softserve-cup": dict(cup="bowl", top="soft"),
+    "affogato": dict(cup="bowl", top="soft", body=("#2a1206", "#4a220b"), drizzle="#4a260e"),
+    "smoothie-blue": dict(body=[(0, "#f4f4ee"), (0.24, "#f1f3ee"), (0.3, "#a9dbe3"), (1, "#9ad3de")], marble=0.06, top="dome", topc="#9fd6e0"),
+    "espresso-hot": dict(dark=True, temp="hot", fill=0.36, body=[(0, "#2a1206"), (0.72, "#4a220b"), (0.86, "#b9772e"), (1, "#c98a3c")], marble=0.04),
+    "cola-ice": dict(dark=True, body=[(0, "#8a1418"), (0.22, "#5a1010"), (0.45, "#2a0c08"), (1, "#24100a")], marble=0.25),
+    "juice-white": dict(body=("#efe7d6", "#f2ebdc", "#f5efe2")),
+    # 색만 다른 차·라떼
+    "mint-latte-ice": dict(body=("#e6f4ea", "#cdebd8", "#aadfc2", "#8fd2b0")),
+    "mint-latte-hot": dict(temp="hot", body=("#8fd2b0", "#9ad7b8", "#b4e2ca", "#e2f3e8")),
 }
 
 
@@ -481,9 +717,11 @@ DRINKS = {"strawberry-latte": strawberry_latte, "sugar-cube": sugar_cube}
 def render(name):
     global V2
     reset()
-    V2 = name in TABLE
+    V2 = name in TABLE or name in BLEND
     set_cup("ice")
-    if name in TABLE:
+    if name in BLEND:
+        make2(BLEND[name])
+    elif name in TABLE:
         make(*TABLE[name])
     else:
         DRINKS[name]()
@@ -503,5 +741,5 @@ def render(name):
     print("WROTE", path)
 
 
-for n in ([*DRINKS, *TABLE] if WHICH == "all" else WHICH.split(",")):
+for n in ([*DRINKS, *TABLE, *BLEND] if WHICH == "all" else WHICH.split(",")):
     render(n)

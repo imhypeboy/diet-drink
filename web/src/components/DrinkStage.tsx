@@ -11,8 +11,8 @@ export function DrinkStage({ image, cubes, menuKey }: { image: string; cubes: nu
   const n = Math.min(Math.max(0, cubes), MAX_CUBES);
   return (
     <div className="dstage">
-      {/* 장식 이미지: 수치는 옆의 글자가 전달한다 */}
-      <img className="dstage-drink" key={image} src={`/drinks/${image}.webp`} alt="" width={900} height={1200} decoding="async" />
+      {/* 장식 이미지: 수치는 옆의 글자가 전달한다. 메뉴가 바뀔 때마다 아래에서 위로 차오른다 */}
+      <img className="dstage-drink" key={`drink-${menuKey}`} src={`/drinks/${image}.webp`} alt="" width={900} height={1200} decoding="async" />
       <div className="dstage-cubes" key={menuKey}>
         {Array.from({ length: n }, (_, i) => {
           const row = Math.floor(i / COLS);

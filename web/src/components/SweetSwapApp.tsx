@@ -197,7 +197,8 @@ export function SweetSwapApp() {
           style={{ ["--drink" as string]: noResult ? "transparent" : entry.look.liquid }}
         >
           <div className="stage-canvas" aria-hidden="true">
-            {entry.image ? (
+            {/* 서버에서 미리 그린 이미지가 주소 복원(?b, ?q) 뒤에 남지 않도록, 브라우저에서 준비된 뒤에만 그린다 */}
+            {webgl === null ? null : entry.image ? (
               <DrinkStage image={entry.image} cubes={cubes} menuKey={entry.id} />
             ) : webgl ? (
               <SugarScene look={entry.look} menuKey={entry.id} cubes={cubes} pulseKey={0} reducedMotion={reduced} />
