@@ -2,8 +2,9 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BRANDS, ENTRIES, GRADE_LABEL, type DrinkEntry } from "@/lib/report-menus";
-import { LEVEL_LABEL, MAX_CUBES, matchesQuery, sugarCubes, sugarLevel } from "@/lib/sugar";
+import { BRANDS, ENTRIES, GRADE_LABEL, ZERO_LABEL, type DrinkEntry } from "@/lib/report-menus";
+import { CONFIG, LEVEL_LABEL, MAX_CUBES, matchesQuery, sugarCubes, sugarLevel } from "@/lib/sugar";
+import { DrinkStage } from "./DrinkStage";
 import { useReducedMotion, useTweenedNumber, useWebGLSupport } from "./hooks";
 
 const SugarScene = dynamic(() => import("@/three/SugarScene"), { ssr: false });
@@ -82,6 +83,10 @@ export function SweetSwapApp() {
   const shownSugar = useTweenedNumber(entry.totalG, reduced);
   const shownCubes = useTweenedNumber(cubes, reduced);
   const dailyPct = Math.round((entry.totalG / WHO_DAILY_G) * 100);
+  const noResult = list.length === 0;
+  // 3D는 MAX_CUBES개까지만 쌓는다. 넘으면 글자도 "이상"으로 맞춰 화면 수치와 장면이 어긋나지 않게 한다
+  const overCap = cubes > MAX_CUBES;
+  const cubesPhrase = cubes === 0 ? "1개 미만" : overCap ? `${MAX_CUBES}개 이상` : `약 ${Math.min(Math.round(shownCubes), MAX_CUBES)}개`;
 
   function pickBrand(id: string) {
     if (id === brandId && !searching) return;
@@ -184,38 +189,58 @@ export function SweetSwapApp() {
         </section>
 
         {/* 무대: 모바일에서는 위에 고정 */}
-        <section className="stage" aria-label="선택한 음료의 당류" data-level={level} style={{ ["--drink" as string]: entry.look.liquid }}>
+        <section
+          className="stage"
+          aria-label="선택한 음료의 당류"
+          data-level={noResult ? undefined : level}
+          data-empty={noResult || undefined}
+          style={{ ["--drink" as string]: noResult ? "transparent" : entry.look.liquid }}
+        >
           <div className="stage-canvas" aria-hidden="true">
-            {webgl ? (
+            {entry.image ? (
+              <DrinkStage image={entry.image} cubes={cubes} menuKey={entry.id} />
+            ) : webgl ? (
               <SugarScene look={entry.look} menuKey={entry.id} cubes={cubes} pulseKey={0} reducedMotion={reduced} />
             ) : webgl === false ? (
               <FallbackCubes count={cubes} />
             ) : null}
           </div>
 
-          <div className="readout">
-            <p className="readout-menu">
-              <span>{entry.brandName}</span> {entry.name}
-            </p>
-            <p className="readout-grams">
-              <span className="num" aria-hidden="true">{g1(shownSugar)}</span>
-              <span className="unit" aria-hidden="true">g</span>
-              <span className="sr-only" aria-live="polite">
-                {entry.brandName} {entry.name}, 총당류 {g1(entry.totalG)}그램, 각설탕 약 {cubes}개, 1일 권고량의 {dailyPct}퍼센트
-              </span>
-            </p>
-            <p className="readout-meta">
-              <span className="level-chip" data-level={level} data-over={dailyPct >= 100} key={entry.id}>
-                {LEVEL_LABEL[level]}
-              </span>
-              <span className="cubes-text">각설탕 {cubes === 0 ? "1개 미만" : `약 ${Math.round(shownCubes)}개`}</span>
-            </p>
-          </div>
+          {noResult ? (
+            <div className="readout readout-empty">
+              <p className="readout-menu" aria-live="polite">검색 결과가 없어요</p>
+            </div>
+          ) : (
+            <div className="readout">
+              <p className="readout-menu">
+                <span>{entry.brandName}</span> {entry.name}
+              </p>
+              <p className="readout-kind" aria-hidden="true">총당류</p>
+              <p className="readout-grams">
+                <span className="num" aria-hidden="true">{g1(shownSugar)}</span>
+                <span className="unit" aria-hidden="true">g</span>
+                <span className="sr-only" aria-live="polite">
+                  {entry.brandName} {entry.name}, 총당류 {g1(entry.totalG)}그램, 각설탕 {cubes === 0 ? "1개 미만" : overCap ? `${MAX_CUBES}개 이상` : `약 ${cubes}개`}, 1일 권고량의 {dailyPct}퍼센트
+                </span>
+              </p>
+              <p className="readout-meta">
+                <span className="level-chip" data-level={level} data-over={dailyPct >= 100} key={entry.id}>
+                  {LEVEL_LABEL[level]}
+                </span>
+                <span className="cubes-text">각설탕 {cubesPhrase}</span>
+              </p>
+            </div>
+          )}
 
-          {/* 좌측 하단: 1일 권고 대비. 등급 색으로 */}
-          <p className="stage-note">
-            1일 권고의 {dailyPct}%{dailyPct > 100 ? " 초과" : ""}
-          </p>
+          {/* 좌측 하단: 1일 권고 대비(등급 색) + 환산 기준 */}
+          {!noResult && (
+            <p className="stage-note">
+              <span className="stage-pct">
+                1일 권고의 {dailyPct}%{dailyPct > 100 ? " 초과" : ""}
+              </span>
+              <span className="stage-basis">각설탕 1개 = {CONFIG.sugarCubeG}g 기준</span>
+            </p>
+          )}
         </section>
 
         <div className="panel">
@@ -312,6 +337,7 @@ export function SweetSwapApp() {
                         <span className="row-sub">
                           {searching && <span>{e.brandName}</span>}
                           {shortSpec(e.spec) && <span>{shortSpec(e.spec)}</span>}
+                          {e.zeroKind && <span>{ZERO_LABEL[e.zeroKind]}</span>}
                           {e.grade !== "official" && (
                             <span className="badge" data-grade={e.grade}>
                               {GRADE_LABEL[e.grade]}
@@ -334,20 +360,12 @@ export function SweetSwapApp() {
                     <div className="detail" id={`d-${e.id}`} data-open={expanded} inert={!expanded}>
                       <div className="detail-inner">
                         <dl>
-                          <div>
-                            <dt>첨가당</dt>
+                          <div className={e.kcal === undefined ? "wide" : undefined}>
+                            <dt>제공량·온도</dt>
                             <dd>
-                              <b>공개 자료 없음</b>
+                              <b>{e.spec}</b>
                             </dd>
                           </div>
-                          {shortSpec(e.spec) !== e.spec && (
-                            <div>
-                              <dt>조건</dt>
-                              <dd>
-                                <b>{e.spec}</b>
-                              </dd>
-                            </div>
-                          )}
                           {e.kcal !== undefined && (
                             <div>
                               <dt>열량</dt>
@@ -357,16 +375,33 @@ export function SweetSwapApp() {
                             </div>
                           )}
                           <div className="wide">
-                            <dt>출처</dt>
-                            <dd>
+                            <dt>자료</dt>
+                            <dd className="src">
                               <span className="badge" data-grade={e.grade}>
                                 {GRADE_LABEL[e.grade]}
                               </span>
-                              {e.grade === "official" && e.sourceUrl && (
-                                <a href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
-                                  원문 보기<span className="sr-only"> (새 창)</span>
-                                </a>
-                              )}
+                              {e.grade === "official" &&
+                                (e.sourceUrl ? (
+                                  <a href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
+                                    원문 보기<span className="sr-only"> (새 창)</span>
+                                  </a>
+                                ) : (
+                                  <span className="nolink">원문 링크 없음</span>
+                                ))}
+                            </dd>
+                          </div>
+                          {e.note && (
+                            <div className="wide">
+                              <dt>비고</dt>
+                              <dd>
+                                <span>{e.note}</span>
+                              </dd>
+                            </div>
+                          )}
+                          <div className="wide">
+                            <dt>첨가당</dt>
+                            <dd>
+                              <b>공개 자료 없음</b>
                             </dd>
                           </div>
                         </dl>

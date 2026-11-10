@@ -1,4 +1,5 @@
 import { CATEGORY_ORDER, categoryFor } from "./category";
+import { drinkImage } from "./drink-assets";
 import { REPORT_BRANDS, REPORT_ROWS, type SourceGrade } from "./report-data";
 import type { DrinkLook } from "./types";
 
@@ -30,8 +31,25 @@ export interface DrinkEntry {
   grade: SourceGrade;
   sourceUrl?: string;
   note?: string;
+  /** 0g인 이유가 '실제 0'이 아닌 경우: 표에 수치가 없어 0으로 옮김 / 불검출 / 단위 없음 */
+  zeroKind?: "blank" | "nd";
   look: DrinkLook;
+  /** 사전 렌더 이미지(web/public/drinks/<이름>.webp). 외형이 맞는 메뉴에만 붙인다 */
+  image?: string;
 }
+
+/** 0g 행이 정말 0인지, 표기 때문에 0으로 옮겨진 것인지 가려낸다 (0과 데이터 없음 구분) */
+export function zeroKindOf(totalG: number, note?: string): DrinkEntry["zeroKind"] {
+  if (totalG !== 0 || !note) return undefined;
+  if (/수치 없음/.test(note)) return "blank";
+  if (/불검출/.test(note)) return "nd";
+  return undefined;
+}
+
+export const ZERO_LABEL: Record<NonNullable<DrinkEntry["zeroKind"]>, string> = {
+  blank: "표에 수치 없음",
+  nd: "불검출",
+};
 
 export const GRADE_LABEL: Record<SourceGrade, string> = {
   official: "공식",
@@ -155,7 +173,9 @@ export const ENTRIES: DrinkEntry[] = REPORT_ROWS.map((r, i) => ({
   grade: r.grade,
   sourceUrl: r.sourceUrl,
   note: r.note,
+  zeroKind: zeroKindOf(r.totalG, r.note),
   look: lookFor(r.name, r.spec),
+  image: drinkImage(r.name, r.spec),
 }));
 
 export const BRANDS: Brand[] = REPORT_BRANDS.map((b) => {

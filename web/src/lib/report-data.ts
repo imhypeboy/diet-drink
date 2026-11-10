@@ -1650,7 +1650,7 @@ const ROWS_0: ReportRow[] = [
   "totalG": 30.7,
   "grade": "publicdb",
   "sourceUrl": "https://gapjigi.com/scan/eatout/b/b0u21z3r0yly5ir/",
-  "note": "식약처 데이터 전재, undefined"
+  "note": "식약처 데이터 전재"
  },
  {
   "brand": "compose",
@@ -1659,7 +1659,7 @@ const ROWS_0: ReportRow[] = [
   "totalG": 42.6,
   "grade": "publicdb",
   "sourceUrl": "https://gapjigi.com/scan/eatout/b/b0u21z3r0yly5ir/",
-  "note": "식약처 데이터 전재, undefined"
+  "note": "식약처 데이터 전재"
  },
  {
   "brand": "starbucks",
