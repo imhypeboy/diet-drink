@@ -150,3 +150,24 @@ export function getSwirlTexture(): THREE.CanvasTexture {
   tex.colorSpace = THREE.SRGBColorSpace;
   return (swirlTex = tex);
 }
+
+let liquidTex: THREE.CanvasTexture | null = null;
+
+/** 모든 음료에 깔리는 세로 명암: 위는 밝고 아래는 깊다. 단색 판처럼 밋밋해 보이지 않게 한다 (흑백 값이 음료 색에 곱해진다). */
+export function getLiquidTexture(): THREE.CanvasTexture {
+  if (liquidTex) return liquidTex;
+  const H = 256;
+  const c = document.createElement("canvas");
+  c.width = 4;
+  c.height = H;
+  const g = c.getContext("2d")!;
+  const grad = g.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, "#ffffff");
+  grad.addColorStop(0.3, "#f4f4f4");
+  grad.addColorStop(1, "#9c9c9c");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 4, H);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return (liquidTex = t);
+}

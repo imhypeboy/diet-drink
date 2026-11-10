@@ -144,11 +144,40 @@ button { -webkit-appearance: none; appearance: none; touch-action: manipulation;
 /* ---------- 레이아웃 ---------- */
 .layout { display: block; }
 
+/* ---------- 첫 방문 히어로 (960px 미만, html[data-hero="on"]일 때만) ----------
+ * 가운데 정렬은 이 포스터에만 쓰는 예외. 아래 도구 영역은 16px 시작선을 그대로 지킨다.
+ * 스크롤하면 위로 사라지고, 아래의 고정 무대가 그대로 요약 바가 된다. */
+.hero { display: none; }
+html[data-hero="on"] .hero {
+  display: grid; justify-items: center; text-align: center;
+  padding: var(--s6) var(--s4) var(--s5);
+  background: var(--bg);
+}
+.hero-eyebrow { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); }
+.hero-title {
+  margin: var(--s3) 0 0;
+  font-size: clamp(2rem, 9.4vw, 2.75rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.hero-sub { margin-top: var(--s3); font-size: var(--fs-md); color: var(--ink-2); max-width: 22em; }
+.hero-cta {
+  margin-top: var(--s5); min-height: 52px; padding: 0 var(--s5); border: 0; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: var(--s2);
+  background: var(--ink); color: var(--bg); font-size: var(--fs-md); font-weight: 700; cursor: pointer;
+  transition: transform var(--t-press) var(--ease-out);
+}
+.hero-cta:active { transform: scale(0.97); }
+@media (min-width: 960px) { html[data-hero="on"] .hero { display: none; } }
+
 /* 모바일: 무대를 위에 고정해서, 목록을 누를 때마다 숫자가 바로 보이게 한다 */
+/* 음료 색이 컵 뒤에서 번지는 빛: 메뉴를 바꾸면 색이 부드럽게 바뀐다 */
+@property --drink { syntax: "<color>"; inherits: true; initial-value: #cfae82; }
 .stage {
   position: sticky; top: 0; z-index: 10;
   height: calc(var(--stage-h) + var(--safe-top));
+  transition: --drink 500ms var(--ease-out);
   background:
+    radial-gradient(55% 75% at 76% 62%, color-mix(in srgb, var(--drink) 36%, transparent) 0%, transparent 72%),
     radial-gradient(90% 70% at 85% 60%, var(--surface-2) 0%, transparent 70%),
     var(--bg);
   border-bottom: 1px solid var(--line);
@@ -358,5 +387,5 @@ button { -webkit-appearance: none; appearance: none; touch-action: manipulation;
 @media (prefers-reduced-motion: reduce) {
   .item, .level-chip { animation: none; }
   .detail, .detail-inner, .bar i { transition: none; }
-  .row:active, .brand:active, .sorts button:active { transform: none; }
+  .row:active, .brand:active, .sorts button:active, .hero-cta:active { transform: none; }
 }

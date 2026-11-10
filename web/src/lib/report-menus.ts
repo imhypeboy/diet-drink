@@ -79,13 +79,49 @@ const SCOOP_RE = /요거트스무디/;
 const SAUCE_CHOCO = "#3a2216";
 const SAUCE_CARAMEL = "#b8651b";
 
-function lookFor(name: string): DrinkLook {
+/** 색을 조금 더 진하고 선명하게 (HSL에서 채도↑, 명도↓). 3D에서 밝은 조명을 받아도 칙칙하게 바래지 않게 한다. */
+function vivid(hex: string, sat = 1.22, light = 0.93): string {
+  const n = parseInt(hex.slice(1), 16);
+  const r0 = ((n >> 16) & 255) / 255;
+  const g0 = ((n >> 8) & 255) / 255;
+  const b0 = (n & 255) / 255;
+  const max = Math.max(r0, g0, b0);
+  const min = Math.min(r0, g0, b0);
+  const l = (max + min) / 2;
+  let h = 0;
+  let s = 0;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    h = max === r0 ? (g0 - b0) / d + (g0 < b0 ? 6 : 0) : max === g0 ? (b0 - r0) / d + 2 : (r0 - g0) / d + 4;
+    h /= 6;
+  }
+  s = Math.min(1, s * sat);
+  const l2 = Math.min(1, l * light);
+  const q = l2 < 0.5 ? l2 * (1 + s) : l2 + s - l2 * s;
+  const p = 2 * l2 - q;
+  const f = (t0: number) => {
+    const t = (t0 + 1) % 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  };
+  return "#" + [f(h + 1 / 3), f(h), f(h - 1 / 3)].map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
+}
+
+function lookFor(name: string, spec: string): DrinkLook {
   const base = LOOKS.find(([re]) => re.test(name))?.[1] ?? DEFAULT_LOOK;
   const whip = WHIP_RE.test(name);
   const sauce = CHOCO_RE.test(name) ? SAUCE_CHOCO : CARAMEL_RE.test(name) ? SAUCE_CARAMEL : undefined;
   // 휘핑이 있으면 위층 띠(거품) 대신 휘핑이 얹힌다. 휘핑이 없는 마키아또류는 기존처럼 수면 드리즐.
-  const look: DrinkLook = { ...base };
+  const look: DrinkLook = { ...base, liquid: vivid(base.liquid) };
   if (BLENDED_RE.test(name)) look.iced = false;
+  // 온도는 출처의 표기(HOT)를 그대로 따른다. 이름으로 짐작하지 않는다.
+  if (/\bHOT\b/i.test(spec)) {
+    look.hot = true;
+    look.iced = false;
+  }
   if (SCOOP_RE.test(name)) look.scoop = true;
   if (/블루베리/.test(name) && BLENDED_RE.test(name)) look.swirl = true;
   if (whip) {
@@ -112,7 +148,7 @@ export const ENTRIES: DrinkEntry[] = REPORT_ROWS.map((r, i) => ({
   grade: r.grade,
   sourceUrl: r.sourceUrl,
   note: r.note,
-  look: lookFor(r.name),
+  look: lookFor(r.name, r.spec),
 }));
 
 export const BRANDS: Brand[] = REPORT_BRANDS.map((b) => {

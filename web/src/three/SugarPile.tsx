@@ -12,7 +12,7 @@ const SIZE = 0.3;
 const GAP = 0.335;
 const ENTER_MS = 720;
 const LEAVE_MS = 260; // 사라질 때는 색도 안 바뀌고 날아가지도 않는다. 제자리에서 작아지며 조용히 빠진다
-const SUGAR = new THREE.Color("#fff8ea");
+const SUGAR = new THREE.Color("#f2e9d8"); // 밝은 조명을 받아도 하얗게 날아가지 않는 따뜻한 크림색
 
 /** 각설탕 모양·결정 질감은 모든 조각이 함께 쓴다 (조각마다 만들면 모바일에서 느려진다) */
 let sharedGeo: THREE.BufferGeometry | null = null;
@@ -115,7 +115,7 @@ function Cube({ data, reducedMotion }: { data: CubeData; reducedMotion: boolean 
     <group ref={ref} position={[pos.x, pos.y + 3.4, pos.z]} visible={false}>
       <group ref={body} rotation={rot}>
         <mesh geometry={geo}>
-          <meshStandardMaterial ref={mat} color="#fff8ea" roughness={0.7} bumpMap={grain} bumpScale={0.9} />
+          <meshStandardMaterial ref={mat} color="#f2e9d8" roughness={0.78} bumpMap={grain} bumpScale={1.2} />
         </mesh>
       </group>
     </group>

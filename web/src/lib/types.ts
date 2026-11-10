@@ -18,6 +18,8 @@ export interface DrinkLook {
   /** 아래가 진한 층을 이루는 질감 (블루베리 스무디) */
   swirl?: boolean;
   iced: boolean;
+  /** 뜨거운 음료 (출처의 온도 표기가 HOT). 손잡이 달린 머그와 김으로 그린다. */
+  hot?: boolean;
 }
 
 export interface Menu {

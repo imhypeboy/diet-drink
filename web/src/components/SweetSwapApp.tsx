@@ -35,6 +35,15 @@ const shortSpec = (spec: string) =>
     .filter((p) => !/미기재|미확인/.test(p))
     .join(", ");
 
+/** 첫 방문 히어로를 봤다고 기록 (저장소를 못 쓰는 환경이면 조용히 넘어간다) */
+function markHeroSeen() {
+  try {
+    localStorage.setItem("algo-hero-seen", "1");
+  } catch {
+    /* 사생활 보호 모드 등: 기록하지 못해도 동작에는 문제없다 */
+  }
+}
+
 const brandEntries =(brandId: string) => ENTRIES.filter((e) => e.brandId === brandId);
 
 export function SweetSwapApp() {
@@ -48,6 +57,7 @@ export function SweetSwapApp() {
   const [selectedId, setSelectedId] = useState<string>(() => sortEntries(brandEntries(BRANDS[0].id), "high")[0].id);
   const [open, setOpen] = useState(false);
   const rowRefs = useRef<Record<string, HTMLLIElement | null>>({});
+  const heroRef = useRef<HTMLElement>(null);
 
   const searching = query.trim().length > 0;
   const list = useMemo(() => {
@@ -120,6 +130,25 @@ export function SweetSwapApp() {
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
   }, [brandId, sort, query, cat]);
 
+  // 첫 방문 히어로: 화면에서 완전히 벗어나면(스크롤) 본 것으로 기록한다. 이후 방문에는 나오지 않는다.
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || getComputedStyle(el).display === "none") return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        markHeroSeen();
+        io.disconnect();
+      }
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  function startBrowsing() {
+    markHeroSeen();
+    document.getElementById("filters")?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+  }
+
   // 선택한 행이 고정된 무대에 가려지지 않게 맞춘다 (CSS scroll-margin-top과 함께 동작)
   useEffect(() => {
     if (!open) return;
@@ -135,8 +164,27 @@ export function SweetSwapApp() {
       </header>
 
       <main className="layout">
+        {/* 첫 방문에만 보이는 소개. 스크롤하면 위로 사라지고 아래의 고정 요약(무대)만 남는다. 960px 이상에서는 쓰지 않는다. */}
+        <section className="hero" ref={heroRef} aria-label="소개">
+          <p className="hero-eyebrow">
+            카페 {BRANDS.length}곳 · {ENTRIES.length}개 메뉴
+          </p>
+          <h2 className="hero-title">
+            한 잔이
+            <br />
+            각설탕 몇 개일까?
+          </h2>
+          <p className="hero-sub">카페 음료의 총당류를 각설탕 개수로 바꿔 보여줘요</p>
+          <button type="button" className="hero-cta" onClick={startBrowsing}>
+            메뉴 보기
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 5v14M6 13l6 6 6-6" />
+            </svg>
+          </button>
+        </section>
+
         {/* 무대: 모바일에서는 위에 고정 */}
-        <section className="stage" aria-label="선택한 음료의 당류" data-level={level}>
+        <section className="stage" aria-label="선택한 음료의 당류" data-level={level} style={{ ["--drink" as string]: entry.look.liquid }}>
           <div className="stage-canvas" aria-hidden="true">
             {webgl ? (
               <SugarScene look={entry.look} menuKey={entry.id} cubes={cubes} pulseKey={0} reducedMotion={reduced} />
@@ -171,7 +219,7 @@ export function SweetSwapApp() {
         </section>
 
         <div className="panel">
-          <div className="controls">
+          <div className="controls" id="filters">
             {/* 묶음 1: 무엇을 볼까 (브랜드 → 그 안의 분류) */}
             <div className="scope">
               <div className="brands" role="group" aria-label="브랜드">

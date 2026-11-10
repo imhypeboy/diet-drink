@@ -21,6 +21,8 @@
 - 배포: Vercel 프로젝트 `diet-drink`(Root Directory `web`), `main` 푸시 시 자동 배포. https://diet-drink.vercel.app
 - 디자인 시스템: `docs/DESIGN.md`.
 - **모바일 웹 확인 기준은 iPhone 18 Pro 시리즈 화면**: 18 Pro **402×874**(Apple 사양 2622×1206px÷3), 18 Pro Max **440×956**(공식 값 미확인, 17 Pro Max와 동일 가정). 보조로 SE 375×667, 갤럭시 360×780, 폴더블 344/700, 가로 874×402. 기기별 분기 대신 화면 폭에 따라 연속으로 조절되게 만든다(기준 글자 크기 `clamp(14.5px, 3.98vw, 17px)`).
+- **UI/UX 개선 기준**: `docs/research/ui-evaluation-2026-11-10.md`(전문가 휴리스틱 평가). 우선순위는 검색 상태 일치(결과 0개) → 총당류·환산 기준 표시 → 출처·제공량 구조 → 모바일 무대 접기. 이미 사용자가 뺀 문구(출처 등급 안내 버튼 등)는 되돌리기 전에 확인한다.
+- 컵 모델은 Blender로 만든 glTF(`web/public/models/cup-ice.glb`·`cup-hot.glb`)이고 생성 스크립트는 `tools/blender/build_cups.py`(`blender -b -P …`). 온도는 출처 `spec`의 HOT 표기를 따르며 핫은 유리 머그+수증기, 아이스는 유리잔+빨대+얼음. 음료·휘핑·소스는 `Cup.tsx`가 그린다.
 - 3D 휘핑크림·소스(`web/src/three/whip.ts`, `Cup.tsx`)는 메뉴 **이름 기준 연출**이다(출처에 토핑 정보 없음). 규칙은 `report-menus.ts`의 `WHIP_RE`/`CHOCO_RE`/`CARAMEL_RE`.
 - 백엔드(Rust Axum API, PostgreSQL)는 아직 없음. PRD 6~7장 스키마·API 설계를 따른다.
 

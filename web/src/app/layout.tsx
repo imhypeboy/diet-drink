@@ -14,15 +14,22 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
-    { media: "(prefers-color-scheme: dark)", color: "#14161b" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f5f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1319" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko">
+    <html lang="ko" suppressHydrationWarning>
       <head>
+        {/* 첫 방문 히어로: 주소에 상태(?b=&c=&s=&q=)가 없고 아직 본 적이 없을 때만 켠다. ?hero=1로 강제로 볼 수 있다. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var q=location.search;var has=/[?&](b|c|s|q)=/.test(q);var force=/[?&]hero=1/.test(q);var seen=localStorage.getItem('algo-hero-seen')==='1';if(force||(!has&&!seen))document.documentElement.setAttribute('data-hero','on');}catch(e){}})();",
+          }}
+        />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
         <link
           rel="stylesheet"
