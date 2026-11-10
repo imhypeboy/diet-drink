@@ -29,6 +29,7 @@
 ## 폴더 구조
 ```
 docs/PRD.md              기획서 & 기능명세서 (기준 문서)
+docs/TECH-SPEC.md        기술·설계 명세서 (현재 구현 기준)
 web/src/lib/             순수 함수: 당류 계산(sugar.ts), 추천, 초성 검색, 타입, 샘플 데이터
 web/src/three/           3D 씬: Cup(컵·음료·클리핑), SugarPile(각설탕 낙하/이탈), SugarScene(캔버스·조명), anim(이징)
 web/src/components/      화면 UI(SweetSwapApp), 훅(reduced motion, 숫자 트윈, WebGL 감지, Wake Lock)
