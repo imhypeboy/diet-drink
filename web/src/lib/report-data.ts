@@ -1,4 +1,4 @@
-// 자동 생성: docs/research/cafe-sugar-report-v2.md(메가 제외)와 docs/research/mega-nutrition-transcription.md(메가) 표를 그대로 옮긴 값. 조사일 2026-11-09.
+// 자동 생성: docs/research/cafe-sugar-report-v2.md(메가 제외, 이후 v3로 일부 갱신)와 docs/research/mega-nutrition-transcription.md(메가) 표를 그대로 옮긴 값. 조사일 2026-11-09, 일부 브랜드는 v3(docs/research/cafe-sugar-report-v3.md, 2026-11-10)로 갱신.
 // 수치는 모두 '총당류'입니다. 첨가당은 어느 출처에서도 분리 표시되지 않아 값이 없습니다.
 export type SourceGrade = "official" | "publicdb" | "thirdparty" | "secondary";
 export interface ReportRow { brand: string; category?: string; name: string; spec: string; totalG: number; kcal?: number; grade: SourceGrade; sourceUrl?: string; note?: string }
@@ -1772,10 +1772,10 @@ export const REPORT_ROWS: ReportRow[] = [
  {
   "brand": "paiks",
   "name": "원조커피",
-  "spec": "ICED, 컵 660ml",
+  "spec": "ICE, 컵 660ml",
   "totalG": 68.1,
   "grade": "official",
-  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+  "sourceUrl": "https://paikdabang.mom/menu/menu_coffee"
  },
  {
   "brand": "paiks",
@@ -1783,7 +1783,7 @@ export const REPORT_ROWS: ReportRow[] = [
   "spec": "ICE, 컵 660ml",
   "totalG": 63,
   "grade": "official",
-  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+  "sourceUrl": "https://paikdabang.mom/menu/menu_coffee"
  },
  {
   "brand": "paiks",
@@ -1855,21 +1855,13 @@ export const REPORT_ROWS: ReportRow[] = [
  },
  {
   "brand": "hio",
+  "category": "시그니처",
   "name": "딥카페라떼",
   "spec": "ICE, 500ml",
-  "totalG": 11.6,
-  "grade": "secondary",
-  "sourceUrl": "https://www.diningcode.com/profile.php?rid=9OXJjyaAPoiM",
-  "note": "매장 후기, 공식 자료 인용"
- },
- {
-  "brand": "hio",
-  "name": "딥카페라떼",
-  "spec": "HOT, 크기 미확인",
-  "totalG": 17.4,
-  "grade": "secondary",
-  "sourceUrl": "https://www.diningcode.com/profile.php?rid=9OXJjyaAPoiM",
-  "note": "매장 후기, HOT 크기 명시 불충분"
+  "totalG": 12,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
  },
  {
   "brand": "tenpercent",
@@ -2762,5 +2754,1234 @@ export const REPORT_ROWS: ReportRow[] = [
   "totalG": 73.8,
   "grade": "official",
   "note": "본사 공지 PDF(2026년 9월 기준) 4쪽, 표준 레시피 기준"
+ },
+ {
+  "brand": "hollys",
+  "name": "누룽지팝 초코크림라떼",
+  "spec": "HOT, Regular 354ml",
+  "totalG": 39,
+  "grade": "official",
+  "sourceUrl": "https://www.hollys.co.kr/menu/signature.do"
+ },
+ {
+  "brand": "hollys",
+  "name": "누룽지팝 초코크림라떼",
+  "spec": "ICE, Regular 354ml",
+  "totalG": 30,
+  "grade": "official",
+  "sourceUrl": "https://www.hollys.co.kr/menu/signature.do"
+ },
+ {
+  "brand": "hollys",
+  "name": "모과배차",
+  "spec": "HOT, Regular 354ml",
+  "totalG": 42,
+  "grade": "official",
+  "sourceUrl": "https://www.hollys.co.kr/menu/signature.do"
+ },
+ {
+  "brand": "hollys",
+  "name": "모과배차",
+  "spec": "ICE, Regular 354ml",
+  "totalG": 42,
+  "grade": "official",
+  "sourceUrl": "https://www.hollys.co.kr/menu/signature.do"
+ },
+ {
+  "brand": "hollys",
+  "name": "딸기 라떼",
+  "spec": "ICE, Grande 472ml",
+  "totalG": 60,
+  "grade": "official",
+  "sourceUrl": "https://www.hollys.co.kr/menu/signature.do"
+ },
+ {
+  "brand": "hollys",
+  "name": "흑당 버블티",
+  "spec": "ICE, Regular 354ml",
+  "totalG": 34,
+  "grade": "official",
+  "sourceUrl": "https://www.hollys.co.kr/menu/signature.do"
+ },
+ {
+  "brand": "hollys",
+  "name": "민트초코",
+  "spec": "HOT, Regular 354ml",
+  "totalG": 55,
+  "grade": "official",
+  "sourceUrl": "https://www.hollys.co.kr/menu/signature.do"
+ },
+ {
+  "brand": "hollys",
+  "name": "민트초코",
+  "spec": "ICE, Regular 354ml",
+  "totalG": 48,
+  "grade": "official",
+  "sourceUrl": "https://www.hollys.co.kr/menu/signature.do"
+ },
+ {
+  "brand": "mammoth",
+  "name": "시그니처 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 22.4,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=780"
+ },
+ {
+  "brand": "mammoth",
+  "name": "시그니처 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 16.8,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=780"
+ },
+ {
+  "brand": "mammoth",
+  "name": "바닐라 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 37.16,
+  "grade": "official",
+  "sourceUrl": "https://www.mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=129"
+ },
+ {
+  "brand": "mammoth",
+  "name": "바닐라 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 33.56,
+  "grade": "official",
+  "sourceUrl": "https://www.mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=129"
+ },
+ {
+  "brand": "mammoth",
+  "name": "고구마 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 39.43,
+  "grade": "official",
+  "sourceUrl": "https://www.mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=149"
+ },
+ {
+  "brand": "mammoth",
+  "name": "고구마 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 42.09,
+  "grade": "official",
+  "sourceUrl": "https://www.mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=149"
+ },
+ {
+  "brand": "mammoth",
+  "name": "말차 클래식 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 48.7,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=793"
+ },
+ {
+  "brand": "mammoth",
+  "name": "말차 클래식 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 45.1,
+  "grade": "official",
+  "sourceUrl": "https://mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=793"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 돌체 콜드브루 라떼",
+  "spec": "HOT, 16oz",
+  "totalG": 48.6,
+  "grade": "official",
+  "sourceUrl": "https://www.mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=112"
+ },
+ {
+  "brand": "mammoth",
+  "name": "디카페인 돌체 콜드브루 라떼",
+  "spec": "ICE, 22oz",
+  "totalG": 43.2,
+  "grade": "official",
+  "sourceUrl": "https://www.mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=112"
+ },
+ {
+  "brand": "paiks",
+  "name": "바닐라라떼",
+  "spec": "ICE, 컵 660ml",
+  "totalG": 29,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.mom/menu/menu_coffee"
+ },
+ {
+  "brand": "paiks",
+  "name": "카라멜마키아또",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 35,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.mom/menu/menu_coffee"
+ },
+ {
+  "brand": "paiks",
+  "name": "카라멜마키아또",
+  "spec": "ICE, 컵 660ml",
+  "totalG": 35,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.mom/menu/menu_coffee"
+ },
+ {
+  "brand": "paiks",
+  "name": "디카페인 카페모카",
+  "spec": "ICE, 컵 660ml",
+  "totalG": 26,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.mom/menu/menu_coffee"
+ },
+ {
+  "brand": "twosome",
+  "name": "구운 밤 라떼",
+  "spec": "온도 미확인, 355ml",
+  "totalG": 39,
+  "grade": "official",
+  "sourceUrl": "https://mo.twosome.co.kr/mn/menuInfoDetail.do?menuCd=10302717",
+  "note": "공식 검색 결과에 HOT/ICE 탭이 함께 표시되어 수치가 어느 온도의 값인지 확인하지 못함"
+ },
+ {
+  "brand": "ediya",
+  "name": "토피넛 라떼",
+  "spec": "ICED, L 컵 520ml",
+  "totalG": 24,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=&skeyword=%ED%86%A0%ED%94%BC%EB%84%9B"
+ },
+ {
+  "brand": "ediya",
+  "name": "토피넛 라떼",
+  "spec": "HOT, L 컵 520ml",
+  "totalG": 30,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=&skeyword=%ED%86%A0%ED%94%BC%EB%84%9B"
+ },
+ {
+  "brand": "ediya",
+  "name": "토피넛 라떼",
+  "spec": "ICED, EX 컵 670ml",
+  "totalG": 34,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=&skeyword=%ED%86%A0%ED%94%BC%EB%84%9B"
+ },
+ {
+  "brand": "ediya",
+  "name": "토피넛 플랫치노",
+  "spec": "ICE, EX 컵 670ml",
+  "totalG": 67,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=&skeyword=%ED%86%A0%ED%94%BC%EB%84%9B"
+ },
+ {
+  "brand": "ediya",
+  "name": "흑임자 크림 라떼",
+  "spec": "HOT, L 컵 520ml",
+  "totalG": 55,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=13%2C"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "아메리카노 M",
+  "spec": "HOT, 500ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "아메리카노 M",
+  "spec": "ICE, 675ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "아메리카노 D",
+  "spec": "HOT, 500ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "아메리카노 D",
+  "spec": "ICE, 675ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "믹스커피",
+  "spec": "HOT, 500ml",
+  "totalG": 44,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "믹스커피",
+  "spec": "ICE, 675ml",
+  "totalG": 44,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "카페라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 14,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "카페라떼",
+  "spec": "ICE, 675ml",
+  "totalG": 8.3,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "카푸치노",
+  "spec": "HOT, 500ml",
+  "totalG": 12,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "카푸치노",
+  "spec": "ICE, 675ml",
+  "totalG": 7,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "바닐라라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 34,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "바닐라라떼",
+  "spec": "ICE, 675ml",
+  "totalG": 23,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "헤이즐넛라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 34,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "헤이즐넛라떼",
+  "spec": "ICE, 675ml",
+  "totalG": 29,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "카라멜마끼아또",
+  "spec": "HOT, 500ml",
+  "totalG": 34,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "카라멜마끼아또",
+  "spec": "ICE, 675ml",
+  "totalG": 43,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "연유라떼",
+  "spec": "ICE, 675ml",
+  "totalG": 41,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "하이슈페너",
+  "spec": "ICE, 225ml",
+  "totalG": 21,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "카페모카",
+  "spec": "HOT, 500ml",
+  "totalG": 42,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "카페모카",
+  "spec": "ICE, 675ml",
+  "totalG": 37,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "딥바닐라라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 39,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "딥바닐라라떼",
+  "spec": "ICE, 500ml",
+  "totalG": 27,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "저당바닐라라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 14,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "커피",
+  "name": "저당바닐라라떼",
+  "spec": "ICE, 675ml",
+  "totalG": 8,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "디카페인",
+  "name": "디카페인 아메리카노",
+  "spec": "HOT, 500ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "디카페인",
+  "name": "디카페인 아메리카노",
+  "spec": "ICE, 675ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "디카페인",
+  "name": "디카페인 카페라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 14,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "디카페인",
+  "name": "디카페인 카페라떼",
+  "spec": "ICE, 675ml",
+  "totalG": 8,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "디카페인",
+  "name": "디카페인 바닐라라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 34,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "디카페인",
+  "name": "디카페인 바닐라라떼",
+  "spec": "ICE, 675ml",
+  "totalG": 23,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "디카페인",
+  "name": "디카페인 카라멜마끼아또",
+  "spec": "HOT, 500ml",
+  "totalG": 34,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "디카페인",
+  "name": "디카페인 카라멜마끼아또",
+  "spec": "ICE, 675ml",
+  "totalG": 43,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "디카페인",
+  "name": "디카페인 연유라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 44,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "디카페인",
+  "name": "디카페인 연유라떼",
+  "spec": "ICE, 675ml",
+  "totalG": 41,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "콜드브루",
+  "name": "콜드브루",
+  "spec": "HOT, 500ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "콜드브루",
+  "name": "콜드브루",
+  "spec": "ICE, 500ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "콜드브루",
+  "name": "디카페인 콜드브루",
+  "spec": "HOT, 500ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "콜드브루",
+  "name": "디카페인 콜드브루",
+  "spec": "ICE, 500ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "콜드브루",
+  "name": "콜드브루 라떼",
+  "spec": "ICE, 500ml",
+  "totalG": 7,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "콜드브루",
+  "name": "콜드브루 바닐라라떼",
+  "spec": "ICE, 500ml",
+  "totalG": 23,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "콜드브루",
+  "name": "콜드브루 헤이즐넛라떼",
+  "spec": "ICE, 500ml",
+  "totalG": 27,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "콜드브루",
+  "name": "콜드브루 카라멜라떼",
+  "spec": "ICE, 500ml",
+  "totalG": 33,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "콜드브루",
+  "name": "콜드브루 연유라떼",
+  "spec": "ICE, 500ml",
+  "totalG": 35,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "버블티",
+  "name": "흑당밀크버블린",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 60,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "버블티",
+  "name": "타로밀크버블린",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 56,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "버블티",
+  "name": "홍차밀크버블린",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 51,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "스무디",
+  "name": "플레인요거트스무디",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 74,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "스무디",
+  "name": "딸기요거트스무디",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 85,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "스무디",
+  "name": "망고요거트스무디",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 85,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "스무디",
+  "name": "블루베리요거트스무디",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 106,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "스무디",
+  "name": "자몽망고요거트스무디",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 108,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "스무디",
+  "name": "한라봉스무디",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 68,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "스무디",
+  "name": "자몽쉘스무디",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 83,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "스무디",
+  "name": "딸기키위스무디",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 51,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "스무디",
+  "name": "베리망고스무디",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 99,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "프라페",
+  "name": "자바초코칩프라페",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 43,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "프라페",
+  "name": "민트초코칩프라페",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 70,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "프라페",
+  "name": "폭탄초코칩프라페",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 95,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "프라페",
+  "name": "쿠키&크림프라페",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 90,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "프라페",
+  "name": "녹차프라페",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 53,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "에이드",
+  "name": "청포도에이드",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 42,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "에이드",
+  "name": "자몽에이드",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 33,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "에이드",
+  "name": "블루레몬에이드",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 39,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "에이드",
+  "name": "유자레몬에이드",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 55,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "에이드",
+  "name": "망고에이드",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 38,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "에이드",
+  "name": "베리에이드",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 42,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "에이드",
+  "name": "한라봉에이드",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 47,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "티",
+  "name": "아이스티복숭아",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 46,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "티",
+  "name": "제로아이스티복숭아",
+  "spec": "온도 미기재, 675ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "시그니처",
+  "name": "바다소금커피",
+  "spec": "온도 미기재, 500ml",
+  "totalG": 7,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "시그니처",
+  "name": "바다소금라떼",
+  "spec": "온도 미기재, 500ml",
+  "totalG": 35,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "시그니처",
+  "name": "딥카페라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 17,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "논커피",
+  "name": "녹차라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 54,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "논커피",
+  "name": "녹차라떼",
+  "spec": "ICE, 675ml",
+  "totalG": 50,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "논커피",
+  "name": "고구마라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 37,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "논커피",
+  "name": "고구마라떼",
+  "spec": "ICE, 675ml",
+  "totalG": 32,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "논커피",
+  "name": "초코라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 37,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "논커피",
+  "name": "초코라떼",
+  "spec": "ICE, 675ml",
+  "totalG": 32,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "논커피",
+  "name": "홍차라떼",
+  "spec": "HOT, 500ml",
+  "totalG": 47,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "hio",
+  "category": "논커피",
+  "name": "홍차라떼",
+  "spec": "ICE, 675ml",
+  "totalG": 42,
+  "grade": "official",
+  "sourceUrl": "https://hiocoffee.com/sub/notice/view.html?dataSeq=5",
+  "note": "공식 영양정보 이미지 표(2026.10.20 개정)"
+ },
+ {
+  "brand": "ediya",
+  "name": "흑임자 크림 라떼",
+  "spec": "HOT, EX 컵 650ml",
+  "totalG": 88,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=13%2C"
+ },
+ {
+  "brand": "ediya",
+  "name": "흑임자 크림 라떼",
+  "spec": "ICED, L 컵 520ml",
+  "totalG": 49,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=13%2C"
+ },
+ {
+  "brand": "ediya",
+  "name": "흑임자 크림 라떼",
+  "spec": "ICED, EX 컵 670ml",
+  "totalG": 77,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=13%2C"
+ },
+ {
+  "brand": "ediya",
+  "name": "밤 크림 라떼",
+  "spec": "HOT, L 컵 520ml",
+  "totalG": 51,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=13%2C"
+ },
+ {
+  "brand": "ediya",
+  "name": "밤 크림 라떼",
+  "spec": "HOT, EX 컵 650ml",
+  "totalG": 72,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=13%2C"
+ },
+ {
+  "brand": "ediya",
+  "name": "밤 크림 라떼",
+  "spec": "ICED, L 컵 520ml",
+  "totalG": 45,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=13%2C"
+ },
+ {
+  "brand": "ediya",
+  "name": "밤 크림 라떼",
+  "spec": "ICED, EX 컵 670ml",
+  "totalG": 61,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=13%2C"
+ },
+ {
+  "brand": "ediya",
+  "name": "토피넛 플랫치노",
+  "spec": "L 컵 520ml",
+  "totalG": 46,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=&skeyword=%ED%86%A0%ED%94%BC%EB%84%9B"
+ },
+ {
+  "brand": "ediya",
+  "name": "토피넛 라떼",
+  "spec": "HOT, EX 컵 650ml",
+  "totalG": 44,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=&skeyword=%ED%86%A0%ED%94%BC%EB%84%9B"
+ },
+ {
+  "brand": "ediya",
+  "name": "흑당 콜드브루",
+  "spec": "L 컵 520ml",
+  "totalG": 45,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=12%2C13%2C14%2C15%2C16%2C71%2C83%2C132%2C&skeyword=%ED%9D%91%EB%8B%B9"
+ },
+ {
+  "brand": "ediya",
+  "name": "흑당 콜드브루",
+  "spec": "EX 컵 670ml",
+  "totalG": 63,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=12%2C13%2C14%2C15%2C16%2C71%2C83%2C132%2C&skeyword=%ED%9D%91%EB%8B%B9"
+ },
+ {
+  "brand": "ediya",
+  "name": "흑당 라떼",
+  "spec": "ICED, L 컵 520ml",
+  "totalG": 46,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=12%2C13%2C14%2C15%2C16%2C71%2C83%2C132%2C&skeyword=%ED%9D%91%EB%8B%B9"
+ },
+ {
+  "brand": "ediya",
+  "name": "흑당 라떼",
+  "spec": "ICED, EX 컵 670ml",
+  "totalG": 65,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=12%2C13%2C14%2C15%2C16%2C71%2C83%2C132%2C&skeyword=%ED%9D%91%EB%8B%B9"
+ },
+ {
+  "brand": "ediya",
+  "name": "버블 흑당 라떼",
+  "spec": "ICED, L 컵 520ml",
+  "totalG": 50,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=12%2C13%2C14%2C15%2C16%2C71%2C83%2C132%2C&skeyword=%ED%9D%91%EB%8B%B9"
+ },
+ {
+  "brand": "ediya",
+  "name": "버블 흑당 라떼",
+  "spec": "ICED, EX 컵 670ml",
+  "totalG": 73,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=12%2C13%2C14%2C15%2C16%2C71%2C83%2C132%2C&skeyword=%ED%9D%91%EB%8B%B9"
+ },
+ {
+  "brand": "ediya",
+  "name": "민트 모카",
+  "spec": "HOT, L 컵 520ml",
+  "totalG": 43,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=12%2C&skeyword="
+ },
+ {
+  "brand": "ediya",
+  "name": "민트 모카",
+  "spec": "HOT, EX 컵 650ml",
+  "totalG": 62,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=12%2C&skeyword="
+ },
+ {
+  "brand": "ediya",
+  "name": "민트 모카",
+  "spec": "ICED, L 컵 520ml",
+  "totalG": 38,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=12%2C&skeyword="
+ },
+ {
+  "brand": "ediya",
+  "name": "민트 모카",
+  "spec": "ICED, EX 컵 670ml",
+  "totalG": 52,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=12%2C&skeyword="
+ },
+ {
+  "brand": "ediya",
+  "name": "헤이즐넛 아메리카노",
+  "spec": "HOT, EX 컵 650ml",
+  "totalG": 35,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=12%2C&skeyword="
+ },
+ {
+  "brand": "ediya",
+  "name": "시그니처 라떼",
+  "spec": "HOT, L 컵 520ml",
+  "totalG": 13,
+  "grade": "official",
+  "sourceUrl": "https://www.ediya.com/contents/drink.html?chked_val=12%2C&skeyword="
+ },
+ {
+  "brand": "compose",
+  "name": "고구마라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 37.2,
+  "grade": "thirdparty",
+  "sourceUrl": "https://gapjigi.com/scan/eatout/b/b0u21z3r0yly5ir/",
+  "note": "제3자 목록, 공식 원문 미대조"
+ },
+ {
+  "brand": "compose",
+  "name": "그린티라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 42,
+  "grade": "thirdparty",
+  "sourceUrl": "https://gapjigi.com/scan/eatout/b/b0u21z3r0yly5ir/",
+  "note": "제3자 목록, 공식 원문 미대조"
+ },
+ {
+  "brand": "oozy",
+  "name": "딥 카페라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 9.1,
+  "grade": "secondary",
+  "sourceUrl": "https://www.diningcode.com/profile.php?rid=sq43IN4igThn",
+  "note": "매장 후기, 공식 원문 미대조"
+ },
+ {
+  "brand": "oozy",
+  "name": "딥 말차라떼",
+  "spec": "ICE, 591ml",
+  "totalG": 34.6,
+  "grade": "secondary",
+  "sourceUrl": "https://www.diningcode.com/profile.php?rid=sq43IN4igThn",
+  "note": "매장 후기, 공식 원문 미대조"
  }
 ];

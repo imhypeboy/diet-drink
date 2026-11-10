@@ -2,10 +2,10 @@ import { REPORT_BRANDS, REPORT_ROWS, type SourceGrade } from "./report-data";
 import type { DrinkLook } from "./types";
 
 /**
- * 조사 보고서 v2(docs/research/cafe-sugar-report-v2.md, 조사일 2026-11-09)의 값.
+ * 조사 보고서 v2(2026-11-09)와 v3(docs/research/cafe-sugar-report-v3.md, 2026-11-10)의 값.
  * 모두 '총당류'이며 첨가당은 어떤 출처에서도 분리 표시되지 않아 값이 없습니다.
  */
-export const RESEARCH_DATE = "2026-11-09";
+export const RESEARCH_DATE = "2026-11-10";
 
 export interface Brand {
   id: string;
