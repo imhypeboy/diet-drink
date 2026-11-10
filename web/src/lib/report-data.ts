@@ -1,4 +1,4 @@
-// 자동 생성: docs/research/cafe-sugar-report-v2.md(메가 제외, 이후 v3로 일부 갱신)와 docs/research/mega-nutrition-transcription.md(메가) 표를 그대로 옮긴 값. 조사일 2026-11-09, 일부 브랜드는 v3(docs/research/cafe-sugar-report-v3.md, 2026-11-10)로 갱신.
+// 자동 생성: docs/research/cafe-sugar-report-v2.md(메가 제외, 이후 v3·빽다방 보고서로 일부 갱신)와 docs/research/mega-nutrition-transcription.md(메가) 표를 그대로 옮긴 값. 조사일 2026-11-09, 일부 브랜드는 v3(docs/research/cafe-sugar-report-v3.md, 2026-11-10)로 갱신.
 // 수치는 모두 '총당류'입니다. 첨가당은 어느 출처에서도 분리 표시되지 않아 값이 없습니다.
 export type SourceGrade = "official" | "publicdb" | "thirdparty" | "secondary";
 export interface ReportRow { brand: string; category?: string; name: string; spec: string; totalG: number; kcal?: number; grade: SourceGrade; sourceUrl?: string; note?: string }
@@ -1770,54 +1770,6 @@ export const REPORT_ROWS: ReportRow[] = [
   "note": "매장 후기의 영양정보"
  },
  {
-  "brand": "paiks",
-  "name": "원조커피",
-  "spec": "ICE, 컵 660ml",
-  "totalG": 68.1,
-  "grade": "official",
-  "sourceUrl": "https://paikdabang.mom/menu/menu_coffee"
- },
- {
-  "brand": "paiks",
-  "name": "아이스티샷추가",
-  "spec": "ICE, 컵 660ml",
-  "totalG": 63,
-  "grade": "official",
-  "sourceUrl": "https://paikdabang.mom/menu/menu_coffee"
- },
- {
-  "brand": "paiks",
-  "name": "블루베리요거트스무디",
-  "spec": "ICED, 컵 660ml",
-  "totalG": 93.3,
-  "grade": "official",
-  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
- },
- {
-  "brand": "paiks",
-  "name": "블랙 벨벳 말차라떼",
-  "spec": "ICED, 컵 660ml",
-  "totalG": 51.4,
-  "grade": "official",
-  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
- },
- {
-  "brand": "paiks",
-  "name": "쿨라임에이드",
-  "spec": "ICE, 컵 660ml",
-  "totalG": 47,
-  "grade": "official",
-  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
- },
- {
-  "brand": "paiks",
-  "name": "우리쌀라떼",
-  "spec": "ICED, 컵 660ml",
-  "totalG": 45.1,
-  "grade": "official",
-  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
- },
- {
   "brand": "twosome",
   "name": "카페 라떼",
   "spec": "ICE, 414ml",
@@ -2900,38 +2852,6 @@ export const REPORT_ROWS: ReportRow[] = [
   "sourceUrl": "https://www.mmthcoffee.com/sub/menu/list_coffee_view.php?menuSeq=112"
  },
  {
-  "brand": "paiks",
-  "name": "바닐라라떼",
-  "spec": "ICE, 컵 660ml",
-  "totalG": 29,
-  "grade": "official",
-  "sourceUrl": "https://paikdabang.mom/menu/menu_coffee"
- },
- {
-  "brand": "paiks",
-  "name": "카라멜마키아또",
-  "spec": "HOT, 컵 510ml",
-  "totalG": 35,
-  "grade": "official",
-  "sourceUrl": "https://paikdabang.mom/menu/menu_coffee"
- },
- {
-  "brand": "paiks",
-  "name": "카라멜마키아또",
-  "spec": "ICE, 컵 660ml",
-  "totalG": 35,
-  "grade": "official",
-  "sourceUrl": "https://paikdabang.mom/menu/menu_coffee"
- },
- {
-  "brand": "paiks",
-  "name": "디카페인 카페모카",
-  "spec": "ICE, 컵 660ml",
-  "totalG": 26,
-  "grade": "official",
-  "sourceUrl": "https://paikdabang.mom/menu/menu_coffee"
- },
- {
   "brand": "twosome",
   "name": "구운 밤 라떼",
   "spec": "온도 미확인, 355ml",
@@ -3983,5 +3903,2428 @@ export const REPORT_ROWS: ReportRow[] = [
   "grade": "secondary",
   "sourceUrl": "https://www.diningcode.com/profile.php?rid=sq43IN4igThn",
   "note": "매장 후기, 공식 원문 미대조"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "원조커피",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 68.1,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "아이스티샷추가(아샷추)",
+  "spec": "컵 660ml",
+  "totalG": 63,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "바닐라라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 29,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "시그니처 딥크림라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 20.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "시그니처 딥크림라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 12.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 시그니처 딥크림라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 19,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 시그니처 딥크림라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 12.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "스몰사이즈 시그니처 딥크림라떼",
+  "spec": "ICED, 컵 440ml",
+  "totalG": 7.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 스몰사이즈 시그니처 딥크림라떼",
+  "spec": "ICED, 컵 440ml",
+  "totalG": 7.7,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "챔피언스 블랙 벨벳 라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 42.9,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "챔피언스 블랙 벨벳 라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 31.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 챔피언스 블랙 벨벳 라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 40.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 챔피언스 블랙 벨벳 라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 28.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "에어폼 아메리카노",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "더블에스프레소",
+  "spec": "컵 60ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 더블에스프레소",
+  "spec": "컵 60ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "아메리카노",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "아메리카노",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 아메리카노",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 아메리카노",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "원조커피",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 69.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "아이스티샷 망고추가(아샷망추)",
+  "spec": "컵 660ml",
+  "totalG": 72,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 아이스티샷추가(아샷추)",
+  "spec": "컵 660ml",
+  "totalG": 58,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 아이스티샷 망고추가(아샷망추)",
+  "spec": "컵 660ml",
+  "totalG": 72,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "코코넛카페라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 48.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "코코넛카페라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 36.7,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "코코넛커피스무디",
+  "spec": "컵 660ml",
+  "totalG": 61.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 코코넛카페라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 50.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 코코넛카페라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 36.7,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 코코넛커피스무디",
+  "spec": "컵 660ml",
+  "totalG": 58.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "꿀아메리카노",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 30,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "꿀아메리카노",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 27,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 꿀아메리카노",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 27.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 꿀아메리카노",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 25.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "헤이즐넛아메리카노",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 21,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "헤이즐넛아메리카노",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 19,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 헤이즐넛 아메리카노",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 19.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 헤이즐넛 아메리카노",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 17,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "헤이즐넛라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 31,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "헤이즐넛라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 21,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 헤이즐넛라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 26.1,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 헤이즐넛라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 20.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "달달연유라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 45,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "달달연유라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 35,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 달달연유라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 48.1,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 달달연유라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 42.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "카페라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 9,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "카페라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 카페라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 9.9,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 카페라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 8.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "흑당버블 카페라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 43,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 흑당버블 카페라떼",
+  "spec": "컵 660ml",
+  "totalG": 43.9,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "바닐라라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 29,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 바닐라라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 33.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 바닐라라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 24.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "카페모카",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 30,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "카페모카",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 24,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 카페모카",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 36,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 카페모카",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 26,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "카라멜마키아또",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 35,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "카라멜마키아또",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 35,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 카라멜 마키아또",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 36.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 카라멜 마키아또",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 41.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "바나나 카페라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 38,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "바나나 카페라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 31,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 바나나카페라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 34.2,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 바나나카페라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 35.9,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "바나나 커피쉐이크",
+  "spec": "컵 660ml",
+  "totalG": 65.2,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 바나나커피쉐이크",
+  "spec": "컵 660ml",
+  "totalG": 68.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "아이스크림카페라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 26,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "아이스크림바닐라라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 44,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "아이스크림카페모카",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 41,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 아이스크림 카페라떼",
+  "spec": "컵 660ml",
+  "totalG": 22.2,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 아이스크림 바닐라라떼",
+  "spec": "컵 660ml",
+  "totalG": 47.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 아이스크림카페모카",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 42,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "콜드브루",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "콜드브루",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 콜드브루",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 콜드브루",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "크리미 콜드브루 바닐라",
+  "spec": "컵 660ml",
+  "totalG": 24,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "크리미 콜드브루 카라멜",
+  "spec": "컵 660ml",
+  "totalG": 22,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 크리미 콜드브루 바닐라",
+  "spec": "컵 660ml",
+  "totalG": 24,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 크리미 콜드브루 카라멜",
+  "spec": "컵 660ml",
+  "totalG": 20,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "콜드브루라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "콜드브루라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 11,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 콜드브루라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 4.9,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 콜드브루라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 6.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "콜드브루 연유라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 42,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "콜드브루 연유라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 47,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 콜드브루 연유라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 44,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 콜드브루 연유라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 45.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "콜드브루 흑당라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 38,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "콜드브루 흑당라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 43,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 콜드브루 흑당라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 44.1,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 콜드브루 흑당라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 43.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "빽사이즈 아메리카노",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "빽사이즈 카페라떼",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 빽사이즈 아메리카노",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 빽사이즈 카페라떼",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 7.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "빽사이즈 원조커피",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 95.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "빽사이즈 바닐라라떼",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 42,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 빽사이즈 바닐라라떼",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 41.9,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "빽사이즈 아이스티샷추가",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 79,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "빽사이즈 아이스티샷 망고추가",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 105,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 빽사이즈 아이스티샷추가",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 78,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "커피",
+  "name": "디카페인 빽사이즈 아이스티샷 망고추가",
+  "spec": "컵 990ml",
+  "totalG": 107,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_coffee/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "블랙 벨벳 말차라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 51.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "꿀밤라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 50.7,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "미숫가루",
+  "spec": "컵 660ml",
+  "totalG": 25.26,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "호지차라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 47.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "호지차라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 34.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "우바홍차",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기 '불검출'(검출 한계 미확인)"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "우바홍차",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기 '불검출'(검출 한계 미확인)"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "리치루이보스티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 38.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "리치루이보스티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 28.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "자몽블랙티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 43,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "자몽블랙티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 37.1,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "레몬블랙티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 56.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "레몬블랙티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 54.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "사과유자티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 45.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "사과유자티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 41.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "블랙 벨벳 말차라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 67.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "포도주스",
+  "spec": "컵 660ml",
+  "totalG": 61.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "복숭아주스",
+  "spec": "컵 660ml",
+  "totalG": 60.7,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "골드 키위 주스",
+  "spec": "컵 660ml",
+  "totalG": 50.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "김천 자두 주스",
+  "spec": "컵 660ml",
+  "totalG": 93,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "사과젤리 리치스무디",
+  "spec": "컵 660ml",
+  "totalG": 60.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "사과젤리 복숭아스무디",
+  "spec": "컵 660ml",
+  "totalG": 48.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "사과젤리 청포도스무디",
+  "spec": "컵 660ml",
+  "totalG": 55.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "저당사과젤리 매실티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "저당사과젤리 매실에이드",
+  "spec": "컵 660ml",
+  "totalG": 0.9,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "제로슈거 매실티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기 '불검출'(검출 한계 미확인)"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "제로슈거 매실티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기 '불검출'(검출 한계 미확인)"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "복숭아 소다",
+  "spec": "컵 660ml",
+  "totalG": 79.9,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "자두스무디",
+  "spec": "컵 660ml",
+  "totalG": 67.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "애플스무디",
+  "spec": "컵 660ml",
+  "totalG": 74.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "수박망고아이스티",
+  "spec": "컵 990ml",
+  "totalG": 90.2,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "제로슈거 납작복숭아 아이스티",
+  "spec": "컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기 '불검출'(검출 한계 미확인)"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "제로슈거 납작복숭아 아.샷.추",
+  "spec": "컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기 '불검출'(검출 한계 미확인)"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "제로슈거 레몬티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 0.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "제로슈거 레몬티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기 '불검출'(검출 한계 미확인)"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "제로슈거 레모네이드",
+  "spec": "컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기 '불검출'(검출 한계 미확인)"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "제로슈거 자몽티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 0.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "제로슈거 자몽티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "제로슈거 자몽에이드",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0.4,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "딸기복숭아 루이보스티",
+  "spec": "컵 660ml",
+  "totalG": 29,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "딸기앤쿠키 쉐이크",
+  "spec": "컵 660ml",
+  "totalG": 77,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "우리사과주스",
+  "spec": "컵 660ml",
+  "totalG": 39,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "사과당근주스",
+  "spec": "컵 660ml",
+  "totalG": 40,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "율무라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 39,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "율무라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 35,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "율무아몬드라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 35,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "율무아몬드라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 34,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "메리 더블넛츠 초코라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 51,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "골든자바칩 스무디",
+  "spec": "컵 660ml",
+  "totalG": 96,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "콤부차 샤인머스캣",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "애사비",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "블루레몬에이드",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 69,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "복숭아 아이스티",
+  "spec": "컵 660ml",
+  "totalG": 59.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "아망추 (아이스티 + 망고추가)",
+  "spec": "컵 660ml",
+  "totalG": 60,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "우리수박주스",
+  "spec": "컵 660ml",
+  "totalG": 53,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "망고스무디",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 67,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "파인애플스무디",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 76,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "패션후르츠스무디",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 82,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "망고패션스무디",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 91,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "뱅쇼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 54.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "뱅쇼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 52.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "우리쌀라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 37.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "우리쌀라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 45.1,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "대추차",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 39.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "대추차",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 51.9,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "쌍화차",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 45,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "쌍화차",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 57,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "대추라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 70.7,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "원문 용량 표기가 '510m'"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "대추라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 55.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "쌍화라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 51.39,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "쌍화라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 64.38,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "아임파인민트티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "아임파인민트티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "쿨라임스무디",
+  "spec": "컵 660ml",
+  "totalG": 89,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "쿨라임에이드",
+  "spec": "컵 660ml",
+  "totalG": 47,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "수정과",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 67.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "수정과",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 64.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "식혜",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 66.2,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "고구마라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 86.7,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "고구마라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 60.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "꿀밤라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 54.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "꿀밤스무디",
+  "spec": "컵 660ml",
+  "totalG": 51.2,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "고구마스무디",
+  "spec": "컵 660ml",
+  "totalG": 75.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "바나나 라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 37,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "바나나 라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 42,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "바나나 밀크쉐이크",
+  "spec": "컵 660ml",
+  "totalG": 67.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "퐁당치노(바닐라)",
+  "spec": "컵 660ml",
+  "totalG": 60,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "퐁당치노(원조커피)",
+  "spec": "컵 660ml",
+  "totalG": 66.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "퐁당치노(미숫가루)",
+  "spec": "컵 660ml",
+  "totalG": 74,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "초코라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 45.47,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "초코라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 62.86,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "말차라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 53.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "말차라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 37.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "민트초코라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 91,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "민트초코라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 68.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "토피넛라떼",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 18,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "토피넛라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 15.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "체리콕콕",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 72,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "밀크티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 32.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "밀크티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 38.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "흑당버블 밀크티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 60,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "페퍼민트티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "페퍼민트티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "황금캐모마일티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "황금캐모마일티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "레몬티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 68.08,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "레몬티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 66.13,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "피치우롱스위티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 35,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "피치우롱스위티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 32,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "우롱티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "우롱티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 0,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "유자티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 69,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "유자티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 64,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "자몽티",
+  "spec": "HOT, 컵 510ml",
+  "totalG": 64.88,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "자몽티",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 56.73,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "청포도플라워",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 55.26,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "딸기에이드",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 39.1,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "레모네이드",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 60,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "청포도에이드",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 54,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "깔라만시에이드",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 48.84,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "유자에이드",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 62,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "자몽에이드",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 58.88,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "복숭아에이드",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 54,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "파인애플 주스",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 32,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "토마토 주스",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 41.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "딸기 주스",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 42.31,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "망고 주스",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 37,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "블루베리 주스",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 49,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/",
+  "note": "공식 표기에 단위 없음"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "블루베리요거트스무디",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 93.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "밀크쉐이크",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 52,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "플레인요거트스무디",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 89.1,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "딸기요거트스무디",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 45,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "빽사이즈 딸기라떼",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 80,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "빽사이즈 미숫가루",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 48,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "빽사이즈 식혜",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 105,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "빽사이즈 초코라떼",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 90,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "빽사이즈 달콤아이스티",
+  "spec": "ICED, 컵 990ml",
+  "totalG": 95,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "빽사이즈 아망추",
+  "spec": "컵 990ml",
+  "totalG": 118,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "음료",
+  "name": "딸기라떼",
+  "spec": "ICED, 컵 660ml",
+  "totalG": 49,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_drink/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "원조빽스치노(SOFT)",
+  "spec": "컵 660ml",
+  "totalG": 84.1,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "딸기바나나빽스치노(SOFT)",
+  "spec": "컵 660ml",
+  "totalG": 138,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "초코바나나빽스치노(SOFT)",
+  "spec": "컵 660ml",
+  "totalG": 117,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "블랙 벨벳 자바칩빽스치노",
+  "spec": "컵 660ml",
+  "totalG": 49.3,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "블랙 벨벳 자바칩빽스치노 소프트",
+  "spec": "컵 660ml",
+  "totalG": 59.8,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "디카페인 블랙 벨벳 자바칩빽스치노",
+  "spec": "컵 660ml",
+  "totalG": 48,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "디카페인 블랙 벨벳 자바칩빽스치노 소프트",
+  "spec": "컵 660ml",
+  "totalG": 58.5,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "피스타치오 빽스치노(BASIC)",
+  "spec": "컵 660ml",
+  "totalG": 63.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "원조빽스치노(BASIC)",
+  "spec": "컵 660ml",
+  "totalG": 73.6,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "딸기바나나빽스치노(BASIC)",
+  "spec": "컵 660ml",
+  "totalG": 93,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "초코바나나빽스치노(BASIC)",
+  "spec": "컵 660ml",
+  "totalG": 84,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "딸기 빽스치노(BASIC)",
+  "spec": "컵 660ml",
+  "totalG": 86,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "딸기 빽스치노(SOFT)",
+  "spec": "컵 660ml",
+  "totalG": 98,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "말차빽스치노(BASIC)",
+  "spec": "컵 660ml",
+  "totalG": 90.44,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "말차빽스치노(SOFT)",
+  "spec": "컵 660ml",
+  "totalG": 103,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "민트초코빽스치노(BASIC)",
+  "spec": "컵 660ml",
+  "totalG": 93.7,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "민트초코빽스치노(SOFT)",
+  "spec": "컵 660ml",
+  "totalG": 104.1,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "쿠키크런치빽스치노(BASIC)",
+  "spec": "컵 660ml",
+  "totalG": 93,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "쿠키크런치빽스치노(SOFT)",
+  "spec": "컵 660ml",
+  "totalG": 103,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "초코빽스치노(BASIC)",
+  "spec": "컵 660ml",
+  "totalG": 92,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
+ },
+ {
+  "brand": "paiks",
+  "category": "빽스치노",
+  "name": "초코빽스치노(SOFT)",
+  "spec": "컵 660ml",
+  "totalG": 103,
+  "grade": "official",
+  "sourceUrl": "https://paikdabang.com/menu/menu_ccino/"
  }
 ];
