@@ -362,7 +362,7 @@ export function SweetSwapApp() {
                               <span className="badge" data-grade={e.grade}>
                                 {GRADE_LABEL[e.grade]}
                               </span>
-                              {e.sourceUrl && (
+                              {e.grade === "official" && e.sourceUrl && (
                                 <a href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
                                   원문 보기<span className="sr-only"> (새 창)</span>
                                 </a>

@@ -315,9 +315,9 @@ html[data-hero="on"] .hero {
   border: 1px solid var(--ink); color: var(--ink);
 }
 .badge[data-grade="official"] { background: var(--ink); color: var(--bg); }
-.badge[data-grade="publicdb"] { border-style: solid; }
+.badge[data-grade="publicdb"],
+.badge[data-grade="secondary"] { border-style: dashed; }
 .badge[data-grade="thirdparty"] { border-style: dashed; }
-.badge[data-grade="secondary"] { border-style: dotted; color: var(--ink-2); border-color: var(--ink-2); }
 
 /* 펼침: grid 행 높이를 0fr → 1fr 로 (높이를 직접 재지 않는다) */
 .detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-expand) var(--ease-drawer); }

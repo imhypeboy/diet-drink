@@ -35,9 +35,9 @@ export interface DrinkEntry {
 
 export const GRADE_LABEL: Record<SourceGrade, string> = {
   official: "공식",
-  publicdb: "공공DB",
-  thirdparty: "제3자",
-  secondary: "2차",
+  publicdb: "비공식",
+  thirdparty: "비공식",
+  secondary: "비공식",
 };
 
 export const GRADE_DESC: Record<SourceGrade, string> = {
@@ -143,8 +143,7 @@ const order = (c: string) => {
 const sortCats = (cs: string[]) => (cs.every((c) => order(c) < 99) ? [...cs].sort((a, b) => order(a) - order(b)) : cs);
 const brandName = new Map<string, string>(REPORT_BRANDS.map((b) => [b.id, b.name]));
 
-// 화면에는 공식 자료(official)만 보인다. 그 밖의 등급 행은 데이터 파일에 남겨 두고 공식 확인이 되면 다시 보이게 한다.
-export const ENTRIES: DrinkEntry[] = REPORT_ROWS.filter((r) => r.grade === "official").map((r, i) => ({
+export const ENTRIES: DrinkEntry[] = REPORT_ROWS.map((r, i) => ({
   id: `${r.brand}-${i}`,
   brandId: r.brand,
   brandName: brandName.get(r.brand) ?? r.brand,
@@ -159,7 +158,7 @@ export const ENTRIES: DrinkEntry[] = REPORT_ROWS.filter((r) => r.grade === "offi
   look: lookFor(r.name, r.spec),
 }));
 
-export const BRANDS: Brand[] = REPORT_BRANDS.filter((b) => ENTRIES.some((e) => e.brandId === b.id)).map((b) => {
+export const BRANDS: Brand[] = REPORT_BRANDS.map((b) => {
   const mine = ENTRIES.filter((e) => e.brandId === b.id);
   return {
     id: b.id,
