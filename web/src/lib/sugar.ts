@@ -7,7 +7,7 @@ export const MAX_CUBES = 36;
 /** 설정값: 바꿀 수 있게 한곳에 둔다 */
 export const CONFIG = {
   sugarCubeG: 3, // 각설탕 1개 ≈ 3g (가정)
-  levels: { mid: 12.5, high: 25, veryHigh: 50 }, // WHO 자유당 권고 기준(2,000kcal의 5%·10%)
+  levels: { mid: 12.5, high: 25, veryHigh: 50 }, // 앱 내 총당류 비교 구간. 식품 표시 등급이나 1일 권고량 아님
   lactosePerMl: 0.048, // 우유 100ml당 유당 약 4.8g
   milkMlUncertainty: 0.2, // 우유 용량 추정 ±20%
 };

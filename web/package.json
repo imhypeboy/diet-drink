@@ -4,6 +4,7 @@
   "scripts": {
     "test": "vitest run",
     "dev": "next dev",
+    "prebuild": "vitest run",
     "build": "next build",
     "start": "next start"
   },
