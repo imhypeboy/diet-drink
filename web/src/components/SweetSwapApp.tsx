@@ -2,32 +2,13 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BRANDS, ENTRIES, GRADE_LABEL, ZERO_LABEL, type DrinkEntry } from "@/lib/report-menus";
-import { CONFIG, LEVEL_LABEL, MAX_CUBES, matchesQuery, sugarCubes, sugarLevel } from "@/lib/sugar";
+import { BRANDS, ENTRIES, GRADE_LABEL, RESEARCH_DATE, type DrinkEntry } from "@/lib/report-menus";
+import { CONFIG, LEVEL_LABEL, MAX_CUBES } from "@/lib/sugar";
+import { DEFAULT_FILTERS, filterMenus, isGlobal, parseFilters, REFERENCE_G, serializeFilters, SORTS, sugarDisplay, type Filters } from "@/lib/catalog";
 import { DrinkStage } from "./DrinkStage";
 import { useReducedMotion, useWebGLSupport } from "./hooks";
 
 const SugarScene = dynamic(() => import("@/three/SugarScene"), { ssr: false });
-
-const g1 = (n: number) => (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, "");
-/** 막대의 최대값(g). 1일 권고 50g의 두 배까지 보여준다. */
-const BAR_MAX_G = 100;
-const WHO_DAILY_G = 50;
-
-type Sort = "low" | "high" | "name";
-const SORTS: Array<{ id: Sort; label: string }> = [
-  { id: "low", label: "낮은 순" },
-  { id: "high", label: "높은 순" },
-  { id: "name", label: "이름순" },
-];
-
-const byName = (a: DrinkEntry, b: DrinkEntry) => a.name.localeCompare(b.name, "ko") || a.spec.localeCompare(b.spec, "ko");
-
-function sortEntries(pool: DrinkEntry[], sort: Sort): DrinkEntry[] {
-  return [...pool].sort((a, b) =>
-    sort === "name" ? byName(a, b) : sort === "low" ? a.totalG - b.totalG || byName(a, b) : b.totalG - a.totalG || byName(a, b),
-  );
-}
 
 /** 목록 행에서는 "크기 미기재/미확인" 같은 빈 정보를 숨긴다 (펼치면 "조건"에 전부 나온다) */
 const shortSpec = (spec: string) =>
@@ -45,93 +26,58 @@ function markHeroSeen() {
   }
 }
 
-const brandEntries =(brandId: string) => ENTRIES.filter((e) => e.brandId === brandId);
+function Chevron() {
+  return (
+    <svg className="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m4 6 4 4 4-4" />
+    </svg>
+  );
+}
 
 export function SweetSwapApp() {
   const reduced = useReducedMotion();
-  const webgl = useWebGLSupport();
-
-  const [brandId, setBrandId] = useState(BRANDS[0].id);
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<Sort>("high");
-  const [cat, setCat] = useState("");
-  const [selectedId, setSelectedId] = useState<string>(() => sortEntries(brandEntries(BRANDS[0].id), "high")[0].id);
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const [restored, setRestored] = useState(false);
+  const [picked, setPicked] = useState<string>();
   const [open, setOpen] = useState(false);
-  const rowRefs = useRef<Record<string, HTMLLIElement | null>>({});
+  const [compact, setCompact] = useState(false);
+  const rowRef = useRef<HTMLLIElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const heroRef = useRef<HTMLElement>(null);
 
-  const searching = query.trim().length > 0;
-  const list = useMemo(() => {
-    const pool = searching
-      ? ENTRIES.filter((e) => matchesQuery(e.name, query))
-      : brandEntries(brandId).filter((e) => !cat || e.category === cat);
-    return sortEntries(pool, sort);
-  }, [brandId, query, searching, sort, cat]);
-
-  // 목록(브랜드·검색 결과)에 없는 메뉴가 무대에 남지 않게, 선택을 목록 맨 위로 옮긴다
-  useEffect(() => {
-    if (list.length > 0 && !list.some((e) => e.id === selectedId)) {
-      setSelectedId(list[0].id);
-      setOpen(false);
-    }
-  }, [list, selectedId]);
-
-  const entry = ENTRIES.find((e) => e.id === selectedId)!;
+  const { brandId, category, query, sort } = filters;
+  const searching = !!query.trim();
+  const global = isGlobal(filters);
   const brand = BRANDS.find((b) => b.id === brandId)!;
-  const level = sugarLevel(entry.totalG);
-  const cubes = sugarCubes(entry.totalG);
-  const dailyPct = Math.round((entry.totalG / WHO_DAILY_G) * 100);
-  const noResult = list.length === 0;
-  // 3D는 MAX_CUBES개까지만 쌓는다. 넘으면 글자도 "이상"으로 맞춰 화면 수치와 장면이 어긋나지 않게 한다
-  const overCap = cubes > MAX_CUBES;
-  const cubesPhrase = cubes === 0 ? "1개 미만" : overCap ? `${MAX_CUBES}개 이상` : `약 ${cubes}개`;
+  const list = useMemo(() => filterMenus(filters), [filters]);
+  const entry = list.find((e) => e.id === picked) ?? list[0];
+  const info = entry && sugarDisplay(entry);
 
-  function pickBrand(id: string) {
-    if (id === brandId && !searching) return;
-    setBrandId(id);
-    setCat("");
-    setQuery("");
-    setSelectedId(sortEntries(brandEntries(id), sort)[0].id);
+  function update(patch: Partial<Filters>) {
+    setFilters((old) => ({ ...old, ...patch }));
+    setPicked(undefined);
     setOpen(false);
   }
 
-  function pickEntry(e: DrinkEntry) {
-    if (e.id === selectedId) {
-      setOpen((o) => !o);
-      return;
-    }
-    setSelectedId(e.id);
-    setOpen(true);
+  function changeQuery(value: string) {
+    update({ query: value, withinBrand: !!value.trim() && filters.withinBrand });
   }
 
-  // 주소와 상태를 맞춘다: ?b=브랜드&s=정렬&q=검색
-  const restored = useRef(false);
+  function clearQuery() {
+    changeQuery("");
+    searchRef.current?.focus();
+  }
+
   useEffect(() => {
-    const sp = new URLSearchParams(window.location.search);
-    const b = sp.get("b");
-    const so = sp.get("s");
-    const q = sp.get("q");
-    const c = sp.get("c");
-    const nextSort = (SORTS.some((x) => x.id === so) ? so : "high") as Sort;
-    if (b && BRANDS.some((x) => x.id === b)) {
-      setBrandId(b);
-      setSelectedId(sortEntries(brandEntries(b), nextSort)[0].id);
-    }
-    if (so && SORTS.some((x) => x.id === so)) setSort(nextSort);
-    if (q) setQuery(q);
-    if (c && b && BRANDS.find((x) => x.id === b)?.categories.includes(c)) setCat(c);
-    restored.current = true;
+    setFilters(parseFilters(window.location.search));
+    setRestored(true);
   }, []);
   useEffect(() => {
-    if (!restored.current) return;
-    const sp = new URLSearchParams();
-    if (brandId !== BRANDS[0].id) sp.set("b", brandId);
-    if (sort !== "high") sp.set("s", sort);
-    if (query.trim()) sp.set("q", query.trim());
-    if (cat) sp.set("c", cat);
-    const qs = sp.toString();
-    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
-  }, [brandId, sort, query, cat]);
+    if (!restored) return;
+    const qs = serializeFilters(filters);
+    const { pathname, hash } = window.location;
+    window.history.replaceState(window.history.state, "", pathname + (qs ? `?${qs}` : "") + hash);
+  }, [filters, restored]);
 
   // 첫 방문 히어로: 화면에서 완전히 벗어나면(스크롤) 본 것으로 기록한다. 이후 방문에는 나오지 않는다.
   useEffect(() => {
@@ -152,258 +98,160 @@ export function SweetSwapApp() {
     document.getElementById("filters")?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
   }
 
-  // 선택한 행이 고정된 무대에 가려지지 않게 맞춘다 (CSS scroll-margin-top과 함께 동작)
   useEffect(() => {
-    if (!open) return;
-    rowRefs.current[selectedId]?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
-  }, [selectedId, open, reduced]);
+    if (open) rowRef.current?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+  }, [picked, open, reduced]);
 
   return (
-    <div className="app">
+    <div className="app" data-compact={compact || undefined}>
       <a className="skip" href="#menu-list">메뉴 목록으로 건너뛰기</a>
       <header className="topbar">
-        <h1 className="wordmark">알고 마시자</h1>
-        <small className="byline">© 2026 강종호</small>
+        <h1 className="wordmark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 7 12 2l9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10" />
+          </svg>
+          알고 마시자
+        </h1>
+        <small className="byline">카페 {BRANDS.length}곳 · 메뉴 {ENTRIES.length.toLocaleString("ko-KR")}개</small>
       </header>
-
       <main className="layout">
-        {/* 첫 방문에만 보이는 소개. 스크롤하면 위로 사라지고 아래의 고정 요약(무대)만 남는다. 960px 이상에서는 쓰지 않는다. */}
         <section className="hero" ref={heroRef} aria-label="소개">
-          <p className="hero-eyebrow">
-            카페 {BRANDS.length}곳 · {ENTRIES.length}개 메뉴
-          </p>
-          <h2 className="hero-title">
-            한 잔이
-            <br />
-            각설탕 몇 개일까?
-          </h2>
-          <p className="hero-sub">카페 음료의 총당류를 각설탕 개수로 바꿔 보여줘요</p>
-          <button type="button" className="hero-cta" onClick={startBrowsing}>
-            메뉴 보기
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 5v14M6 13l6 6 6-6" />
-            </svg>
-          </button>
+          <h2 className="hero-title">한 잔에 각설탕 몇 개?</h2>
+          <button type="button" className="hero-cta" onClick={startBrowsing}>메뉴 보기 <Chevron /></button>
         </section>
 
-        {/* 무대: 모바일에서는 위에 고정 */}
-        <section
-          className="stage"
-          aria-label="선택한 음료의 당류"
-          data-level={noResult ? undefined : level}
-          data-empty={noResult || undefined}
-          style={{ ["--drink" as string]: noResult ? "transparent" : entry.look.liquid }}
-        >
-          <div className="stage-canvas" aria-hidden="true">
-            {/* 서버에서 미리 그린 이미지가 주소 복원(?b, ?q) 뒤에 남지 않도록, 브라우저에서 준비된 뒤에만 그린다 */}
-            {webgl === null ? null : entry.image ? (
-              <DrinkStage image={entry.image} cubes={cubes} menuKey={entry.id} />
-            ) : webgl ? (
-              <SugarScene look={entry.look} menuKey={entry.id} cubes={cubes} pulseKey={0} reducedMotion={reduced} />
-            ) : webgl === false ? (
-              <FallbackCubes count={cubes} />
-            ) : null}
+        <section className="stage" aria-label="선택한 음료의 당류"
+          data-level={info?.measured ? info.level : undefined}
+          data-empty={!entry || undefined}
+          style={{ ["--drink" as string]: entry?.look.liquid ?? "transparent" }}>
+          <button type="button" className="stage-toggle" aria-expanded={!compact} aria-controls="drink-visual"
+            aria-label={compact ? "음료 이미지 펼치기" : "음료 이미지 접기"} onClick={() => setCompact(!compact)}>
+            <Chevron />
+          </button>
+          <div className="stage-canvas" id="drink-visual" aria-hidden="true">
+            {entry && restored && (entry.image
+              ? <DrinkStage image={entry.image} cubes={info.measured ? info.cubes : 0} menuKey={entry.id} />
+              : <UnillustratedDrink entry={entry} cubes={info.measured ? info.cubes : 0} reduced={reduced} />)}
           </div>
 
-          {noResult ? (
-            <div className="readout readout-empty">
-              <p className="readout-menu" aria-live="polite">검색 결과가 없어요</p>
-            </div>
-          ) : (
-            <div className="readout">
-              <p className="readout-menu">
-                <span>{entry.brandName}</span> {entry.name}
-              </p>
-              <p className="readout-kind" aria-hidden="true">총당류</p>
-              <p className="readout-grams">
-                <span className="num" aria-hidden="true">{g1(entry.totalG)}</span>
-                <span className="unit" aria-hidden="true">g</span>
-                <span className="sr-only" aria-live="polite">
-                  {entry.brandName} {entry.name}, 총당류 {g1(entry.totalG)}그램, 각설탕 {cubes === 0 ? "1개 미만" : overCap ? `${MAX_CUBES}개 이상` : `약 ${cubes}개`}, 1일 권고량의 {dailyPct}퍼센트
-                </span>
-              </p>
-              <p className="readout-meta">
-                <span className="level-chip" data-level={level} data-over={dailyPct >= 100} key={entry.id}>
-                  {LEVEL_LABEL[level]}
-                </span>
-                <span className="cubes-text">각설탕 {cubesPhrase}</span>
-              </p>
-            </div>
-          )}
+          <div className="readout" aria-live="polite" aria-atomic="true">
+            {!entry ? <p className="readout-menu">검색 결과가 없어요</p> : (
+              <>
+                <p className="readout-brand">{entry.brandName}{entry.grade !== "official" && " · 비공식 자료"}</p>
+                <p className="readout-menu">{entry.name}</p>
+                <p className="readout-kind" aria-hidden="true">총당류</p>
+                {info.measured ? (
+                  <>
+                    <p className="readout-grams">
+                      <span className="sr-only">총당류 </span><span className="num">{info.grams}</span><span className="unit">g</span>
+                    </p>
+                    <p className="readout-meta">
+                      <span className="level-chip">{LEVEL_LABEL[info.level]}</span>
+                      <span className="cubes-text">각설탕 {info.count}</span>
+                    </p>
+                  </>
+                ) : <p className="readout-unknown"><span className="sr-only">총당류 </span>{info.label}</p>}
+              </>
+            )}
+          </div>
 
-          {/* 좌측 하단: 1일 권고 대비(등급 색) + 환산 기준 */}
-          {!noResult && (
-            <p className="stage-note">
-              <span className="stage-pct">
-                1일 권고의 {dailyPct}%{dailyPct > 100 ? " 초과" : ""}
-              </span>
-              <span className="stage-basis">각설탕 1개 = {CONFIG.sugarCubeG}g 기준</span>
-            </p>
-          )}
+          {entry && <p className="stage-note">
+            {info.measured ? (
+              <>
+                <span className="stage-pct">{REFERENCE_G}g 대비 {info.percent} · 권고량 아님</span>
+                <span className="stage-basis">각설탕 1개 = {CONFIG.sugarCubeG}g</span>
+              </>
+            ) : <span className="stage-basis">정확한 양을 알 수 없어 각설탕으로 환산하지 않아요.</span>}
+          </p>}
         </section>
 
         <div className="panel">
           <div className="controls" id="filters">
-            {/* 묶음 1: 무엇을 볼까 (브랜드 → 그 안의 분류) */}
-            <div className="scope">
-              <div className="brands" role="group" aria-label="브랜드">
-                {BRANDS.map((b) => (
-                  <button key={b.id} type="button" className="brand" aria-pressed={!searching && b.id === brandId} onClick={() => pickBrand(b.id)}>
-                    {b.name}
-                  </button>
-                ))}
-              </div>
-
-              {!searching && brand.categories.length > 0 && (
-                <div className="brands cats" role="group" aria-label="분류">
-                  {["", ...brand.categories].map((c) => (
-                    <button key={c || "all"} type="button" className="brand" aria-pressed={cat === c} onClick={() => setCat(c)}>
-                      {c || "전체"}
-                    </button>
-                  ))}
-                </div>
+            <div className="search">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" />
+              </svg>
+              <input type="search" aria-label={filters.withinBrand ? `${brand.name}에서 메뉴 검색` : "모든 카페에서 메뉴 검색"} ref={searchRef} value={query}
+                onChange={(e) => changeQuery(e.target.value)} placeholder="모든 카페에서 메뉴 검색"
+                enterKeyHint="search" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} name="q" />
+              {query && (
+                <button type="button" className="clear" onClick={clearQuery} aria-label="검색어 지우기">
+                  <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                    <path d="m4 4 8 8m0-8-8 8" />
+                  </svg>
+                </button>
               )}
             </div>
-
-            {/* 묶음 2: 어떻게 찾을까 (검색, 정렬) */}
-
-            <div className="toolbar">
-              <label className="search">
-                <span className="sr-only">메뉴 검색</span>
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="메뉴 검색"
-                  enterKeyHint="search"
-                  autoComplete="off"
-                  autoCorrect="off"
-                  autoCapitalize="off"
-                  spellCheck={false}
-                  name="q"
-                />
+            <div className="scope">
+              <label className="picker">
+                <select aria-label="카페 선택" value={global ? "" : brandId}
+                  onChange={(e) => update({ brandId: e.target.value || brandId, withinBrand: searching && !!e.target.value, category: "" })}>
+                  {searching && <option value="">모든 카페</option>}
+                  {BRANDS.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+                </select>
+                <Chevron />
               </label>
-              <div className="sorts" role="group" aria-label="정렬">
-                {SORTS.map((s) => (
-                  <button key={s.id} type="button" aria-pressed={sort === s.id} onClick={() => setSort(s.id)}>
-                    {s.label}
-                  </button>
-                ))}
-              </div>
+              {!global && (
+                <label className="picker">
+                  <select aria-label="분류 선택" value={category} onChange={(e) => update({ category: e.target.value })}>
+                    <option value="">전체 분류</option>
+                    {brand.categories.map((c) => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                  <Chevron />
+                </label>
+              )}
             </div>
           </div>
+          <div className="results-head">
+            <h2 className="count" id="menu-list" tabIndex={-1} aria-live="polite">
+              {searching ? "검색 결과" : "메뉴 목록"} <strong>{list.length}개</strong>
+            </h2>
+            <label className="picker order">
+              <select aria-label="정렬" value={sort} onChange={(e) => update({ sort: e.target.value as Filters["sort"] })}>
+                {SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+              </select>
+              <Chevron />
+            </label>
+          </div>
 
-          <h2 className="sr-only" id="menu-list" tabIndex={-1}>메뉴 목록</h2>
-          {searching && (
-            <p className="count" aria-live="polite">
-              {`‘${query.trim()}’ 검색 결과 ${list.length}개`}
-            </p>
-          )}
-
-          {list.length === 0 ? (
+          {!entry ? (
             <div className="empty">
               <p>‘{query.trim()}’에 맞는 메뉴가 없어요.</p>
-              <button type="button" className="link-btn" onClick={() => setQuery("")}>
-                검색 지우기
-              </button>
+              {!global && <button type="button" className="link-btn" onClick={() => update({ withinBrand: false })}>모든 카페에서 찾기</button>}
+              <button type="button" className="link-btn" onClick={clearQuery}>검색 지우기</button>
             </div>
           ) : (
-            <ul className="list" key={searching ? "search" : brandId} role="list">
-              {list.map((e, i) => {
-                const isSel = e.id === selectedId;
-                const lv = sugarLevel(e.totalG);
-                const expanded = isSel && open;
+            <ul className="list" role="list">
+              {list.map((e) => {
+                const selected = e.id === entry.id;
+                const expanded = open && selected;
+                const value = sugarDisplay(e);
+                const spec = shortSpec(e.spec);
                 return (
-                  <li
-                    key={e.id}
-                    ref={(el) => {
-                      rowRefs.current[e.id] = el;
-                    }}
-                    className="item"
-                    data-selected={isSel}
-                    style={{ ["--i" as string]: Math.min(i, 8) }}
-                  >
-                    <button
-                      type="button"
-                      className="row"
-                      aria-expanded={expanded}
-                      aria-controls={`d-${e.id}`}
-                      aria-current={isSel ? "true" : undefined}
-                      onClick={() => pickEntry(e)}
-                    >
+                  <li key={e.id} ref={expanded ? rowRef : undefined} className="item" data-selected={selected}>
+                    <button type="button" className="row" aria-expanded={expanded}
+                      aria-controls={`d-${e.id}`} aria-current={selected || undefined}
+                      onClick={() => { setPicked(e.id); setOpen(!expanded); }}>
                       <span className="row-main">
                         <span className="row-name">{e.name}</span>
                         <span className="row-sub">
-                          {searching && <span>{e.brandName}</span>}
-                          {shortSpec(e.spec) && <span>{shortSpec(e.spec)}</span>}
-                          {e.zeroKind && <span>{ZERO_LABEL[e.zeroKind]}</span>}
-                          {e.grade !== "official" && (
-                            <span className="badge" data-grade={e.grade}>
-                              {GRADE_LABEL[e.grade]}
-                            </span>
-                          )}
+                          {global && <span>{e.brandName}</span>}
+                          {spec && <span>{spec}</span>}
+                          {e.grade !== "official" && <span className="badge" data-grade={e.grade}>{GRADE_LABEL[e.grade]}</span>}
                         </span>
                       </span>
-                      <span className="row-val" data-level={lv}>
-                        <span className="row-g">
-                          {g1(e.totalG)}
-                          <small>g</small>
+                      {value.measured ? (
+                        <span className="row-val" data-level={value.level}>
+                          <span className="row-g">{value.grams}<small>g</small></span>
+                          <span className="bar" aria-hidden="true"><i style={{ transform: `scaleX(${value.bar})` }} /></span>
+                          <span className="sr-only">{LEVEL_LABEL[value.level]}</span>
                         </span>
-                        <span className="bar" aria-hidden="true">
-                          <i style={{ transform: `scaleX(${Math.min(e.totalG, BAR_MAX_G) / BAR_MAX_G})` }} />
-                        </span>
-                        <span className="sr-only">{LEVEL_LABEL[lv]}</span>
-                      </span>
+                      ) : <span className="unknown">{value.label}</span>}
+                      <Chevron />
                     </button>
-
                     <div className="detail" id={`d-${e.id}`} data-open={expanded} inert={!expanded}>
                       <div className="detail-inner">
-                        <dl>
-                          <div className={e.kcal === undefined ? "wide" : undefined}>
-                            <dt>제공량·온도</dt>
-                            <dd>
-                              <b>{e.spec}</b>
-                            </dd>
-                          </div>
-                          {e.kcal !== undefined && (
-                            <div>
-                              <dt>열량</dt>
-                              <dd>
-                                <b>약 {e.kcal}kcal</b>
-                              </dd>
-                            </div>
-                          )}
-                          <div className="wide">
-                            <dt>자료</dt>
-                            <dd className="src">
-                              <span className="badge" data-grade={e.grade}>
-                                {GRADE_LABEL[e.grade]}
-                              </span>
-                              {e.grade === "official" &&
-                                (e.sourceUrl ? (
-                                  <a href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
-                                    원문 보기<span className="sr-only"> (새 창)</span>
-                                  </a>
-                                ) : (
-                                  <span className="nolink">원문 링크 없음</span>
-                                ))}
-                            </dd>
-                          </div>
-                          {e.note && (
-                            <div className="wide">
-                              <dt>비고</dt>
-                              <dd>
-                                <span>{e.note}</span>
-                              </dd>
-                            </div>
-                          )}
-                          <div className="wide">
-                            <dt>첨가당</dt>
-                            <dd>
-                              <b>공개 자료 없음</b>
-                            </dd>
-                          </div>
-                        </dl>
+                        {expanded && <MenuDetails entry={e} />}
                       </div>
                     </div>
                   </li>
@@ -414,12 +262,48 @@ export function SweetSwapApp() {
 
           <footer className="disclaimer">
             <p>참고용 정보이며 의학적 조언이 아니에요. 대체당이 든 메뉴는 많이 마시면 배가 아프거나 설사를 할 수 있어요.</p>
-            <p className="copyright">이 사이트의 디자인·코드·구성을 무단으로 복제·배포·도용하는 것을 금지합니다.</p>
+            <p>자료 취합: {RESEARCH_DATE} · 매장과 시기에 따라 다를 수 있어요. 이미지는 음료 종류를 보여 주는 예시예요.</p>
+            <p className="copyright">© 2026 강종호. 이 사이트의 디자인·코드·구성을 무단으로 복제·배포·도용하는 것을 금지합니다.</p>
           </footer>
         </div>
       </main>
     </div>
   );
+}
+
+function MenuDetails({ entry: e }: { entry: DrinkEntry }) {
+  return (
+    <dl>
+      <div className={e.kcal === undefined ? "wide" : undefined}>
+        <dt>제공량·온도</dt><dd><b>{e.spec}</b></dd>
+      </div>
+      {e.kcal !== undefined && <div><dt>열량</dt><dd><b>약 {e.kcal}kcal</b></dd></div>}
+      <div className="wide">
+        <dt>자료 · {RESEARCH_DATE} 취합</dt>
+        <dd className="src">
+          <span className="badge" data-grade={e.grade}>{GRADE_LABEL[e.grade]}</span>
+          {e.grade === "official" && (e.sourceUrl ? (
+            <a href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
+              원문 보기<span className="sr-only"> (새 창)</span>
+            </a>
+          ) : <span className="nolink">원문 링크 없음</span>)}
+        </dd>
+        {e.note && <dd>{e.note}</dd>}
+      </div>
+      <div className="wide">
+        <dt>총당류 기준</dt>
+        <dd>첨가당은 별도 자료가 없어요. {REFERENCE_G}g은 비교용 수치이며 하루 권고량이 아니에요.</dd>
+        <dd>앱 내 구간: {CONFIG.levels.mid}g 미만 낮음 · {CONFIG.levels.mid}g부터 보통 · {CONFIG.levels.high}g부터 높음 · {CONFIG.levels.veryHigh}g부터 매우 높음</dd>
+      </div>
+    </dl>
+  );
+}
+
+function UnillustratedDrink({ entry, cubes, reduced }: { entry: DrinkEntry; cubes: number; reduced: boolean }) {
+  const webgl = useWebGLSupport();
+  return webgl ? (
+    <SugarScene look={entry.look} menuKey={entry.id} cubes={cubes} pulseKey={0} reducedMotion={reduced} />
+  ) : <FallbackCubes count={cubes} />;
 }
 
 function FallbackCubes({ count }: { count: number }) {
