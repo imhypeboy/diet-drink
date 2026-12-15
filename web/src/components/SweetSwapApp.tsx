@@ -2,9 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BRANDS, ENTRIES, GRADE_LABEL, RESEARCH_DATE, type DrinkEntry } from "@/lib/report-menus";
-import { CONFIG, LEVEL_LABEL, MAX_CUBES } from "@/lib/sugar";
-import { DEFAULT_FILTERS, filterMenus, isGlobal, parseFilters, REFERENCE_G, serializeFilters, SORTS, sugarDisplay, type Filters } from "@/lib/catalog";
+import { BRANDS, ENTRIES, RESEARCH_DATE, type DrinkEntry } from "@/lib/report-menus";
+import { CONFIG, MAX_CUBES } from "@/lib/sugar";
+import { DEFAULT_FILTERS, filterMenus, isGlobal, parseFilters, serializeFilters, SORTS, sugarDisplay, type Filters } from "@/lib/catalog";
+import { DrinkCarousel } from "./DrinkCarousel";
 import { DrinkStage } from "./DrinkStage";
 import { useReducedMotion, useWebGLSupport } from "./hooks";
 
@@ -42,6 +43,7 @@ export function SweetSwapApp() {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
   const rowRef = useRef<HTMLLIElement>(null);
+  const focusPicked = useRef(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const heroRef = useRef<HTMLElement>(null);
 
@@ -99,8 +101,22 @@ export function SweetSwapApp() {
   }
 
   useEffect(() => {
-    if (open) rowRef.current?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+    if (!open || !rowRef.current) return;
+    if (focusPicked.current) {
+      focusPicked.current = false;
+      rowRef.current.querySelector<HTMLButtonElement>(".row")?.focus({ preventScroll: true });
+      rowRef.current.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+    } else {
+      rowRef.current.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+    }
   }, [picked, open, reduced]);
+
+  function pickDiscovery(e: DrinkEntry) {
+    focusPicked.current = true;
+    setFilters({ ...DEFAULT_FILTERS, brandId: e.brandId, query: e.name, withinBrand: true });
+    setPicked(e.id);
+    setOpen(true);
+  }
 
   return (
     <div className="app" data-compact={compact || undefined}>
@@ -121,7 +137,6 @@ export function SweetSwapApp() {
         </section>
 
         <section className="stage" aria-label="선택한 음료의 당류"
-          data-level={info?.measured ? info.level : undefined}
           data-empty={!entry || undefined}
           style={{ ["--drink" as string]: entry?.look.liquid ?? "transparent" }}>
           <button type="button" className="stage-toggle" aria-expanded={!compact} aria-controls="drink-visual"
@@ -137,7 +152,7 @@ export function SweetSwapApp() {
           <div className="readout" aria-live="polite" aria-atomic="true">
             {!entry ? <p className="readout-menu">검색 결과가 없어요</p> : (
               <>
-                <p className="readout-brand">{entry.brandName}{entry.grade !== "official" && " · 비공식 자료"}</p>
+                <p className="readout-brand">{entry.brandName}</p>
                 <p className="readout-menu">{entry.name}</p>
                 <p className="readout-kind" aria-hidden="true">총당류</p>
                 {info.measured ? (
@@ -146,7 +161,6 @@ export function SweetSwapApp() {
                       <span className="sr-only">총당류 </span><span className="num">{info.grams}</span><span className="unit">g</span>
                     </p>
                     <p className="readout-meta">
-                      <span className="level-chip">{LEVEL_LABEL[info.level]}</span>
                       <span className="cubes-text">각설탕 {info.count}</span>
                     </p>
                   </>
@@ -158,10 +172,9 @@ export function SweetSwapApp() {
           {entry && <p className="stage-note">
             {info.measured ? (
               <>
-                <span className="stage-pct">{REFERENCE_G}g 대비 {info.percent} · 권고량 아님</span>
                 <span className="stage-basis">각설탕 1개 = {CONFIG.sugarCubeG}g</span>
               </>
-            ) : <span className="stage-basis">정확한 양을 알 수 없어 각설탕으로 환산하지 않아요.</span>}
+            ) : <span className="stage-basis">각설탕 환산 없음</span>}
           </p>}
         </section>
 
@@ -202,6 +215,7 @@ export function SweetSwapApp() {
               )}
             </div>
           </div>
+          {restored && !searching && <DrinkCarousel onPick={pickDiscovery} />}
           <div className="results-head">
             <h2 className="count" id="menu-list" tabIndex={-1} aria-live="polite">
               {searching ? "검색 결과" : "메뉴 목록"} <strong>{list.length}개</strong>
@@ -237,14 +251,11 @@ export function SweetSwapApp() {
                         <span className="row-sub">
                           {global && <span>{e.brandName}</span>}
                           {spec && <span>{spec}</span>}
-                          {e.grade !== "official" && <span className="badge" data-grade={e.grade}>{GRADE_LABEL[e.grade]}</span>}
                         </span>
                       </span>
                       {value.measured ? (
-                        <span className="row-val" data-level={value.level}>
+                        <span className="row-val">
                           <span className="row-g">{value.grams}<small>g</small></span>
-                          <span className="bar" aria-hidden="true"><i style={{ transform: `scaleX(${value.bar})` }} /></span>
-                          <span className="sr-only">{LEVEL_LABEL[value.level]}</span>
                         </span>
                       ) : <span className="unknown">{value.label}</span>}
                       <Chevron />
@@ -261,8 +272,7 @@ export function SweetSwapApp() {
           )}
 
           <footer className="disclaimer">
-            <p>참고용 정보이며 의학적 조언이 아니에요. 대체당이 든 메뉴는 많이 마시면 배가 아프거나 설사를 할 수 있어요.</p>
-            <p>자료 취합: {RESEARCH_DATE} · 매장과 시기에 따라 다를 수 있어요. 이미지는 음료 종류를 보여 주는 예시예요.</p>
+            <p>음료 그림은 예시입니다. 제공량과 레시피는 매장·시기에 따라 달라질 수 있어요.</p>
             <p className="copyright">© 2026 강종호. 이 사이트의 디자인·코드·구성을 무단으로 복제·배포·도용하는 것을 금지합니다.</p>
           </footer>
         </div>
@@ -279,21 +289,18 @@ function MenuDetails({ entry: e }: { entry: DrinkEntry }) {
       </div>
       {e.kcal !== undefined && <div><dt>열량</dt><dd><b>약 {e.kcal}kcal</b></dd></div>}
       <div className="wide">
-        <dt>자료 · {RESEARCH_DATE} 취합</dt>
-        <dd className="src">
-          <span className="badge" data-grade={e.grade}>{GRADE_LABEL[e.grade]}</span>
-          {e.grade === "official" && (e.sourceUrl ? (
-            <a href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
-              원문 보기<span className="sr-only"> (새 창)</span>
-            </a>
-          ) : <span className="nolink">원문 링크 없음</span>)}
+        <dt className="sr-only">영양정보 출처</dt>
+        <dd>
+          <details className="nutrition-source">
+            <summary>영양정보 출처</summary>
+            <p>{e.grade === "official" ? "브랜드 영양성분표" : "브랜드 원문을 확인하지 못한 참고 자료"} · {RESEARCH_DATE} 자료 취합</p>
+            {e.grade === "official" && (
+              e.sourceUrl ? <a href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
+                원문 보기<span className="sr-only"> (새 창)</span>
+              </a> : <p>원문 링크 없음</p>
+            )}
+          </details>
         </dd>
-        {e.note && <dd>{e.note}</dd>}
-      </div>
-      <div className="wide">
-        <dt>총당류 기준</dt>
-        <dd>첨가당은 별도 자료가 없어요. {REFERENCE_G}g은 비교용 수치이며 하루 권고량이 아니에요.</dd>
-        <dd>앱 내 구간: {CONFIG.levels.mid}g 미만 낮음 · {CONFIG.levels.mid}g부터 보통 · {CONFIG.levels.high}g부터 높음 · {CONFIG.levels.veryHigh}g부터 매우 높음</dd>
       </div>
     </dl>
   );
